@@ -1,0 +1,16 @@
+{
+  "name": "rosha-f1-journal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "build": "node build.mjs",
+    "test": "node test.mjs",
+    "test:browser": "node browser-test.mjs"
+  },
+  "devDependencies": {
+    "happy-dom": "20.14.5",
+    "playwright-core": "1.66.0"
+  }
+}

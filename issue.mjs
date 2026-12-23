@@ -1,0 +1,375 @@
+import { circuitGuide } from './sakhir.mjs'
+
+export const pad = n => String(n).padStart(2,'0')
+export const url = n => n===1 ? '/articles/2027-regulations' : '/page/'+n
+export const chapters = [
+  [1,'Cover','Formula 1 2027'],
+  [2,'Field notes','A guide to this issue'],
+  [3,'Race distance & calendar','Lap counts at all 24 circuits'],
+  [6,'The race weekend','Qualifying, points and tyres'],
+  [10,'Power & energy','Fuel, batteries and overtaking'],
+  [14,'Car design','Wings, chassis and safety'],
+  [17,'Parts & development','Engine quotas, upgrades and testing'],
+  [20,'Race control','Flags and penalties'],
+  [21,'Inside the factory','Wind tunnels, spending and audits'],
+  [24,'The rulebook in practice','Ties, starts and technical checks'],
+  [28,'Season outlook','Where 2027 ends and 2028 begins'],
+  [29,'Reference & sources','The six FIA rulebooks']
+]
+export const pages = []
+const add = (category,title,body,ref='',dark=false) => pages.push({category,title,body,ref,dark})
+const lead = t => '<p class="lead">'+t+'</p>'
+const note = t => '<aside>'+t+'</aside>'
+const caption = t => '<p class="caption">'+t+'</p>'
+const rows = (...items) => '<div class="rows">'+items.map(([h,t])=>'<section><h3>'+h+'</h3><p>'+t+'</p></section>').join('')+'</div>'
+const stats = (...items) => '<div class="stats">'+items.map(([n,t])=>'<div><strong>'+n+'</strong>'+t+'</div>').join('')+'</div>'
+const bars = (max,...items) => '<div class="bars">'+items.map(([label,n,accent])=>'<div><span>'+label+'</span><i><b style="width:'+n/max*100+'%" class="'+(accent?'accent':'')+'"></b></i><strong>'+n+'</strong></div>').join('')+'</div>'
+function table(head, data) {
+  const cells = (r,t) => '<tr>'+r.map(v=>'<'+t+'>'+v+'</'+t+'>').join('')+'</tr>'
+  return '<div class="table" tabindex="0"><table><thead>'+cells(head.split('|'),'th')+'</thead><tbody>'+data.map(r=>cells(Array.isArray(r)?r:r.split('|'),'td')).join('')+'</tbody></table></div>'
+}
+const external = (href,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+href+'">'+label+' ↗</a>'
+const calendar = 'https://www.formula1.com/en/racing/2027'
+const circuits = [
+  ['Bahrain','14 Mar',5.412,'bahrain'],['Jeddah','21 Mar',6.175,'saudi-arabia'],
+  ['Melbourne','04 Apr',5.278,'australia'],['Suzuka','11 Apr',5.807,'japan'],
+  ['Shanghai','18 Apr',5.451,'china'],['Miami','02 May',5.412,'miami'],
+  ['Montréal','23 May',4.361,'canada'],['Monaco','06 Jun',3.337,'monaco'],
+  ['Portimão','20 Jun',4.653,'portugal'],['Silverstone','04 Jul',5.891,'great-britain'],
+  ['Spielberg','11 Jul',4.326,'austria'],['Spa','25 Jul',7.004,'belgium'],
+  ['Hungaroring','01 Aug',4.381,'hungary'],['Monza','05 Sep',5.793,'italy'],
+  ['Madrid','12 Sep',5.414,'spain'],['Baku','26 Sep',6.003,'azerbaijan'],
+  ['Istanbul','03 Oct',5.338,'turkey'],['Singapore','10 Oct',4.927,'singapore'],
+  ['Austin','24 Oct',5.513,'united-states'],['Mexico City','31 Oct',4.304,'mexico'],
+  ['São Paulo','07 Nov',4.309,'brazil'],['Las Vegas','21 Nov',6.201,'las-vegas'],
+  ['Lusail','05 Dec',5.419,'qatar'],['Abu Dhabi','12 Dec',5.281,'united-arab-emirates']
+]
+function index(start) {
+  return caption('<em>●</em> Sprint host &nbsp; / &nbsp; Local race dates and estimated laps')+
+    table('Rd|Circuit|Race|Km|Old|Change|New',circuits.slice(start,start+12).map(([name,date,km,slug],i)=>{
+      const n = i+start+1
+      const laps = limit=>Math.floor((n===8?260:limit)/km)+1
+      const sprint = [1,3,4,7,8,10,14,21,23,24].includes(n)
+      return [pad(n), (sprint?'<em>●</em> ':'')+external(calendar+'/'+slug,name), date,km.toFixed(3),laps(305),laps(290)-laps(305),laps(290)]
+    }))
+}
+
+add('Cover','Formula 1 2027','', '',true)
+add('Field notes','15 km shorter, four more Sprints',
+  lead('In Bahrain, the final three laps could give a driver on fresh tyres just enough time to catch a rival. This year the flag could fall on lap 54 instead of 57. The same circuit gets its first Sprint.')+
+  '<div class="chapterList">'+chapters.slice(2).map(([n,title,detail])=>'<a class="jump" href="'+url(n)+'"><em>'+pad(n)+'</em><b>'+title+'</b><span>'+detail+'</span>↗</a>').join('')+'</div>'+
+  caption('23 December 2026 · This edition draws on six FIA volumes dated 10 December. Models and examples illustrate how the rules could play out.'),
+  'FIA B2.5.2 / C5.2 / F1 calendar')
+add('Race distance','Where does the race end?',
+  '<div class="bigstat">305 <span>→</span> <em>290</em> <small>km</small></div>'+
+  lead('The race ends after the fewest whole laps that take the field beyond 290 km. Exactly 290 km means one more lap. Monaco keeps its 260 km threshold.')+
+  table('Bahrain model|Laps|Distance|Result',['One lap short|53|286.836 km|Keep racing','New rule|54|292.248 km|Finish','Old rule|57|308.484 km|3 extra laps'])+
+  caption('At 5.412 km per lap, the difference is 16.236 km. The threshold itself falls by 4.92%.')+
+  rows(['Against the clock','The two-hour limit runs from the start. Each event also has a cut-off time. When either limit is reached, the flag comes at the end of the following lap, up to the scheduled distance.'],
+  ['Unusual starts','For formation laps behind the safety car, subtract the number of those laps minus one. Each separate extra formation lap also shortens the race by one lap.']),
+  'B2.5.2–3 / B5.9–10 / App. B1',true)
+add('Circuit index / 01','From Bahrain to Spa',index(0)+
+  note('At Silverstone, 49 laps cover only 288.659 km. That makes lap 50 essential. At Spa, cutting two laps saves 14.008 km.')+
+  caption('Both columns use the same 2027 track lengths. Divide the threshold by the lap length, discard the fraction and add one. Monaco uses 260 km in both columns.'),
+  'Model / B2.5.2 / Formula 1 calendar')
+add('Circuit index / 02','From Hungary to Abu Dhabi',index(12)+
+  note('Across 24 Grands Prix, the model drops from 1,426 to 1,362 laps. Eighteen tracks lose three laps, five lose two and Monaco stays level. That saves roughly 338 km.')+
+  caption('These are estimates. The model leaves out start-line offsets, circuit changes, stoppages and Sprint laps.'),
+  'Model / B2.5.2 / Formula 1 calendar')
+add('Weekend format','One hour to set up the car',
+  lead('Ten of the 24 weekends include a Sprint. That gives teams one hour of practice to settle ride height, wing balance and tyre behaviour before the first qualifying session.')+
+  table('Format|Day one|Day two|Day three',['Standard|FP1 and FP2|FP3 and qualifying|Grand Prix','Sprint|FP1 and Sprint qualifying|Sprint and qualifying|Grand Prix'])+
+  table('Qualifying|Q1|Q2|Q3',['Grand Prix|18 min|15 min|13 min','Sprint|12 min|10 min|8 min','Cars in session|22|16|10'])+
+  caption('With 22 entries, six cars drop out after each of the first two sessions. Seven minutes separate sessions. Dry Sprint qualifying starts on new mediums in SQ1 and SQ2, then switches to softs.')+
+  rows(['The 107% rule','If the fastest Q1 time is 90 seconds, the cut-off is 96.3. An eliminated driver outside that limit in the dry needs permission from the stewards to race.'],
+  ['Two setup freezes','Parc fermé runs from the first Sprint qualifying outing to the Sprint start, then from main qualifying to the Grand Prix. Between them, teams can use Sprint data to adjust the car.'])+
+  note('A normal Sprint exceeds 100 km. It has a one-hour time limit, or 90 minutes including suspensions.'),'B1.7.3 / B2.1–4 / B3.5 / B6.3.9')
+add('Points system','How many points are in play?',
+  stats(['680','Maximum for a driver who wins all 24 Grands Prix and 10 Sprints at full points. Four additional Sprints raise the ceiling by 32.'])+
+  table('Place|Under 25%|25%+|50%+|75%+|Sprint',[
+    '1|6|13|19|25|8','2|4|10|14|18|7','3|3|8|12|15|6','4|2|6|10|12|5','5|1|5|8|10|4','6|–|4|6|8|3','7|–|3|4|6|2','8|–|2|3|4|1','9|–|1|2|2|–','10|–|–|1|1|–'])+
+  caption('For a shortened Grand Prix, use the highest distance threshold the leader reached. Sprints require at least half distance.')+
+  rows(['Green laps','The leader must complete at least two full consecutive laps without a safety car or virtual safety car for points to count.'],
+  ['Classification','Take 90% of the winner’s laps and round down. If the winner completes 54 laps, a driver needs 48 to be classified. Points still depend on position.']),
+  'A2.1–2 / B2.3.5 / B2.5.5 / F1 calendar',true)
+add('Tyre allocation','Two compounds, one decision',
+  '<img class="pit" alt="The pit crew changes a slick tyre on a red car" src="/pit.jpg">'+
+  table('Sets per driver|Hard|Medium|Soft|Inter|Wet',['Standard|2|3|8|5|2','Sprint|2|4|6|6|2','Standard with tyre test|2|3|7|5|2'])+
+  caption('The base allocation excludes dedicated test tyres and conditional extras.')+
+  rows(['Dry races','A driver who never uses intermediates or wets must run at least two slick compounds, including one mandatory race specification. The penalty is disqualification, or 30 seconds if the race stops and never restarts.'],
+  ['Wheel rims','From the start of each race’s parc fermé period to the finish, teams use one front rim specification and one rear. They can still change wheels and tyre compounds.']),'B6.2.4 / B6.3.6–9 / B8.3 / C10.7')
+add('Strategy model','Is a second stop worth it?',
+  lead('Imagine switching from mediums to hards at the end of lap 22 in Bahrain. The second set now has to last 32 laps instead of 35. The three laps that disappear are the hardest on the tyres.')+
+  '<div class="stints">'+[35,32].map((h,i)=>'<div><span>'+(i?290:305)+' km</span><b>22 M</b><b style="flex:'+h+'">'+h+' H</b></div>').join('')+'</div>'+
+  caption('One-stop strategies. Yellow shows the medium stint, white the hard. The pit stop comes at the end of lap 22.')+
+  rows(['Pitting on lap 42','A second stop costs 21 seconds in this example. At the old distance the driver has 15 laps to recover that time. The shorter race leaves only 12.'])+
+  stats(['1.40 s','Gain per lap with 15 laps left'],['1.75 s','Gain per lap with 12 laps left'],['+25%','Increase in the required gain'])+
+  caption('These gains only break even. Traffic, tyre warm-up, uneven wear and safety cars could all change the answer.'),
+  'Model / Bahrain / B2.5.2 / B6.3.6',true)
+add('Fuel energy flow','More energy for the V6',
+  lead('The 1.6-litre, 90-degree V6 stays. The change is how much chemical energy the fuel may carry into the engine each hour. The peak rises 5%, from 3,000 to 3,150 MJ/h.')+
+  '<figure class="fuel"><svg viewBox="0 0 480 172" role="img" aria-label="Fuel energy limit rises with RPM and levels off at 10,500"><path d="M42 12V145H468M42 30H468M42 68H468M42 106H468M375 12V145" fill="none" stroke="currentColor" opacity=".25"/><path d="M42 143 375 30H468" stroke="#85898b" stroke-width="3" fill="none"/><path d="M42 137 375 19H468" stroke="currentColor" stroke-width="3" fill="none"/><g font-size="11" fill="currentColor"><text x="2" y="34">3000</text><text x="2" y="72">2500</text><text x="2" y="110">2000</text><text x="42" y="164">5000</text><text x="269" y="164">9000</text><text x="353" y="164">10500</text><text x="428" y="164">12000</text><text x="414" y="12">2027</text><text x="414" y="47" fill="#777">2026</text></g></svg></figure>'+
+  caption('Fuel energy in MJ/h against engine speed in rpm, before partial-load limits. Below 10,500 rpm, multiply rpm by 0.284 and add 168. The 2026 figures were 0.27 and 165.')+
+  rows(['At 9,000 rpm','The limit climbs from 2,595 to 2,724 MJ/h. At peak flow the extra 150 MJ/h represents 41.7 kW of chemical power. How much reaches the wheels depends on efficiency.'],
+  ['Turbo pressure','Absolute intake pressure must stay below 5 bar, up from 4.8. The maximum geometric compression ratio is 16, checked at 130°C with a 1.2 deduction for specified sealed volumes.'])+
+  note('Advanced sustainable fuel rules remain in force. The car must be able to supply a 0.7-litre sample throughout the event. Normal flow per cylinder is capped at 550 MJ/h.'),'C5.1–4 / C6.5.2 / C16 / 2026 C5.2')
+add('ERS-K / Power','One motor, three power limits',
+  lead('The kinetic energy recovery system can handle up to 375 kW of DC power. When the driver accelerates, a different set of limits determines what the motor can deliver.')+
+  bars(375,['System ceiling',375],['Overtake mode',350,true],['Normal racing',300],['Restricted zones',250])+
+  caption('Power in kW. The qualifying limit is 300 kW during restricted periods. Selected sections in races and Sprints can impose a 250 kW limit.')+
+  stats(['+50 kW','The possible gap in electric power between a chasing car and a defending car outside restricted sections.'])+
+  rows(['The 2026 baseline','The previous absolute limit was 350 kW. Ordinary deployment could also reach 350 kW before speed-dependent reductions. The new system can recover faster while normal deployment falls.'],
+  ['At the end of the straight','Speed curves for normal and low-grip conditions appear in a separate FIA document. Track layout, battery charge and drag still determine how fast each car arrives.']),'C5.2.7–9 / C5.12 / B7.2 / FIA-F1-DOC-111',true)
+add('Energy budget','How much charge per lap?',
+  lead('The permitted swing between the battery’s highest and lowest charge grows from 4 to 4.5 MJ. A driver can draw energy and recover it several times on a single lap.')+
+  bars(10,['2026 charge window',4],['2027 charge window',4.5,true],['Base recovery per lap',8.5],['Special laps',10])+
+  caption('All values in megajoules. The first pair measures stored energy. The second pair measures total input over a lap.')+
+  rows(['Track limits','On low-recovery circuits the base ceiling can drop to 7 MJ. In qualifying the FIA can lower it to 4 MJ under specific conditions. A reduction is possible at up to 12 events, with only four below 5 MJ.'],
+  ['The 10 MJ laps','These include reconnaissance, formation and safety car laps, plus qualifying out-laps and slow laps identified by the control unit. Behind the safety car in low grip, the recovery cap falls away.'],
+  ['Overtake allowance','An eligible driver may recover up to 0.5 MJ extra per lap. The car still has to harvest that energy.'])+
+  note('In an ideal system, 0.5 MJ would sustain a 50 kW advantage for ten seconds. Losses and speed limits change the result.'),'C5.2.9–12 / B7.2.1')
+add('Overtake mode','Where is the gap measured?',
+  lead('A driver who catches the car ahead just beyond the yellow line may already have missed the chance to use overtake mode. The timing loop and the activation line do two different jobs.')+
+  '<div class="trackDiagram"><span>01 &nbsp; Detection</span><span>02 &nbsp; Activation</span><svg aria-hidden="true" viewBox="0 0 540 108"><defs><g id="car"><path fill="currentColor" d="M0 0h5v6h12l4-3h11l12 5 10 1V1h5v26h-5v-9l-13 2-10 4H17v-3H5v6H0z"/><path fill="#151617" d="M7 0h10v8H7zm0 20h10v8H7zM43 0h9v8h-9zm0 20h9v8h-9z"/><ellipse cx="32" cy="14" rx="6" ry="4" fill="#151617"/></g></defs><g color="#ff382b"><use href="#car" x="53" y="12"/><use href="#car" x="338" y="12"/></g><g color="#f8f5ea"><use href="#car" x="142" y="66"/><use href="#car" x="418" y="66"/></g></svg></div>'+
+  rows(['01 / Detection','During a race or Sprint, the time gap at the detection line must be below the event threshold. The driver then needs confirmation from the control system before using the mode at the activation line.'],
+  ['02 / Restarts','At the start or restart, the leader must first cross the detection line. A safety car disables the system until everyone crosses the control line after it enters the pit lane.'],
+  ['03 / Low grip','In officially declared low grip, overtake mode switches off. Boost may only prevent a reduction in maximum requested power.'])+
+  caption('The FIA sets the threshold and line positions at least four weeks before each event, subject to exceptional safety changes. When enabled in practice and qualifying, the mode has no following-distance requirement.'),'B7.2.1–4 / C5.2.8 / C5.12.4–7',true)
+add('Active aero','A quicker change of angle',
+  stats(['300 ms','The front wing and rear flap have a quarter less time to move between positions. The clock starts with the command and stops when the position sensor confirms the change.'])+
+  '<div class="wings">'+['Corner','Straight'].map((s,i)=>'<figure>'+s+'<svg viewBox="0 0 225 90" aria-hidden="true"><path d="M14 75Q5 65 111 60Q12 86 14 75" fill="currentColor"/><g fill="#df2b20" transform="rotate('+(i?0:-19)+' 110 60)"><path d="M109 60Q106 54 165 49Q110 70 109 60M163 49Q163 42 213 36Q168 56 163 49"/></g></svg></figure>').join('')+'</div>'+
+  caption('Schematic wing profile. Red marks the moving elements.')+
+  rows(['Full activation','In a permitted zone, the driver switches both wings to their low-drag setting. Both return for the corner. The gap to another car plays no part.'],
+  ['Partial activation','In low grip, designated zones allow only the front wing to change. The rear flap holds its corner position to keep more load over the rear axle.'])+
+  note('At 300 km/h, a car travels 25 metres in 300 milliseconds. That is 8.3 metres less than during the old 400 ms window.'),'C3.10.10 / C3.11.6 / C3.18 / B7.1')
+add('Chassis / Gearbox','Measuring the car',
+  stats(['3,400','Maximum wheelbase in mm'],['950','Bodywork limit in mm from the centreline on each side'],['82','Minimum driver reference mass in kg including ballast'])+
+  caption('The width limit excludes tyres, rims and specified fittings in the official measurement configuration.')+
+  table('Minimum mass|Base|Add',['Both qualifying sessions|726 kg|Nominal tyre mass','Other sessions|724 kg|Nominal tyre mass'])+
+  rows(['Heat adjustments','The supplier samples tyres to determine nominal mass. A heat hazard adds 5 kg to the affected Grand Prix or Sprint. Timed sessions and the other race at the same event can carry a 2 kg increase.'],
+  ['Eight speeds','Teams can change the forward ratio set once in 2027. A return to the original ratios locks them in for the season. Continuously variable transmission remains banned.'],
+  ['Floor and brakes','A new plank measures 10 ± 0.2 mm and must retain at least 8 mm at inspection points. Each wheel gets one brake disc up to 34 mm thick. ABS and liquid brake cooling are prohibited.'])+
+  caption('Customers must have access to a new gearbox by the sixth event counting its race debut, or before the next season starts, whichever comes first.'),'C2.3 / C3.6 / C4 / C9.4–6 / C10–11')
+add('Safety systems','Three tethers per wheel',
+  lead('Suspension arms can break in a heavy crash. Three independent tethers must keep each wheel attached to the car. Each must absorb at least 3 kJ and together they must absorb at least 15 kJ.')+
+  '<svg class="wheel" viewBox="0 0 440 116" role="img" aria-label="Three independent tethers, each rated at 3 kilojoules or more"><circle cx="75" cy="58" r="46" fill="none" stroke="#393c40" stroke-width="20"/><circle cx="75" cy="58" r="30" fill="none" stroke="#95999b" stroke-dasharray="12 3" stroke-width="12"/><circle cx="75" cy="58" r="13" fill="#858a8e"/>'+[15,58,101].map((y,i)=>'<path d="M75 58L310 '+y+'" stroke="#ff392a" stroke-width="2"/><text x="325" y="'+(y+5)+'" fill="currentColor">0'+(i+1)+' / ≥ 3 kJ</text>').join('')+'</svg>'+
+  caption('Three tethers at the individual minimum would total just 9 kJ. The system has to absorb another 6 kJ.')+
+  rows(['Beyond tensile strength','With 40% elongation and the secondary roll structure in place, each tether alone must keep the wheel away from the driver’s head. Failure at one attachment must leave the others intact.'])+
+  stats(['7 s','Driver exit including steering wheel removal'],['12 s','Total time to exit and refit the wheel'],['70 kN','Pull requirement per attachment within the test cone'])+
+  caption('The driver starts fully equipped and belted. The steering wheel must work once refitted. Separate tests cover frontal impact, side loads, roll protection, steering column and rims.'),'C12.5.1 / C13.2–10 / C14.4 / C15',true)
+
+add('Power unit pool','What does engine five cost?',
+  lead('The base allocation tells only part of the story. For 2026 through 2028, the next clause adds one unit per category for each driver.')+
+  table('Component|Base|Extra|2027',['Combustion engine|3|1|4','Turbocharger|3|1|4','Exhaust set|3|1|4','Energy store|2|1|3','Control electronics, each type|2|1|3','MGU-K|2|1|3'])+
+  stats(['10 + 5','The first excess component in each group costs ten Grand Prix grid places. Each further unit in that group costs five more.'])+
+  rows(['One weekend','A fifth engine and fifth turbo together cost 20 places. A total above 15 sends the driver behind the other classified drivers.'],
+  ['Carry-over','A replacement driver inherits the remaining pool. The four parts of an exhaust set count separately. A new supplier should also check the special provision in the third clause.']),'B8.2.2–6 / B2.5.4 / App. C4')
+add('ADUO / Test bench','Room to catch up',
+  lead('The FIA compares each manufacturer’s combustion engine performance index with the best of the same period. A deficit can unlock development upgrades, more bench time and financial adjustments.')+
+  stats(['01–06','First review window'],['07–12','Second review window'],['13–18','Third review window'])+
+  table('Index gap|Upgrades now|Next season|Extra hours',['Under 2%|0|0|0','2 to under 4%|1|1|70','4 to under 6%|2|2|110','6 to under 8%|2|2|150'])+
+  caption('Selected examples. A 9% gap gives 190 hours and an 11% gap gives 230 per period. The index measures engine performance, independent of lap time.')+
+  rows(['What adds up','Technical upgrade allowances do not accumulate during the season. Additional hours do, and a manufacturer may declare how to split them across two seasons.'],
+  ['Less base time','The combustion engine running allowance falls from 860 hours to 785, a cut of about 8.7%. Running time and bench occupancy are separate measures.'])+
+  caption('A major calendar change can reset the windows. The technical appendix allows for review of the thresholds and index precision.'),'App. C5 §4 / F5.2.7 / E4.1.1(t)')
+add('Testing programme','Four days to try the new car',
+  stats(['24–27','February 2027 in Bahrain. Each team can run one car per day at the public pre-season test. The supplier may request one day for wet tyres.'])+
+  rows(['Older machinery','Teams get up to 20 days a year with one previous car per day. Entered or intended championship drivers share 1,000 km over at most four days. Testing at a circuit stops 60 days before its race.'],
+  ['New circuits','A longer restriction applies at venues absent for two years or substantially changed in the FIA’s view. The calendar approval date matters here.'],
+  ['Tyres and rookies','Tyre testing outside race weekends has a combined limit of 40 single-car days. At the one-day end-of-season test each team runs two cars, one for next year’s tyres and one for young drivers.'],
+  ['Practice seats','Twice per car, a suitably licensed driver with at most two Grand Prix starts must take part in FP1 or FP2.'],
+  ['Track staff','The normal limit is 60 operational staff, with an exception near the start. Exemptions for the three curfew periods drop from six, five and four to five, four and three.'],
+  ['Factory breaks','The summer shutdown lasts 14 consecutive days in July or August, or 13 in a 17-day gap between events. Another nine days start on 24 December.']),'B1.7.3 / B9.2–5 / B11.2–3 / F3.1')
+add('Race control','From yellow flags to penalties',
+  lead('The white line defines the track. As long as some part of the car touches it, the car is in bounds. The painted kerb beyond it is outside. A driver must rejoin safely without gaining a lasting advantage.')+
+  rows(['Yellow flags','One yellow requires a clear reduction in speed and readiness to change direction. Double yellows mean slow significantly and be prepared to stop. In practice and qualifying that lap time is deleted.'],
+  ['Safety car','Under a virtual safety car, drivers observe minimum sector times. Behind a physical safety car, the field forms a queue. Both procedures allow passing only in specified circumstances.'],
+  ['Red flag','Passing stops, pit exit closes and cars return slowly to the pits. The race director selects a standing or rolling restart.'])+
+  table('Penalty|During the race|After the finish',['5 or 10 seconds|Stop with no work on the car|+5 or 10 s','Drive-through|Pass through the pits|+20 s','Stop and go|Separate 10-second stop|+30 s'])+
+  caption('The usual pit speed is 80 km/h, subject to the race director. Fuel cannot be added or removed between leaving for reconnaissance and the end signal. The FIA can announce a reconnaissance lap cap at least four weeks in advance.'),'B1.6.3 / B1.8–9 / B5.1–2 / B5.12–15')
+add('Wind tunnel / ATR','The champion gets 144 fewer runs',
+  lead('The leading constructor gets 70% of the baseline aerodynamic testing allowance. Teams in tenth or lower and newcomers get 115%. The same scale affects both wind tunnel work and computer simulation.')+
+  '<div class="columns">'+Array.from({length:10},(_,i)=>'<div><b>'+(224+16*i)+'</b><i style="height:'+(56+8*i)+'px"></i>P'+(i+1)+(i===9?'+':'')+'</div>').join('')+'</div>'+
+  caption('Wind tunnel runs per testing period. Each position adds five percentage points to a base of 320 runs.')+
+  table('Resource per period|P1|P7|P10+',['Wind-on hours|56|80|92','Tunnel occupancy hours|280|400|460','New 3D geometries|1,400|2,000|2,300'])+
+  rows(['Which standings?','The previous season’s final order sets the first three periods. For the next three, use the standings at the close of the third period.'],
+  ['Counting runs','At four hours, if air speed still exceeds 5 m/s, another run starts immediately. Broader testing revisions arrive in 2028.']),'F4.1 / F4.2.2 / F4.6.1 / App. F2',true)
+add('Cost cap / USD','Two caps, two accounts',
+  lead('The team building the car and the manufacturer building the power unit report their spending separately, even when the same name appears on both buildings.')+
+  stats(['$215 M','Team baseline for up to 24 events'],['$190 M','Power unit maker from its first season'],['$148.5 M','Annual manufacturer baseline for the three years before entry'])+
+  caption('US dollars before indexing, adjustments and exclusions. A Sprint does not add an event to the team cap formula.')+
+  rows(['Exclusions','Direct marketing and F1 driver compensation appear in the company accounts but the cost cap calculation excludes them.'],
+  ['Engine adjustments','Technical upgrades have a $3 million downward adjustment across 2026 and 2027 combined, plus another $3 million across 2027 and 2028. The declared allocation determines each year’s share.'],
+  ['Material overspend','For teams the dividing line between minor and material overspending is 2%. For power unit manufacturers it is 5%. Even a minor overspend is a breach.'])+
+  note('At the unadjusted team cap, 2% equals $4.3 million. A finding of material overspend requires a constructors’ points deduction and a financial penalty.'),'D4–6 / D10.3 / E2.3 / E4.1.1(v) / E8.3–4')
+add('Access / Audit','Who can see the data?',
+  lead('Imagine an engineering company making parts for a Formula 1 team and a road car. If both groups can open each other’s drawings, how can an auditor tell which project paid for the work?')+
+  stats(['3×','Where the separation rule applies, a team that fails to comply must add three times the affected staff’s annual compensation to its relevant costs.'])+
+  rows(['Workspace','Restricted areas for F1 work and other projects stay separate. Teams keep a rolling three-year record of permissions and access to shared restricted spaces where required.'],
+  ['Digital access','From 1 January, restricted systems need an audit trail. The technology chief, finance chief and team principal sign an IT separation document for each applicable period.'],
+  ['Staff moves','Teams report relevant transfers quarterly. A new employee must leave the former employer’s data behind. The component category determines which designs and technical knowledge may transfer.'])+
+  note('For an affected employee earning $200,000 a year, the adjustment would add $600,000 to the cap calculation.'),'A5.7 / A6–8 / C17–18 / D5–6 / F6.1–4')
+add('Championship','When points are level',
+  lead('Two drivers finish the year level on points. One has more Sprint wins. The other has more Grand Prix victories. The Grand Prix count comes first.')+
+  table('Example|Points|GP wins|Seconds|Result',['Driver A|380|6|4|Champion','Driver B|380|6|3|Runner-up'])+
+  caption('After wins come second places, thirds and so on. If the tie holds, repeat the comparison with qualifying results. Both cars contribute to a constructor’s total.')+
+  rows(['Entries','The championship spans eight to 24 events. Each team enters two cars, with a maximum field of 24. A team can normally race up to four drivers in Grands Prix over the season.'],
+  ['Driver numbers','The range is 1 to 99 excluding 17. The champion may use 1. Drivers must request changes in writing before the entry list appears. The forward-facing number must be at least 160 mm high with a 25 mm stroke.'],
+  ['Spot the teammate','Both cars and both sides must look substantially alike. Paintwork must preserve the body shape. One car carries a predominantly fluorescent yellow camera above the roll structure.'])+
+  caption('When no points are awarded, the podium ceremony is cancelled. Scheduled television interviews still go ahead.'),'A2.1–4 / A3–4 / B1.7 / B10.2')
+add('Start procedure','Before the five lights go out',
+  '<div class="lights">'+[0,1,2,3,4].map(i=>'<span><i></i>+'+i+' s</span>').join('')+'</div>'+
+  caption('The first red light starts the sequence. The others illuminate a second apart. After the fifth, the starter decides when all five go dark.')+
+  table('To formation lap|On the grid',['40 min|Grand Prix pit exit opens for ten minutes.','30 min|Sprint pit exit opens for five minutes and one reconnaissance lap.','10 min|Only drivers, officials and technical staff remain.','5 min|Wheels fitted and tyre blankets disconnected.','3 min|Up to 16 people per team remain.','1 min|Teams start the engines and clear equipment.','15 sec|Crew contact or attached equipment means a pit-lane start.'])+
+  rows(['Blue to red','Once all cars return and stop on the grid, blue lights flash for five seconds before the red sequence. Practice starts are forbidden on the formation lap.'],
+  ['Electric assistance','The motor generally joins a standing start from 50 km/h. Exceptions cover FIA minimum acceleration commands and stall prevention after the start signal.'])+
+  note('Unauthorised setup changes in parc fermé also require a pit-lane start. Sporting Appendix 2 lists permitted work.'),'B3.5 / B5.2–11 / C5.2.11–12',true)
+add('Load / Deflection','How far can the wing flex?',
+  lead('An active wing moves on command. A flexible wing bends under load. To measure that second movement, inspectors apply a downward force and measure the change relative to the survival cell.')+
+  bars(20,['Symmetric · 2026',15],['Symmetric · 2027',10,true],['One side · 2026',20],['One side · 2027',15,true])+
+  caption('Maximum movement in millimetres. One test applies 1,000 N to each side simultaneously. The other applies 1,000 N to one side alone.')+
+  note('The symmetric limit drops by a third. With a linear response, minimum effective stiffness at the test point rises from 66.7 to 100 N/mm. Track downforce depends on other factors too.')+
+  rows(['Materials','The revised wording specifies magnesium alloys with aluminium and zinc for rims and permitted aluminium for brake calipers. Dampers must respond to motion at their ends, independent of inputs such as body acceleration.'],
+  ['Front and rear','Tyre mounting widths are 315 mm at the front and 401.3 mm at the rear, both within 0.5 mm. Front brake discs measure 325–345 mm in diameter against 260–280 mm at the rear.']),'C3.18.2 / C10.4–7 / C11.3 / C15.3 / 2026 C3.18.2')
+add('Technical scrutiny','From fuel samples to design files',
+  lead('After a race, scrutineers can ask three questions. Does the fuel match the approved sample? Did data travel through the permitted channels? Does the team have the right to use the design?')+
+  table('Fuel property|Minimum|Maximum|Unit',['Research octane number|95|102|RON','Lower heating value|38|41|MJ/kg','Density at 15°C|720|785|kg/m³','Oxygen by mass|6.70|7.10|%'])+
+  caption('Selected specifications from Article 16. The official result depends on the prescribed method and corrections in the table notes.')+
+  rows(['Telemetry','The car sends data through the designated FIA system. The reverse direction is limited to authorised signalling and exchanges needed to establish communications. Tyre pressure and temperature sensors use a designated supplier.'],
+  ['Design ownership','Teams develop the conceptual design of their listed components. Outsourcing has separate conditions. Standard, transferable, open-source and prescribed components each follow their own rules.'],
+  ['Investigations','General Appendix 3 covers access to devices and challenges to FIA requests. During an objection, preserving or copying a device is distinct from examining its contents. Confidentiality rules govern disclosure.']),'C6–8 / C10.7.4 / C16–18 / A5.7 / A8.2 / App. A3')
+add('Season outlook','One year at a time',
+  lead('Look near the end of the 2027 sporting rules and you may find the old 305 km figure. Check the appendix date. That page covers the following season.')+
+  table('Measure|2026|2027|2028 plan',['Grand Prix threshold · km|305|290|305','Fuel energy · MJ/h|3,000|3,150|3,400','Electric ceiling · kW|350|375|400','Charge window · MJ|4|4.5|5','Intake limit · bar|4.8|5|5.5'])+
+  rows(['Across the calendar','Cut 15 km from 23 ordinary races and you lose 345 km. Add four Sprints at roughly 100 km each and the net change is about 55 km more. This comparison keeps the calendar fixed and ignores rounding to whole laps.'],
+  ['At the first race','Watch the gap at detection, the tyres and the point where electric power tails off. A driver may qualify for overtake mode but run low on charge before the end of the straight.'])+
+  note('The 2027 car keeps its hybrid V6. The V8 belongs to the 2030 framework, with detailed rules to follow.'),'B App. 5 / C App. 7 / F App. 2 / WMSC 10.12.2026',true)
+
+const books = [
+  ['General provisions','a_general_provisions','01',88],
+  ['Sporting regulations','b_sporting','02',95],
+  ['Technical regulations','c_technical','05',285],
+  ['Team finances','d_financial_-_f1_teams','01',67],
+  ['Power unit finances','e_financial_-_pu_manufacturers','01',61],
+  ['Operational regulations','f_operational','02',71]
+]
+function source(letter) {
+  const [,name,issue] = books[letter.charCodeAt(0)-65]
+  return 'https://www.fia.com/system/files/documents/fia_2027_f1_regulations_-_section_'+name+'_-_iss_'+issue+'_-_2026-12-10.pdf'
+}
+function refs(letter, list, start=1) {
+  return '<section><h3>'+books[letter.charCodeAt(0)-65][0]+'</h3>'+list.map(([p,t],i)=>'<a target="_blank" rel="noopener noreferrer" class="jump" href="'+source(letter)+'#page='+p+'"><em>'+letter+(i+start)+'</em><b>'+t+'</b><small>'+pad(p)+' ↗</small></a>').join('')+'</section>'
+}
+const explanation = caption('Choose a heading to open the corresponding FIA rulebook. The number on the right is the page in that volume.')
+add('Reference / A + B','Championship and racing',explanation+
+  '<div class="refs">'+refs('A',[[5,'General principles'],[9,'Championship and points'],[13,'Entries and licences'],[17,'Sporting integrity'],[19,'Roles and responsibilities'],[27,'Investigations and reporting'],[31,'Hearings and penalties'],[39,'Confidentiality and privacy'],[42,'Enforcement and interpretation']])+
+  refs('B',[[4,'Event organisation and officials'],[17,'Format and timing'],[25,'Scrutineering and parc fermé'],[31,'Timed sessions'],[33,'Sprint and Grand Prix'],[54,'Tyre restrictions'],[61,'Movable wings and energy'],[65,'Cars and component pools'],[69,'Personnel limits'],[72,'Media and ceremonies'],[76,'Testing outside events']])+'</div>'+
+  note('For permitted parc fermé work and podium protocol, see pages 86 and 91 of the sporting rules. Power unit, fuel and oil supply requirements start on page 75 of the general provisions.'),'FIA 2027 / A issue 01 / B issue 02')
+add('Reference / C','The technical rulebook',explanation+
+  '<div class="refs">'+refs('C',[[8,'Compliance principles'],[11,'Coordinates and dimensions'],[14,'Aerodynamic components'],[66,'Mass and ballast'],[69,'Power unit and energy'],[94,'Fuel system'],[98,'Oil, cooling and intake'],[99,'Sensors and telemetry'],[109,'Transmission']])+
+  refs('C',[[118,'Suspension, steering and wheels'],[130,'Brakes'],[132,'Survival cell'],[143,'Safety structures and approval'],[167,'Safety equipment'],[172,'Materials and construction'],[185,'Fuel and engine oil'],[192,'Car component classes'],[202,'Power unit component classes']],10)+'</div>'+
+  '<h3>Selected appendices</h3>'+[[226,'C2','Bodywork reference volumes'],[247,'C4','Power unit supply perimeter'],[259,'C5','Approval and upgrades'],[280,'C7','Changes for future seasons']].map(([p,c,t])=>'<a class="jump" target="_blank" rel="noopener noreferrer" href="'+source('C')+'#page='+p+'"><em>'+c+'</em><b>'+t+'</b><small>'+p+' ↗</small></a>').join(''),
+  'FIA 2027 / C issue 05 / Appendices C1–7')
+add('Reference / D + E + F','Spending, testing and oversight',explanation+
+  '<div class="refs">'+refs('D',[[4,'General principles'],[6,'Team duties'],[7,'Staff duties'],[8,'Cost cap'],[10,'Exclusions'],[15,'Adjustments'],[22,'Reporting'],[23,'Cap administration'],[29,'Adjudication panel'],[35,'Team breaches'],[38,'Staff breaches'],[39,'Team penalties'],[41,'Staff penalties'],[42,'New entrants']])+
+  '<div>'+refs('E',[[3,'General principles'],[5,'Obligations and cap'],[8,'Exclusions'],[12,'Adjustments'],[21,'Reporting'],[23,'Cap administration'],[29,'Adjudication panel'],[33,'Types of breach'],[36,'Penalties']])+
+  refs('F',[[3,'Reserved article'],[4,'Environmental standards'],[5,'Factory shutdowns'],[8,'Aerodynamic testing'],[19,'Power unit test benches'],[30,'Workspace and IT separation']])+'</div></div>'+
+  caption('The operational volume reserves its first article. The 2028 aerodynamic testing changes begin on page 47.'),'FIA 2027 / D issue 01 / E issue 01 / F issue 02')
+add('Sources / 2027','Sources and methodology',
+  lead('This English edition adapts the Rosha guide of 23 December 2026. It draws on six FIA volumes dated 10 December 2026, covering 667 pages.')+
+  table('FIA|Regulations|Issue|Pages',books.map(([title,,issue,num],i)=>{
+    const id = 'ABCDEF'[i]
+    return [id,external(source(id),title),issue,num]
+  }))+
+  rows(['Further reading',[
+    external('https://www.fia.com/regulation/category/110','FIA regulations archive'),
+    external(calendar,'2027 calendar and circuit data'),
+    external('https://www.formula1.com/en/latest/article/formula-1-reveals-calendar-for-2027-season-with-10-sprint-events.5J8ePLyjRuMyWEIDNUKgY4','Formula 1 Sprint announcement'),
+    external('https://www.fia.com/news/rally-super-licences-and-new-era-v8s-formula-1-confirmed-final-fia-world-motor-sport-council','World Motor Sport Council decisions')
+  ].join('<br>')],
+  ['Method','The comparison uses the 2026 sporting rules, issue 9, and technical rules, issue 21. It excludes deleted text and separates future amendments. Lap counts use published track lengths.'],
+  ['Credits','Original Persian edition by Artin Zomorodian. The cover and pit-stop illustrations were generated with AI for the original issue. English typography uses Anton, Barlow and IBM Plex Mono.'])+
+  note('This independent guide summarises the regulations. For an official interpretation, consult the latest FIA text and event notices.'),'Formula 1 / 2027 · End of regulation guide',true)
+
+export const bahrain = {
+  title: 'Bahrain after dark',
+  category: 'Circuit guide',
+  body:
+    lead('A pass at Turn 1 often starts at Turn 15. Follow the clockwise lap of Bahrain International Circuit to see where drivers gain time and where they give it back.')+
+    circuitGuide()+
+    caption('Grand Prix layout · 5.412 km. The timing splits sit at Turn 5 and 48 m before Turn 13. The pit lane and start/finish marker are schematic. '+external('https://www.fia.com/system/files/decision-document/2025_sakhir_event_-_circuit_map_v4_-_bahrain_2025_0.pdf#page=2','FIA circuit map')+' · '+external('https://github.com/bacinger/f1-circuits/blob/master/circuits/bh-2002.geojson','Track data by Tomislav Bacinger'))+
+    stats(['5.412 km','Grand Prix layout'],['15','Corners · 9 right, 6 left'],['1:31.447','Race lap record · Pedro de la Rosa, 2005'])+
+    '<h2>Technical profile</h2>'+
+    table('Circuit specification|Grand Prix configuration',[
+      'Location|Sakhir, Bahrain',
+      'Opened|2004',
+      'Designer|Hermann Tilke',
+      'Driving direction|Clockwise',
+      'Pit straight|1,090 m',
+      'Other straights|555 m / 680 m / 750 m',
+      'Elevation difference|18 m',
+      'Maximum gradients|3.60% uphill / 5.60% downhill',
+      'Traditional race distance|308.238 km / 57 laps'
+    ])+
+    caption('The published historic race distance includes the start-line offset. Circuit length multiplied by laps gives a slightly different distance. '+external('https://www.bahraingp.com/corporate-sales/track-hire/','Circuit specifications')+' · '+external('https://www.formula1.com/en/information/bahrain-bahrain-international-circuit-sakhir.2CaIdaOTCgQ3Yfnb37NmSS','Official F1 circuit profile'))+
+    '<h2>Braking into Turn 1</h2>'+
+    '<p>The first corner combines the circuit’s longest straight with a tight exit. Brembo’s 2025 analysis gives a useful reference for the scale of the braking demand.</p>'+
+    stats(['313 → 66','Entry and exit speeds · km/h'],['2.89 s','Braking time'],['4.2 g','Reported deceleration'])+
+    table('Braking measure|2025 reference',[
+      'Circuit brake difficulty|4 out of 5',
+      'Time on brakes per lap|15.8 seconds',
+      'Braking share|Approximately 18% of lap time',
+      'Turn 1 brake pedal load|133 kg-force / approximately 1.30 kN'
+    ])+
+    caption('Figures describe Brembo’s 2025 reference conditions. Car specification, fuel load, tyres and track grip change the braking trace. '+external('https://www.brembo.com/it/motorsport/formula1/2025/facts-formula1-gp-bahrein','Brembo Bahrain technical analysis'))+
+    '<h2>Timing and performance</h2>'+
+    table('Measurement|Value|Interpretation',[
+      'First intermediate|At Turn 5|Separates the opening section from the technical middle sector',
+      'Second intermediate|48 m before Turn 13|Begins the final timed sector',
+      'Speed trap|158 m before Turn 1|Measures speed near the end of the pit straight',
+      'Record-lap mean speed|213.05 km/h|5.412 km divided by 91.447 seconds',
+      'Four published straights|3,075 m combined|About 56.8% of the nominal lap length'
+    ])+
+    caption('Mean speed and straight-length share are calculated from the circuit specifications. Straight length does not determine full-throttle time. Timing locations follow the 2025 FIA map. '+external('https://www.fia.com/system/files/decision-document/2025_sakhir_event_-_circuit_map_v4_-_bahrain_2025_0.pdf#page=2','FIA timing reference'))+
+    '<h2>Engineering the race</h2>'+
+    rows(
+      ['Traction and degradation','A car that repeatedly slides its rear tyres under acceleration generates excess heat and can lose pace late in a stint. Drivers must balance aggressive corner exits with tyre preservation.'],
+      ['Aerodynamics and energy','Sakhir demands a compromise between straight-line efficiency and cornering load. Frequent acceleration zones also create opportunities to recover and deploy hybrid energy. Actual deployment depends on the regulations, battery state and race control instructions.'],
+      ['The undercut','Fresh tyres may deliver enough extra pace to pass a rival through pit timing. Traffic after the stop, pit-lane time loss and the tyre warm-up phase can erase that advantage.'],
+      ['Changing conditions','Sand and wind can affect the racing surface. Practice and qualifying may occur at different temperatures from the race, so teams must interpret long-run pace in context.']
+    )+
+    caption('The 2025 weekend illustrated the importance of temperature and compound selection. Pirelli reported substantial thermal degradation during Friday running. '+external('https://www.formula1.com/en/latest/article/practice-debrief-are-mclaren-really-on-another-planet-in-the-bahrain-desert.557RxJ1Efir0tseGjKv0O1','2025 practice analysis'))+
+    '<h2>Three versions of Sakhir</h2>'+
+    '<p>In 2010, the Endurance layout added nine corners to the Grand Prix lap. The Outer layout used for the 2020 Sakhir Grand Prix took a shortcut across the circuit, bypassing much of the technical middle section. Compare the lengths and the race records for each route below.</p>'+
+    table('Layout|Length|Turns|F1 use',[
+      'Grand Prix|5.412 km|15|Standard Bahrain venue',
+      'Endurance|6.299 km|24|2010 Bahrain GP',
+      'Outer|3.543 km|11|2020 Sakhir GP'
+    ])+
+    bars(6.299,['Grand Prix · km',5.412,true],['Endurance · km',6.299],['Outer · km',3.543])+
+    caption('Fernando Alonso set the Endurance race record at 1:58.287 in 2010. George Russell covered the Outer lap in 55.404 seconds in 2020. '+external('https://www.bahraingp.com/blog/events/bahrain-gp-history/','BIC layout maps and records'))+
+    '<h2>2027 race weekend</h2>'+
+    '<p>Pre-season testing is scheduled for 24–27 February. Formula 1 returns on 12–14 March for Round 1 and the circuit’s debut Sprint. Published local start times are below (Arabia Standard Time, UTC+3).</p>'+
+    table('Date|Session|Local start',[
+      '12 Mar|Practice 1|14:30',
+      '12 Mar|Sprint qualifying|18:30',
+      '13 Mar|Sprint|15:00',
+      '13 Mar|Grand Prix qualifying|19:00',
+      '14 Mar|Grand Prix|18:00'
+    ])+
+    stats(['54 laps','Estimated 2027 Grand Prix distance'],['19 laps','Estimated 100 km Sprint distance'])+
+    note('Distance model: 53 × 5.412 = 286.836 km, while 54 × 5.412 = 292.248 km. A 19-lap Sprint covers approximately 102.828 km. Both estimates use the whole-lap threshold and omit the start-line offset. The official 2027 event page has yet to publish a Grand Prix lap count.')+
+    caption('Schedule announced before the event and subject to change. '+external('https://corp.formula1.com/2027-calendar-announced-with-10-sprint-events/','2027 calendar announcement')+' · '+external('https://www.formula1.com/en/latest/article/official-grand-prix-start-times-for-2027-f1-season-confirmed.1rQfmyNMmlfKoSXqRXuP6G.1rQfmyNMmlfKoSXqRXuP6G','Local start times')+' · '+external('https://www.formula1.com/en/racing/2027/bahrain','Official event page'))+
+    '<h2>Milestones</h2>'+
+    rows(
+      ['2004','The circuit staged the region’s first Formula 1 Grand Prix on 4 April. Michael Schumacher won for Ferrari, with teammate Rubens Barrichello second.'],
+      ['2014','The Grand Prix moved to an evening race, marking a decade since the inaugural event.'],
+      ['2020','Sakhir staged consecutive Formula 1 weekends, with the second using the shorter Outer configuration.'],
+      ['2025','Oscar Piastri secured McLaren’s first Grand Prix victory at Sakhir, ahead of George Russell and Lando Norris.'],
+      ['2026','The Bahrain Grand Prix was held at Sepang in Malaysia. Its results belong to that circuit’s configuration.']
+    )+
+    caption(external('https://www.bahraingp.com/blog/events/bahrain-gp-history/','Circuit history')+' · '+external('https://www.formula1.com/en/results/2004/races/755/bahrain/race-result','2004 race results')+' · '+external('https://www.formula1.com/en/results/2025/races/1257/bahrain/race-result','2025 race results')+' · '+external('https://www.formula1.com/en/results/2026/races/1308/bahrain/race-result','2026 race results'))+
+    note('Watch Turn 1 overtaking, front-wheel locking into Turn 10 and the pace difference between early and late stints. Together, these reveal how well a car balances braking, traction and tyre life at Bahrain.'),
+  ref: 'Updated 24 December 2026 · Artin Zomorodian'
+}
+
