@@ -84,7 +84,7 @@ export function render(n) {
     <div class="divider"></div>
     <button id="mark" title="Bookmark page" aria-label="Bookmark page">${icon('bookmark')}</button>
     ${fullButton()}`
-  const footer = `<footer>
+  const footer = `<footer class="reader-footer">
     <button data-open="pages" aria-label="All pages">${icon('grid')}<span>All pages</span></button>
     <div class="track">
       <input type="range" aria-label="Go to page" min="1" max="${pages.length}" value="${n}">
@@ -93,6 +93,7 @@ export function render(n) {
     </div>
     <span class="count"><b>${pad(n)}</b> / ${pages.length}</span>
     <div class="turn">${[-1,1].map(d=>`<button aria-label="${d===1?'Next':'Previous'} page" data-turn="${d}" ${pages[n+d-1]?'':'disabled'}>${icon('arrow')}</button>`).join('')}</div>
+    <small class="reader-credit">Updated 24 December 2026 · Artin Zomorodian</small>
   </footer>`
   return document(p.title,n===1?cover():article(p,n),controls,footer,directory(),n===1,n)
 }
