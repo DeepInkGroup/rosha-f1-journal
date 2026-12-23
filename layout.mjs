@@ -60,8 +60,8 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${preloadCover?'<link rel="preload" href="/cover.jpg" as="image">':''}
-  <link rel="stylesheet" href="/style.css?v=2">
-  <script defer src="/reader.js?v=2"></script>
+  <link rel="stylesheet" href="/style.css?v=3">
+  <script defer src="/reader.js?v=3"></script>
 </head>
 <body>
   <div class="cover-backdrop" aria-hidden="true"><div class="photo"></div></div>
@@ -79,7 +79,7 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
 const homeLink = `<a href="/" class="home-link">${icon('grid')}<span>All articles</span></a>`
 export function render(n) {
   const p = pages[n-1]
-  const controls = `<a href="/" class="home-link header-home">All articles</a>
+  const controls = `<a href="/" class="home-link header-home" aria-label="All articles">${icon('grid')}<span>All articles</span></a>
     <button data-open="contents" aria-label="Contents">${icon('list')}<span>Contents</span></button>
     <div class="divider"></div>
     <button id="mark" title="Bookmark page" aria-label="Bookmark page">${icon('bookmark')}</button>

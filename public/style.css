@@ -17,10 +17,10 @@ header,footer,.brand,.tools,.turn,.actions,.actions span,.cta,.eyebrow{display:f
 header,footer{padding:0 var(--edge);justify-content:space-between;position:relative;background:transparent;z-index:1}
 header a,header button,footer button{transition:background .18s,border-color .18s}
 header{height:clamp(70px,9.5vh,96px)}
-.brand{font:italic 900 30px/1 Barlow,sans-serif;letter-spacing:-1.3px;text-transform:uppercase}
+.brand{font:italic 900 30px/1 Barlow,sans-serif;letter-spacing:-1.3px;text-transform:uppercase;flex:none}
 .brand img{width:35px;margin-right:8px}
 .brand span{margin-left:22px;padding-left:22px;border-left:1px solid #404042;font:12px/21px var(--mono);letter-spacing:2px;color:#c4c4c4}
-.tools{gap:14px;margin-right:-10px}
+.tools{gap:14px;margin-right:-10px;flex:none}
 .tools button:not(:first-child),#close{width:44px}
 .divider{background:#ffffff35;width:1px;height:24px;margin:0 6px 0 15px}
 .tools .list{width:20px}
@@ -313,7 +313,13 @@ body:is(.shield,.inactive) dialog::backdrop{background:transparent;backdrop-filt
 body:is(.shield,.inactive) #privacyNotice{display:grid}
 .home-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;font-size:15px}
 .home-link:hover{color:var(--red)}
-.header-home{margin-right:10px}
+.header-home{margin-right:10px;padding:0 12px;border:1px solid #ffffff35;border-radius:3px}
+@media(max-width:960px){
+  .header-home{width:44px;padding:0;justify-content:center;margin-right:0}
+  .header-home span{display:none}
+  .tools{gap:6px}
+  .divider{margin-inline:4px}
+}
 .library{width:min(91%,1280px);margin:auto;padding:clamp(24px,4vh,60px) 0 40px}
 .library-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:36px}
 .library-heading h1{font-size:clamp(50px,8.5vw,110px);letter-spacing:-.01em}

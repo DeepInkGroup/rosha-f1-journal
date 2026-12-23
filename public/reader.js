@@ -230,7 +230,9 @@ function shield(e) {
   const capture = e.key==='PrintScreen' ||
     ((e.metaKey || e.ctrlKey) && e.shiftKey && e.code==='KeyS') ||
     (e.metaKey && e.shiftKey && ['Digit3','Digit4','Digit5'].includes(e.code))
-  if (e.key==='Meta') hideForShortcut()
+  // On Windows browsers report the Windows key as Meta (or OS in some engines).
+  // Hide at the first key event so Win+Shift+S is covered before its final chord.
+  if (e.key==='Meta' || e.key==='OS' || e.code==='MetaLeft' || e.code==='MetaRight') hideForShortcut()
   if (!capture) return
   restricted(e)
   hideForShortcut()
