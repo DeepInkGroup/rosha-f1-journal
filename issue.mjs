@@ -1,5 +1,6 @@
 import { circuitGuide } from './sakhir.mjs'
 import { jeddahGuide } from './jeddah.mjs'
+import { melbourneGuide } from './melbourne.mjs'
 
 export const pad = n => String(n).padStart(2,'0')
 export const url = n => n===1 ? '/articles/2027-regulations' : '/page/'+n
@@ -396,19 +397,54 @@ export const bahrain = {
   ref: 'Updated 24 December 2026 · Artin Zomorodian'
 }
 
-// Rotated sa-2021 centreline, north to the right. See public/circuit-license.txt.
-export function jeddahMap(labels=true) {
-  return `<svg viewBox="-10 -18 960 295" role="img" aria-label="Jeddah Corniche Circuit, with Turn 13 at the right and Turn 27 at the left">
-    <path d="M225,161 358,116 360,113 361,111 357,100 358,98 359,95 362,93 366,92 376,94 400,102 403,102 410,103 429,100 489,89 501,88 505,86 509,76 512,71 516,67 524,62 533,59 543,58 551,60 556,62 567,69 573,72 579,73 589,72 605,69 612,64 614,61 619,54 622,50 625,48 632,46 663,46 670,48 679,54 683,60 687,72 689,76 696,80 710,83 721,85 736,90 746,93 762,96 773,97 786,96 834,95 896,91 901,89 906,86 909,81 911,74 910,67 908,62 904,57 897,53 887,51 877,52 870,54 851,64 842,70 829,75 821,77 810,78 801,78 791,77 780,73 771,69 760,63 750,59 738,57 730,57 724,57 720,55 716,51 713,46 710,35 703,27 697,24 692,22 682,20 670,20 662,20 654,21 644,22 633,26 611,36 595,43 581,46 568,48 556,47 549,47 533,47 528,48 521,49 508,53 500,57 491,62 477,71 467,76 456,81 440,85 428,87 414,87 401,87 390,86 375,83 369,81 365,80 360,80 356,81 351,85 348,88 341,97 336,101 329,105 302,110 296,111 288,108 278,103 242,84 231,80 219,76 210,75 202,75 183,76 165,81 154,84 143,87 130,91 115,97 99,107 89,113 79,121 66,132 53,147 43,161 23,190 20,198 21,203 24,208 30,211 35,210 69,203 138,188 165,181 187,174 225,161Z" stroke="#69e0bf" stroke-width="${labels?7:13}" stroke-linejoin="round" fill="none"/>
-    ${labels ? `<g fill="#fff" font-family="Plex,monospace" font-size="32">
-      <path fill="#fff" d="M272 135l26 2-20 16Z"/>
-      <circle cx="360" cy="113" r="9"/><text x="346" y="163">T1</text>
-      <circle cx="911" cy="74" r="9"/><text x="857" y="139">T13</text>
-      <circle cx="24" cy="208" r="9"/><text x="9" y="257">T27</text>
-      <path d="M218 145l13 32" stroke="white" stroke-width="9"/><text x="192" y="215">S/F</text>
-    </g>` : ''}
-  </svg>`
+const ausResults = 'https://www.formula1.com/en/results/2025/races/1254/australia/'
+export const australia = {
+  title:'Australian Grand Prix',
+  category:'Circuit guide',
+  body:lead('On lap 44 in Melbourne, Lando Norris turned into the pits for intermediate tyres. Max Verstappen stayed out. For two laps, the lead of the Australian Grand Prix depended on how much rain would fall on the far side of the lake.')+
+    '<h2>One lap of Albert Park</h2>'+
+    '<p>Start at Turn 6 and follow the road along the lake. The old chicane has gone, so a mistake here costs time all the way to the fast left at Turn 9. Select a corner to follow the lap from the cockpit.</p>'+
+    melbourneGuide()+
+    caption('Albert Park · Melbourne, Australia. The map shows the 2025 sector boundaries and a schematic pit lane. '+external('https://www.fia.com/system/files/decision-document/2025_australian_grand_prix_-_event_notes_-_circuit_map_pit_lane_and_quarantine_zone.pdf#page=2','FIA circuit map')+' · '+external('https://program.grandprix.com.au/issue-0-formula-1/track-guide/','Australian GP corner guide'))+
+    stats(['5.278 km','Lap length'],['14','Corners · clockwise'],['1:19.813','Race lap record · Charles Leclerc, 2024'])+
+    '<h2>Technical profile</h2>'+
+    table('Circuit specification|Grand Prix configuration',[
+      'Location|Albert Park Lake, Melbourne, Victoria','First Melbourne Grand Prix|1996','Circuit type|Temporary street circuit','Key roads|Aughtie Drive and Lakeside Drive','2025 scheduled distance|58 laps · 306.124 km','2025 completed distance|57 laps'
+    ])+
+    caption('The 2025 classification covers one lap fewer than the scheduled distance. '+external('https://www.formula1.com/en/racing/2025/australia','F1 circuit profile')+' · '+external(ausResults+'race-result','Race classification'))+
+    '<h2>Braking into Turn 11</h2>'+
+    '<p>Turn 11 offers a chance to pass, but the move starts two corners earlier. A driver who rides too much kerb at Turn 9 may have to lift through Turn 10. By the time the braking boards come into view, the car ahead can already be out of reach.</p>'+
+    stats(['288 → 138','Entry and exit · km/h'],['2.16 s','Braking time'],['116 m','Braking distance'])+
+    table('Braking measure|Brembo 2026 simulation',['Circuit difficulty|2 out of 5','Braking zones per lap|4','Time on brakes|Less than 8 seconds per lap','Turn 11 pedal load|About 88 kg-force','Peak braking power|1,187 kW'])+
+    caption('Brembo modelled the 2026 cars. The figures describe a dry braking reference and cannot be applied directly to the wet 2025 race. '+external('https://www.brembo.com/en/motorsport/formula1/2026/facts-2026-australia','Brembo engineering analysis'))+
+    '<h2>Timing and performance</h2>'+
+    table('FIA timing point|2025 location|What to watch',['Speed trap|120 m before Turn 1|A strong exit from Turn 14 helps build speed down the straight.','First split|120 m before Turn 6|A wide exit at Turn 3 can compromise both bends that follow.','Second split|140 m before Turn 9|The second sector rewards speed along the lake.'])+
+    '<p>In dry qualifying, Norris averaged 253.0 km/h around the lap. Oscar Piastri missed pole by just 0.084 seconds. Both McLarens were more than three tenths clear of the second row.</p>'+
+    table('Driver|2025 qualifying|Gap to pole',['Lando Norris|1:15.096|Pole','Oscar Piastri|1:15.180|+0.084 s','Max Verstappen|1:15.481|+0.385 s','George Russell|1:15.546|+0.450 s'])+
+    caption('Average speed uses the 5.278 km lap and the pole time of 75.096 seconds. '+external(ausResults+'qualifying','Official qualifying times'))+
+    '<h2>Two laps in the rain</h2>'+
+    '<p>When Fernando Alonso crashed on lap 34, the Safety Car gave the leaders a cheaper opportunity to switch from intermediates to slicks. All three eventual podium finishers took it. Ten laps later, rain returned and the same three drivers faced a harder choice.</p>'+
+    `<figure class="race-graphic melbourne-stints"><figcaption>2025 podium · laps on each tyre type</figcaption>
+      ${[['Norris',44],['Verstappen',46],['Russell',44]].map(([name,stop])=>`<div class="pit-row"><span>${name}</span><div><b style="flex:34">34</b><b style="flex:${stop-34}">${stop-34}</b><b style="flex:${57-stop}">${57-stop}</b></div></div>`).join('')}
+      <div class="tyre-key"><span>Intermediates</span><span>Slicks</span></div>
+    </figure>`+
+    caption('Each row covers 57 laps, including Safety Car running. The colours track tyre type, so early passages through the pit lane are grouped together. '+external(ausResults+'pit-stop-summary','F1 pit stop summary'))+
+    '<p>Norris and Russell came in on lap 44. Verstappen inherited the lead and had two laps to see whether the shower would pass. It grew heavier. By the time he switched back to intermediates, the advantage had gone.</p>'+
+    '<p>Another Safety Car brought the field together for a final sprint. Verstappen finished just 0.895 seconds behind Norris. That margin tells us how close the restart was, but it cannot tell us how much time those extra laps on slicks cost.</p>'+
+    caption(external('https://www.formula1.com/en/latest/article/norris-beats-verstappen-to-victory-in-dramatic-australian-gp-opener-amid.5rKGxQHJoDl1P8stMSHlIN.html','Formula 1 race report')+' · '+external(ausResults+'race-result','Final results'))+
+    '<h2>Engineering the race</h2>'+
+    rows(['Changing grip','The public roads start the weekend with little racing rubber. Comparing Friday lap times without considering when each run took place can make a later setup look more effective than it was.'],['Kerbs and bumps','A stiff car can respond quickly in the change of direction at Turns 9 and 10. Too much stiffness can make a tyre skip over a bump, delaying the moment the driver can accelerate.'],['The tyre decision','A slick needs enough dry road to stay warm. An intermediate sheds water but overheats as the surface dries. In 2024 the usual dry strategy was medium, hard, hard. A year later, the leaders spent most of the race on intermediates.'])+
+    caption(external('https://press.pirelli.com/melbourne-writes-the-first-chapter-of-the-new-f1-season/','Pirelli on Melbourne tyre strategy'))+
+    '<h2>2027 race weekend</h2>'+
+    '<p>Melbourne hosts a Sprint weekend with just one practice session. The clocks go back an hour early on Sunday. The times below are local to the circuit.</p>'+
+    table('Date|Session|Local start',['2 Apr|Practice 1|12:30 AEDT','2 Apr|Sprint qualifying|16:30 AEDT','3 Apr|Sprint|12:00 AEDT','3 Apr|Grand Prix qualifying|16:00 AEDT','4 Apr|Grand Prix|15:00 AEST'])+
+    caption('AEDT is UTC+11 and AEST is UTC+10. Times are subject to change. '+external('https://www.formula1.com/en/racing/2027/australia','Official 2027 schedule'))+
+    '<h2>Milestones</h2>'+
+    rows(['1996','Melbourne took over from Adelaide, bringing Formula 1 to the roads around Albert Park Lake.'],['2022','A revised lap removed the old chicane on Lakeside Drive. Turn 1 was widened by 2.5 metres, giving drivers more room to race side by side.'],['2024','Charles Leclerc set the race lap record in a Ferrari.'],['2025','Norris won a rain-affected season opener ahead of Verstappen and Russell.'])+
+    note('During the Sprint, follow a pair of cars from Turn 9 through Turn 11. Watch the gap at the exit of Turn 10, then see how much of it the chasing driver can recover under braking.'),
+  ref:'Updated 24 December 2026 · Artin Zomorodian'
 }
+
 const results = 'https://www.formula1.com/en/results/2025/races/1258/saudi-arabia/'
 export const saudi = {
   title:'Saudi Arabian Grand Prix',

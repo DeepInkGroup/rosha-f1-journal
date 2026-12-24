@@ -29,30 +29,35 @@ const corners = [
   [728,949,743,1009,'Left','Attack or prepare','Brake late to challenge here, or turn a little later for a straighter exit. The second choice can set up a pass at Turn 1.']
 ]
 
-const paths = [
+export const paths = [
   'M595 812 L448 724 Q440 718 436 728 Q424 746 413 720 Q409 693 397 681 L331 615 Q295 630 280 601 Q276 593 276 575 Q272 555 246 543 Q240 540 226 541 Q219 541 197 509 Q189 497 201 480 Q210 465 202 453 Q191 437 186 418 Q183 395 147 355',
   'M147 355 L94 291 C68 259 36 301 73 322 Q134 344 145 386 Q152 429 163 446 Q174 458 159 480 Q144 504 195 546 Q239 564 256 584 Q286 629 301 638 Q312 645 342 655 Q367 664 389 695',
   'M389 695 Q401 710 410 739 Q413 749 437 747 Q448 746 472 769 Q482 779 484 804 Q489 872 517 894 Q590 974 720 960 Q738 954 724 936 Q655 852 595 812'
 ]
 
 export function jeddahGuide(){
+  return lapGuide(corners,paths,[12,21],'Jeddah Corniche Circuit',`
+      <path d="M680 885L649 812L530 730L471 737" fill="none" stroke="#bbb" stroke-width="3" stroke-dasharray="7 6"/>
+      <g fill="#ccc" font-family="Plex,monospace" font-size="21"><text x="605" y="730">PIT LANE</text><text x="530" y="855">START / FINISH</text></g>
+      <path d="M586 825l18 -26" stroke="white" stroke-width="13"/>
+      <path d="M555 781l-11 0 4 11M117 331l5 11-11 1M550 930l12-2-3-11" fill="none" stroke="#111" stroke-width="4"/>`)
+}
+
+export function lapGuide(corners,paths,splits,name,details){
   const buttons = [], notes = [], pins = [], dots = []
   corners.forEach(([x,y,lx,ly,side,title,body],i)=>{
-    const n=i+1, sector=n<=12?1:n<=21?2:3
+    const n=i+1, sector=n<=splits[0]?1:n<=splits[1]?2:3
     buttons.push(`<button class="apex" type="button" aria-label="Turn ${n}" aria-pressed="${!i}" style="left:${lx/8}%;top:${(ly-200)/8.8}%">${n}</button>`)
     pins.push(`<path class="leader" d="M${x} ${y}L${lx} ${ly}" stroke="#858992" stroke-width="2" ${i?'hidden':''}/>`)
     dots.push(`<circle class="apex-dot" cx="${x}" cy="${y}" r="10" ${i?'hidden':''}/>`)
     notes.push(`<section class="corner-note" ${i?'hidden':''}><div class="corner-meta" style="color:var(--s${sector})">Sector ${sector} &nbsp;/&nbsp; ${side}</div><h3>Turn ${String(n).padStart(2,'0')}</h3><strong>${title}</strong><p>${body}</p></section>`)
   })
-  return `<section class="lap-guide jeddah-guide" aria-label="Interactive Jeddah Corniche Circuit">
+  return `<section class="lap-guide jeddah-guide" aria-label="Interactive ${name}">
     <div class="lap-plan"><div class="lap-key">${paths.map((_,i)=>`<span style="--swatch:var(--s${i+1})">Sector ${i+1}</span>`).join('')}</div>
     <div class="lap-map" role="group" aria-label="Select a turn"><svg viewBox="0 200 800 880" aria-hidden="true">
       ${pins.join('')}
       ${paths.map((d,i)=>`<path d="${d}" stroke="var(--s${i+1})" stroke-width="13" stroke-linejoin="round" fill="none"/>`).join('')}
-      <path d="M680 885L649 812L530 730L471 737" fill="none" stroke="#bbb" stroke-width="3" stroke-dasharray="7 6"/>
-      <g fill="#ccc" font-family="Plex,monospace" font-size="21"><text x="605" y="730">PIT LANE</text><text x="530" y="855">START / FINISH</text></g>
-      <path d="M586 825l18 -26" stroke="white" stroke-width="13"/>
-      <path d="M555 781l-11 0 4 11M117 331l5 11-11 1M550 930l12-2-3-11" fill="none" stroke="#111" stroke-width="4"/>
+      ${details}
       ${dots.join('')}
     </svg>${buttons.join('')}</div></div>
     <div class="corner-panel"><div aria-live="polite" aria-atomic="true">${notes.join('')}</div><div class="corner-controls"><button type="button" aria-label="Previous turn">←</button><span>Select a turn</span><button type="button" aria-label="Next turn">→</button></div></div>

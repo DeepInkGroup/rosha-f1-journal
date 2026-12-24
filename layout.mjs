@@ -1,5 +1,5 @@
-import { pages, chapters, url, pad, bahrain, saudi, jeddahMap } from './issue.mjs'
-import { circuitOutline } from './sakhir.mjs'
+import { pages, chapters, url, pad, bahrain, saudi, australia } from './issue.mjs'
+import { poster } from './covers.mjs'
 
 const paths = {
   list:'M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4',
@@ -60,7 +60,7 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${preloadCover?'<link rel="preload" href="/cover.jpg" as="image">':''}
-  <link rel="stylesheet" href="/style.css?v=6">
+  <link rel="stylesheet" href="/style.css?v=7">
   <script defer src="/reader.js?v=6"></script>
 </head>
 <body>
@@ -106,13 +106,17 @@ export function renderLibrary() {
         <div class="card-art"><span>Formula 1<br><em>2027</em></span></div>
         <div class="card-info"><div><small>Regulations · 32 pages</small><h2>Formula 1 2027</h2><p>New rules, race mechanics and the full season explored in detail.</p></div>${icon('arrow')}</div>
       </a>
+      <a class="article-card bahrain-card" href="/articles/bahrain">
+        ${poster('bahrain')}
+        <div class="card-info"><div><small>Circuit guide · 7 min read</small><h2>${bahrain.title}</h2><p>Explore all 15 corners, then see how a lap 32 tyre gamble shaped the 2025 podium.</p></div>${icon('arrow')}</div>
+      </a>
       <a class="article-card jeddah-card" href="/articles/saudi-arabian-gp">
-        <div class="card-art"><span>JEDDAH<br><em>6.174 KM</em></span>${jeddahMap(false)}</div>
+        ${poster('jeddah')}
         <div class="card-info"><div><small>Circuit guide · 6 min read</small><h2>${saudi.title}</h2><p>How ten milliseconds decided pole and a fight at Turn 1 changed the race.</p></div>${icon('arrow')}</div>
       </a>
-      <a class="article-card bahrain-card" href="/articles/bahrain">
-        <div class="card-art"><span>BAHRAIN<br><em>5.412 KM</em></span>${circuitOutline()}</div>
-        <div class="card-info"><div><small>Circuit guide · 7 min read</small><h2>${bahrain.title}</h2><p>Explore all 15 corners, then see how a lap 32 tyre gamble shaped the 2025 podium.</p></div>${icon('arrow')}</div>
+      <a class="article-card melbourne-card" href="/articles/australian-gp">
+        ${poster('melbourne')}
+        <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${australia.title}</h2><p>Trace all 14 turns at Albert Park and see how two laps in the rain decided the 2025 race.</p></div>${icon('arrow')}</div>
       </a>
     </div>
   </section>`,'',`<footer class="library-footer"><span>Rosha F1 Journal</span><span>Updated 24 December 2026 · Artin Zomorodian</span></footer>`)
@@ -120,6 +124,7 @@ export function renderLibrary() {
 
 export const renderBahrain = () => renderCircuit(bahrain,'bahrain','2027 &nbsp;/&nbsp; Sakhir')
 export const renderSaudi = () => renderCircuit(saudi,'saudi','Jeddah Corniche Circuit')
+export const renderAustralia = () => renderCircuit(australia,'australia','Melbourne · Albert Park')
 function renderCircuit(guide,slug,location) {
   const content = `<article class="night bahrain-article"><div class="sheet">
     <div class="folio"><span>${guide.category}</span><span>${location}</span></div>

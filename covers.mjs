@@ -1,0 +1,35 @@
+import { sectors } from './sakhir.mjs'
+import { paths } from './jeddah.mjs'
+import { melbournePaths } from './melbourne.mjs'
+
+const covers = {
+  bahrain:['01','Bahrain','Sakhir','5.412',15,'#ff8053','#893323',sectors,'translate(469 157) rotate(-12) scale(.37) translate(-375 -267)'],
+  jeddah:['02','Jeddah','Corniche','6.175',27,'#55e4bf','#11665f',paths,'translate(467 158) rotate(-6) scale(.33) translate(-390 -620)'],
+  melbourne:['03','Melbourne','Albert Park','5.278',14,'#87c6ff','#214c93',melbournePaths,'translate(478 158) rotate(-8) scale(.296) translate(-410 -615)']
+}
+
+export function poster(id){
+  const [round,city,venue,km,turns,ink,shade,track,transform]=covers[id]
+  return `<svg class="circuit-poster" viewBox="0 0 640 320" role="img" aria-label="${city}, ${venue}, ${km} kilometres, ${turns} turns">
+    <defs>
+      <radialGradient id="sky-${id}" cx="77%" cy="47%" r="74%"><stop stop-color="${shade}"/><stop offset="1" stop-color="#101217"/></radialGradient>
+      <pattern id="grid-${id}" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#ffffff38"/></pattern>
+      <path id="line-${id}" d="${track.join(' ')}" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    </defs>
+    <rect width="640" height="320" fill="url(#sky-${id})"/>
+    <rect width="640" height="320" fill="url(#grid-${id})"/>
+    <g transform="${transform}">
+      ${Array.from({length:13},(_,i)=>`<use href="#line-${id}" transform="translate(${i*9} ${i*14})" stroke="${ink}" stroke-opacity="${.32-i*.022}" stroke-width="3"/>`).join('')}
+      <use href="#line-${id}" stroke="#0a1119" stroke-width="32"/>
+      <use href="#line-${id}" stroke="#fff9ee" stroke-width="15"/>
+    </g>
+    <g font-family="Plex, monospace" font-size="17" letter-spacing="2" fill="${ink}">
+      <path d="M30 30h39l-6 15H24z" fill="${ink}"/>
+      <text x="82" y="44">2027 / RD ${round}</text>
+      <text x="28" y="207">${venue.toUpperCase()}</text>
+      <text x="28" y="291" fill="#fff">${km} KM<tspan fill="${ink}">  /  </tspan>${turns} TURNS</text>
+    </g>
+    <text x="25" y="173" font-family="Anton,Impact,sans-serif" font-size="${city==='Melbourne'?59:78}" fill="#fff9ee">${city.toUpperCase()}</text>
+    <path d="M28 257H290" stroke="${ink}" stroke-opacity=".6"/>
+  </svg>`
+}
