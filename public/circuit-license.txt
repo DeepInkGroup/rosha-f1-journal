@@ -1,4 +1,4 @@
-Bahrain circuit centreline adapted from https://github.com/bacinger/f1-circuits
+Bahrain and Jeddah circuit centrelines adapted from https://github.com/bacinger/f1-circuits
 MIT License
 Copyright (c) 2019-2025 Tomislav Bacinger
 

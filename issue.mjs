@@ -291,31 +291,6 @@ add('Sources / 2027','Sources and methodology',
   ['Credits','Original Persian edition by Artin Zomorodian. The cover and pit-stop illustrations were generated with AI for the original issue. English typography uses Anton, Barlow and IBM Plex Mono.'])+
   note('This independent guide summarises the regulations. For an official interpretation, consult the latest FIA text and event notices.'),'Formula 1 / 2027 · End of regulation guide',true)
 
-const repeatArt = (count, draw) => Array.from({length:count},(_,i)=>draw(i)).join('')
-const skyline = `<svg class="sakhir-sky" viewBox="0 0 960 270" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Sakhir’s spiral tower and floodlit pit straight at dusk">
-  <defs>
-    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#10152a"/><stop offset=".46" stop-color="#684358"/><stop offset=".77" stop-color="#ff9255"/><stop offset="1" stop-color="#371d30"/></linearGradient>
-    <radialGradient id="lamp"><stop stop-color="#fff"/><stop offset=".15" stop-color="#ffebba" stop-opacity=".6"/><stop offset="1" stop-color="#ffdcab" stop-opacity="0"/></radialGradient>
-    <linearGradient id="glass"><stop stop-color="#191a27"/><stop offset=".38" stop-color="#db8154"/><stop offset=".6" stop-color="#553644"/><stop offset="1" stop-color="#181823"/></linearGradient>
-  </defs>
-  <path fill="url(#dusk)" d="M0 0H960V270H0z"/>
-  ${repeatArt(65,i=>`<circle cx="${i*179%960}" cy="${i*i*13%122}" r=".8" fill="#fff9"/>`)}
-  <circle cx="350" cy="159" r="32" fill="#ffe0a2"/>
-  <path fill="#783d43" d="M0 157Q160 195 296 171T600 185L960 135V270H0Z"/>
-  <path fill="#291f30" d="M0 185Q150 140 400 202L960 166V270H0Z"/>
-  <g transform="translate(596 49)">
-    <path stroke="#12131d" stroke-width="3" d="M0 0V-36"/><path fill="#ff4438" d="M0-36l32 5-32 7z"/>
-    <path fill="url(#glass)" d="M-46 0H46L32 165H-32Z"/>
-    ${repeatArt(8,i=>`<g transform="translate(0 ${i*19}) scale(${1-i*.026} 1)"><ellipse rx="60" ry="7" fill="#171824"/><path d="M-60 0Q-40 12 60 0L53 5Q0 15-53 5Z" fill="#ffe1ac"/><path d="M-56 5L56 19" stroke="#ff6545" stroke-width="3"/></g>`)}
-  </g>
-  <path fill="#12131c" d="M0 130L425 206H960V270H0Z"/>
-  ${repeatArt(9,i=>`<g transform="translate(${440-420*.75**i} 215) scale(${.78**i})"><path stroke="#151520" stroke-width="5" d="M0 0V-153"/><circle cy="-153" r="72" fill="url(#lamp)"/><rect x="-20" y="-158" width="40" height="10" fill="#fffde7"/></g>`)}
-  <path stroke="#ffe6a7" stroke-dasharray="6 4" stroke-width="3" d="M0 185L425 211H960"/>
-  <path fill="#35303c" d="M0 236L425 218L960 240V270H0Z"/>
-  <path fill="#ff3829" d="M0 256L425 218L0 264ZM960 244L425 218L960 254Z"/>
-  <path stroke="#ffd4ab" d="M0 245L425 218L960 236" fill="none"/>
-</svg>`
-
 const podium = [['Piastri',14],['Russell',13],['Norris',10]]
 const compounds = [['Soft',295,'#ff584a'],['Medium',517,'#f8cd52'],['Hard',316,'#eef1f5']]
 const totalLaps = compounds.reduce((sum,[,laps])=>sum+laps,0)
@@ -325,7 +300,6 @@ export const bahrain = {
   category: 'Circuit guide',
   body:
     lead('A pass at Turn 1 often starts at Turn 15. Follow the clockwise lap of Bahrain International Circuit to see where drivers gain time and where they give it back.')+
-    skyline+
     '<h2>One lap of Sakhir</h2><p>Watch how early a driver can straighten the steering through Turn 15. Every extra kilometre per hour carried onto the pit straight helps for the next 1,090 metres. Select a corner to follow the lap.</p>'+
     circuitGuide()+
     caption('Grand Prix layout · 5.412 km. The timing splits sit at Turn 5 and 48 m before Turn 13. The pit lane and start/finish marker are schematic. '+external('https://www.fia.com/system/files/decision-document/2025_sakhir_event_-_circuit_map_v4_-_bahrain_2025_0.pdf#page=2','FIA circuit map')+' · '+external('https://github.com/bacinger/f1-circuits/blob/master/circuits/bh-2002.geojson','Track data by Tomislav Bacinger'))+
@@ -419,5 +393,55 @@ export const bahrain = {
     caption(external('https://www.bahraingp.com/blog/events/bahrain-gp-history/','Circuit history')+' · '+external('https://www.formula1.com/en/results/2004/races/755/bahrain/race-result','2004 race results')+' · '+external('https://www.formula1.com/en/results/2025/races/1257/bahrain/race-result','2025 race results')+' · '+external('https://www.formula1.com/en/results/2026/races/1308/bahrain/race-result','2026 race results'))+
     note('Watch Turn 1 overtaking, front-wheel locking into Turn 10 and the pace difference between early and late stints. Together, these reveal how well a car balances braking, traction and tyre life at Bahrain.'),
   ref: 'Updated 24 December 2026 · Artin Zomorodian'
+}
+
+// Rotated sa-2021 centreline, north to the right. See public/circuit-license.txt.
+export function jeddahMap(labels=true) {
+  return `<svg viewBox="-10 -18 960 295" role="img" aria-label="Jeddah Corniche Circuit, with Turn 13 at the right and Turn 27 at the left">
+    <path d="M225,161 358,116 360,113 361,111 357,100 358,98 359,95 362,93 366,92 376,94 400,102 403,102 410,103 429,100 489,89 501,88 505,86 509,76 512,71 516,67 524,62 533,59 543,58 551,60 556,62 567,69 573,72 579,73 589,72 605,69 612,64 614,61 619,54 622,50 625,48 632,46 663,46 670,48 679,54 683,60 687,72 689,76 696,80 710,83 721,85 736,90 746,93 762,96 773,97 786,96 834,95 896,91 901,89 906,86 909,81 911,74 910,67 908,62 904,57 897,53 887,51 877,52 870,54 851,64 842,70 829,75 821,77 810,78 801,78 791,77 780,73 771,69 760,63 750,59 738,57 730,57 724,57 720,55 716,51 713,46 710,35 703,27 697,24 692,22 682,20 670,20 662,20 654,21 644,22 633,26 611,36 595,43 581,46 568,48 556,47 549,47 533,47 528,48 521,49 508,53 500,57 491,62 477,71 467,76 456,81 440,85 428,87 414,87 401,87 390,86 375,83 369,81 365,80 360,80 356,81 351,85 348,88 341,97 336,101 329,105 302,110 296,111 288,108 278,103 242,84 231,80 219,76 210,75 202,75 183,76 165,81 154,84 143,87 130,91 115,97 99,107 89,113 79,121 66,132 53,147 43,161 23,190 20,198 21,203 24,208 30,211 35,210 69,203 138,188 165,181 187,174 225,161Z" stroke="#69e0bf" stroke-width="${labels?7:13}" stroke-linejoin="round" fill="none"/>
+    ${labels ? `<g fill="#fff" font-family="Plex,monospace" font-size="32">
+      <path fill="#fff" d="M272 135l26 2-20 16Z"/>
+      <circle cx="360" cy="113" r="9"/><text x="346" y="163">T1</text>
+      <circle cx="911" cy="74" r="9"/><text x="857" y="139">T13</text>
+      <circle cx="24" cy="208" r="9"/><text x="9" y="257">T27</text>
+      <path d="M218 145l13 32" stroke="white" stroke-width="9"/><text x="192" y="215">S/F</text>
+    </g>` : ''}
+  </svg>`
+}
+const results = 'https://www.formula1.com/en/results/2025/races/1258/saudi-arabia/'
+export const saudi = {
+  title:'Saudi Arabian Grand Prix',
+  category:'Circuit guide',
+  body: lead('Ten milliseconds separated Max Verstappen and Oscar Piastri over a lap of Jeddah in 2025. At the average speed of the pole lap, that gap works out to about 71 centimetres. By the first corner on Sunday, the two cars were side by side.')+
+    `<figure class="race-graphic jeddah-map"><figcaption>Jeddah Corniche Circuit · Red Sea coast</figcaption>${jeddahMap()}</figure>`+
+    caption('The arrow shows the run from the start and finish line (S/F) towards Turn 1. North is to the right. '+external('https://github.com/bacinger/f1-circuits/blob/master/circuits/sa-2021.geojson','Track data by Tomislav Bacinger'))+
+    stats(['6.174 km','Lap length · 2025'],['27','Turns'],['254.6','Pole lap average · km/h'])+
+    '<h2>Where the lap turns</h2>'+
+    '<p>Look at the narrow strip of asphalt between the two ends of the map. The cars pass through it twice, in opposite directions. From an onboard camera, the walls hide much of what comes next. Watch where the driver puts the car before each change of direction.</p>'+
+    rows(
+      ['Turns 1–2','The pit straight ends in a left-right chicane. A driver who dives up the inside for the left arrives on the outside for the right. Watch whether the attacking car can slow down enough to leave room through the second apex.'],
+      ['Turns 3–12','Follow the steering wheel through the rapid changes of direction. A correction on one exit can leave the car on the wrong side of the road for the next corner. That forces a tighter line and often a lift off the throttle.'],
+      ['Turn 13','At the northern end, the road tilts inward by about 12 degrees. The banking helps turn the car as it sweeps left. A driver can carry speed deep into the bend, but running wide too soon leaves little space to accelerate out.'],
+      ['Turns 14–23','The field heads back along the coast. A car set up for low drag gains speed on the fast stretches. The price shows up when the driver needs front grip to change direction through Turns 22 and 23.'],
+      ['Turns 24–27','The last run builds speed all the way to the braking zone for Turn 27. A following driver has a choice. Attack the final left immediately, or leave a small gap, turn in late and aim for a better exit onto the pit straight.']
+    )+
+    caption(external('https://jeddahcircuit.com/en','Circuit guide and banking')+' · '+external('https://www.formula1.com/en/racing/2025/saudi-arabia','F1 2025 circuit specifications'))+
+    '<h2>Ten milliseconds for pole</h2>'+
+    table('Driver|Final qualifying lap|Gap',[
+      'Max Verstappen|1:27.294|Pole','Oscar Piastri|1:27.304|+0.010 s','George Russell|1:27.407|+0.113 s','Charles Leclerc|1:27.670|+0.376 s'
+    ])+
+    caption('The pole lap took 87.294 seconds over 6,174 metres. At 70.73 metres per second, a hundredth of a second covers 0.707 metres. The drivers set their times on separate runs. '+external(results+'qualifying','Official qualifying times'))+
+    '<h2>The lead changes in the pits</h2>'+
+    '<p>Piastri drew alongside on the inside of Turn 1. Verstappen went off the track and came back ahead. The stewards gave him a five-second penalty for gaining an advantage. He served it at his stop on lap 21, two laps after Piastri had pitted. When Verstappen rejoined, the McLaren was ahead.</p>'+
+    `<figure class="race-graphic jeddah-stints"><figcaption>2025 podium · laps before and after each stop</figcaption>
+      ${[['Piastri',19],['Verstappen',21],['Leclerc',29]].map(([driver,lap])=>`<div class="pit-row"><span>${driver}</span><div><b style="flex:${lap}">${lap}</b><b style="flex:${50-lap}">${50-lap}</b></div></div>`).join('')}
+    </figure>`+
+    '<p>Charles Leclerc stayed out until lap 29. That left him with just 21 laps to cover on his second set of tyres. George Russell, who had started one place ahead of him, had already spent nine laps on his. Leclerc caught and passed Russell to take third, then held off Lando Norris by 1.092 seconds.</p>'+
+    '<p>Piastri won by 2.843 seconds. It is tempting to subtract the penalty and declare Verstappen the winner. That calculation misses what track position bought Piastri. He could choose his line in clean air while Verstappen had to close the gap and find a way past.</p>'+
+    caption(external(results+'pit-stop-summary','Pit stops')+' · '+external(results+'race-result','Race classification')+' · '+external('https://www.formula1.com/en/latest/article/piastri-clinches-victory-in-saudi-arabia-from-verstappen-and-leclerc-as.1XBezBwUfLfjOayPSKNs41','F1 race report'))+
+    '<h2>Back to Jeddah</h2>'+
+    '<p>The Saudi Arabian Grand Prix is scheduled for 19–21 March 2027. During qualifying, watch the steering corrections through the opening sequence. On Sunday, follow a pair of cars from Turn 27 into Turn 1. The move that looks like late braking often begins with an earlier return to the throttle.</p>'+
+    caption(external('https://ticketing.formula1.com/saudi-arabia/','2027 event details')),
+  ref:'Updated 24 December 2026 · Artin Zomorodian'
 }
 

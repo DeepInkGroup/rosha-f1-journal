@@ -1,4 +1,4 @@
-import { pages, chapters, url, pad, bahrain } from './issue.mjs'
+import { pages, chapters, url, pad, bahrain, saudi, jeddahMap } from './issue.mjs'
 import { circuitOutline } from './sakhir.mjs'
 
 const paths = {
@@ -60,8 +60,8 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${preloadCover?'<link rel="preload" href="/cover.jpg" as="image">':''}
-  <link rel="stylesheet" href="/style.css?v=4">
-  <script defer src="/reader.js?v=3"></script>
+  <link rel="stylesheet" href="/style.css?v=5">
+  <script defer src="/reader.js?v=5"></script>
 </head>
 <body>
   <div class="cover-backdrop" aria-hidden="true"><div class="photo"></div></div>
@@ -106,6 +106,10 @@ export function renderLibrary() {
         <div class="card-art"><span>Formula 1<br><em>2027</em></span></div>
         <div class="card-info"><div><small>Regulations · 32 pages</small><h2>Formula 1 2027</h2><p>New rules, race mechanics and the full season explored in detail.</p></div>${icon('arrow')}</div>
       </a>
+      <a class="article-card jeddah-card" href="/articles/saudi-arabian-gp">
+        <div class="card-art"><span>JEDDAH<br><em>6.174 KM</em></span>${jeddahMap(false)}</div>
+        <div class="card-info"><div><small>Circuit guide · 3 min read</small><h2>${saudi.title}</h2><p>How ten milliseconds decided pole and a fight at Turn 1 changed the race.</p></div>${icon('arrow')}</div>
+      </a>
       <a class="article-card bahrain-card" href="/articles/bahrain">
         <div class="card-art"><span>BAHRAIN<br><em>5.412 KM</em></span>${circuitOutline()}</div>
         <div class="card-info"><div><small>Circuit guide · 7 min read</small><h2>${bahrain.title}</h2><p>Explore all 15 corners, then see how a lap 32 tyre gamble shaped the 2025 podium.</p></div>${icon('arrow')}</div>
@@ -114,13 +118,15 @@ export function renderLibrary() {
   </section>`,'',`<footer class="library-footer"><span>Rosha F1 Journal</span><span>Updated 24 December 2026 · Artin Zomorodian</span></footer>`)
 }
 
-export function renderBahrain() {
+export const renderBahrain = () => renderCircuit(bahrain,'bahrain','2027 &nbsp;/&nbsp; Sakhir')
+export const renderSaudi = () => renderCircuit(saudi,'saudi','Jeddah Corniche Circuit')
+function renderCircuit(guide,slug,location) {
   const content = `<article class="night bahrain-article"><div class="sheet">
-    <div class="folio"><span>${bahrain.category}</span><span>2027 &nbsp;/&nbsp; Sakhir</span></div>
-    <h1>${bahrain.title}</h1>
-    ${bahrain.body}
-    <div class="sources">${bahrain.ref}</div>
+    <div class="folio"><span>${guide.category}</span><span>${location}</span></div>
+    <h1>${guide.title}</h1>
+    ${guide.body}
+    <div class="sources">${guide.ref}</div>
   </div></article>`
-  const bookmark = `<button id="articleMark" aria-label="Bookmark article" title="Bookmark article">${icon('bookmark')}</button>`
-  return document(bahrain.title,content,homeLink+bookmark+fullButton(),`<footer class="article-footer">${homeLink}<span>Updated 24 December 2026 · Artin Zomorodian</span></footer>`)
+  const bookmark = `<button id="articleMark" data-guide="${slug}" aria-label="Bookmark article" title="Bookmark article">${icon('bookmark')}</button>`
+  return document(guide.title,content,homeLink+bookmark+fullButton(),`<footer class="article-footer">${homeLink}<span>Updated 24 December 2026 · Artin Zomorodian</span></footer>`)
 }

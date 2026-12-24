@@ -175,12 +175,12 @@ if (lapGuide) {
 const full = $('#full')
 const articleMark = $('#articleMark')
 if (articleMark) {
-  const key = 'rosha-bahrain-bookmarked'
+  const key = 'rosha-'+articleMark.dataset.guide+'-bookmarked'
   let saved = false
   try {
     const value = localStorage.getItem(key)
     saved = value === null
-      ? new Set(JSON.parse(localStorage.getItem('rosha-2027-bookmarks'))).has(33)
+      ? articleMark.dataset.guide === 'bahrain' && new Set(JSON.parse(localStorage.getItem('rosha-2027-bookmarks'))).has(33)
       : value === 'true'
   } catch {}
   function updateArticleBookmark() {

@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join } from 'node:path'
-import { render, renderLibrary, renderBahrain } from './layout.mjs'
+import { render, renderLibrary, renderBahrain, renderSaudi } from './layout.mjs'
 import { pages, url } from './issue.mjs'
 
 // GITHUB_REPOSITORY makes project links work under /repository-name/.
@@ -26,6 +26,7 @@ function writeDocument(path, content) {
 
 writeDocument('/', renderLibrary())
 writeDocument('/articles/bahrain', renderBahrain())
+writeDocument('/articles/saudi-arabian-gp', renderSaudi())
 pages.forEach((_, index) => writeDocument(url(index + 1), render(index + 1)))
 
 const allowed = new Set(['.woff2', '.css', '.js', '.jpg', '.svg', '.txt'])

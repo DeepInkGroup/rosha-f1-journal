@@ -1,7 +1,7 @@
 import { createServer } from 'node:http'
 import { readFileSync, readdirSync } from 'node:fs'
 import { extname } from 'node:path'
-import { render, renderLibrary, renderBahrain } from './layout.mjs'
+import { render, renderLibrary, renderBahrain, renderSaudi } from './layout.mjs'
 import { pages, url } from './issue.mjs'
 
 const mime = { '.woff2':'font/woff2', '.css':'text/css', '.js':'text/javascript', '.jpg':'image/jpeg', '.svg':'image/svg+xml', '.txt':'text/plain' }
@@ -14,6 +14,7 @@ for (const file of readdirSync(root, {recursive:true})) {
 const documents = new Map(pages.map((_,i) => [url(i + 1),render(i + 1)]))
 documents.set('/',renderLibrary())
 documents.set('/articles/bahrain',renderBahrain())
+documents.set('/articles/saudi-arabian-gp', renderSaudi())
 export function serve(req, res) {
   res.setHeader('X-Content-Type-Options','nosniff')
   res.setHeader('Referrer-Policy','no-referrer')
