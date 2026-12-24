@@ -21,7 +21,9 @@ header{height:clamp(70px,9.5vh,96px)}
 .brand img{width:35px;margin-right:8px}
 .brand span{margin-left:22px;padding-left:22px;border-left:1px solid #404042;font:12px/21px var(--mono);letter-spacing:2px;color:#c4c4c4}
 .tools{gap:14px;margin-right:-10px;flex:none}
-.tools button:not(:first-child),#close{width:44px}
+.tools :is(#mark,#articleMark,#full),#close{width:44px}
+.tools [data-open="contents"]{width:max-content;min-width:44px;white-space:nowrap}
+.tools>*{flex:none}
 .divider{background:#ffffff35;width:1px;height:24px;margin:0 6px 0 15px}
 .tools .list{width:20px}
 #mark[aria-pressed=true],#articleMark[aria-pressed=true]{color:var(--red)}
@@ -92,7 +94,6 @@ button:disabled{opacity:.32;cursor:default}
   .brand img{width:28px;margin-right:6px}
   .brand span,.divider,.tools span,footer button span{display:none}
   .tools{gap:0}
-  .tools button:first-child{width:44px}
   footer{gap:16px;height:calc(68px + env(safe-area-inset-bottom))}
   footer>button{width:34px;margin-left:-7px}
   .turn{gap:7px}
@@ -313,7 +314,7 @@ body:is(.shield,.inactive) dialog::backdrop{background:transparent;backdrop-filt
 body:is(.shield,.inactive) #privacyNotice{display:grid}
 .home-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;white-space:nowrap;font-size:15px}
 .home-link:hover{color:var(--red)}
-.header-home{margin-right:10px;padding:0 12px;border:1px solid #ffffff35;border-radius:3px}
+.header-home{margin-right:10px;padding:0 12px;border:1px solid var(--line);border-radius:3px}
 @media(max-width:960px){
   .header-home{width:44px;padding:0;justify-content:center;margin-right:0}
   .header-home span{display:none}
@@ -343,7 +344,8 @@ body:is(.shield,.inactive) #privacyNotice{display:grid}
 .bahrain-article .sheet .rows{margin-top:16px}
 .bahrain-article .sheet .rows section:first-child{border-top:0}
 @media(max-width:750px){
-  .header-home{display:none}
+  .tools{gap:0}
+  .tools .home-link{width:44px;justify-content:center}
   .library-heading{display:block;margin-bottom:24px}
   .library-heading p{margin-top:12px}
   .article-grid{grid-template-columns:1fr;gap:20px}
@@ -356,6 +358,22 @@ body:is(.shield,.inactive) #privacyNotice{display:grid}
 }
 
 /* Sakhir circuit */
+@media(max-width:360px){
+  header{padding-inline:10px}
+  .tools{margin-right:0}
+  .brand{font-size:21px}
+}
+.sakhir-sky{display:block;width:100%;height:clamp(150px,24vw,265px);background:#10121a}
+.race-graphic{background:#0d1015;padding:clamp(14px,3vw,32px);border-block:1px solid var(--rule)}
+.race-graphic figcaption{font:12px/1.6 var(--mono);letter-spacing:1px;text-transform:uppercase;color:#e1c7a4;margin-bottom:20px}
+.tyre-grid{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}
+.tyre-grid b{display:grid;place-items:center;width:min(100%,156px);aspect-ratio:1;margin:0 auto 12px;border-radius:50%;background:radial-gradient(closest-side,#111419 76%,transparent 77%),conic-gradient(var(--rubber) var(--share),#292d33 0);font:clamp(16px,3.8vw,38px) var(--big)}
+.tyre-grid small{display:block;color:#bbb;font:12px var(--mono)}
+.pit-row{display:grid;grid-template-columns:4em 1fr;gap:8px;align-items:center;margin:10px 0;font-size:15px}
+.pit-row div{display:flex;gap:2px}
+.pit-row b{background:#f1c084;color:#141619;text-align:center;padding:7px 0;font:13px var(--mono)}
+.pit-row b:first-child{background:#ff6754}
+.pit-row b:last-child{background:#e4e5e7}
 .byline{font:12px/1.6 var(--mono);color:var(--muted)}
 .reader-footer{padding-bottom:18px}
 .reader-credit{position:absolute;bottom:7px;left:0;width:100%;text-align:center;font:9px/1.3 var(--mono);color:#96989b}

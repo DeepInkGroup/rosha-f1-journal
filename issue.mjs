@@ -291,11 +291,42 @@ add('Sources / 2027','Sources and methodology',
   ['Credits','Original Persian edition by Artin Zomorodian. The cover and pit-stop illustrations were generated with AI for the original issue. English typography uses Anton, Barlow and IBM Plex Mono.'])+
   note('This independent guide summarises the regulations. For an official interpretation, consult the latest FIA text and event notices.'),'Formula 1 / 2027 · End of regulation guide',true)
 
+const repeatArt = (count, draw) => Array.from({length:count},(_,i)=>draw(i)).join('')
+const skyline = `<svg class="sakhir-sky" viewBox="0 0 960 270" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of Sakhir’s spiral tower and floodlit pit straight at dusk">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#10152a"/><stop offset=".46" stop-color="#684358"/><stop offset=".77" stop-color="#ff9255"/><stop offset="1" stop-color="#371d30"/></linearGradient>
+    <radialGradient id="lamp"><stop stop-color="#fff"/><stop offset=".15" stop-color="#ffebba" stop-opacity=".6"/><stop offset="1" stop-color="#ffdcab" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glass"><stop stop-color="#191a27"/><stop offset=".38" stop-color="#db8154"/><stop offset=".6" stop-color="#553644"/><stop offset="1" stop-color="#181823"/></linearGradient>
+  </defs>
+  <path fill="url(#dusk)" d="M0 0H960V270H0z"/>
+  ${repeatArt(65,i=>`<circle cx="${i*179%960}" cy="${i*i*13%122}" r=".8" fill="#fff9"/>`)}
+  <circle cx="350" cy="159" r="32" fill="#ffe0a2"/>
+  <path fill="#783d43" d="M0 157Q160 195 296 171T600 185L960 135V270H0Z"/>
+  <path fill="#291f30" d="M0 185Q150 140 400 202L960 166V270H0Z"/>
+  <g transform="translate(596 49)">
+    <path stroke="#12131d" stroke-width="3" d="M0 0V-36"/><path fill="#ff4438" d="M0-36l32 5-32 7z"/>
+    <path fill="url(#glass)" d="M-46 0H46L32 165H-32Z"/>
+    ${repeatArt(8,i=>`<g transform="translate(0 ${i*19}) scale(${1-i*.026} 1)"><ellipse rx="60" ry="7" fill="#171824"/><path d="M-60 0Q-40 12 60 0L53 5Q0 15-53 5Z" fill="#ffe1ac"/><path d="M-56 5L56 19" stroke="#ff6545" stroke-width="3"/></g>`)}
+  </g>
+  <path fill="#12131c" d="M0 130L425 206H960V270H0Z"/>
+  ${repeatArt(9,i=>`<g transform="translate(${440-420*.75**i} 215) scale(${.78**i})"><path stroke="#151520" stroke-width="5" d="M0 0V-153"/><circle cy="-153" r="72" fill="url(#lamp)"/><rect x="-20" y="-158" width="40" height="10" fill="#fffde7"/></g>`)}
+  <path stroke="#ffe6a7" stroke-dasharray="6 4" stroke-width="3" d="M0 185L425 211H960"/>
+  <path fill="#35303c" d="M0 236L425 218L960 240V270H0Z"/>
+  <path fill="#ff3829" d="M0 256L425 218L0 264ZM960 244L425 218L960 254Z"/>
+  <path stroke="#ffd4ab" d="M0 245L425 218L960 236" fill="none"/>
+</svg>`
+
+const podium = [['Piastri',14],['Russell',13],['Norris',10]]
+const compounds = [['Soft',295,'#ff584a'],['Medium',517,'#f8cd52'],['Hard',316,'#eef1f5']]
+const totalLaps = compounds.reduce((sum,[,laps])=>sum+laps,0)
+
 export const bahrain = {
   title: 'Bahrain after dark',
   category: 'Circuit guide',
   body:
     lead('A pass at Turn 1 often starts at Turn 15. Follow the clockwise lap of Bahrain International Circuit to see where drivers gain time and where they give it back.')+
+    skyline+
+    '<h2>One lap of Sakhir</h2><p>Watch how early a driver can straighten the steering through Turn 15. Every extra kilometre per hour carried onto the pit straight helps for the next 1,090 metres. Select a corner to follow the lap.</p>'+
     circuitGuide()+
     caption('Grand Prix layout · 5.412 km. The timing splits sit at Turn 5 and 48 m before Turn 13. The pit lane and start/finish marker are schematic. '+external('https://www.fia.com/system/files/decision-document/2025_sakhir_event_-_circuit_map_v4_-_bahrain_2025_0.pdf#page=2','FIA circuit map')+' · '+external('https://github.com/bacinger/f1-circuits/blob/master/circuits/bh-2002.geojson','Track data by Tomislav Bacinger'))+
     stats(['5.412 km','Grand Prix layout'],['15','Corners · 9 right, 6 left'],['1:31.447','Race lap record · Pedro de la Rosa, 2005'])+
@@ -331,6 +362,23 @@ export const bahrain = {
       'Four published straights|3,075 m combined|About 56.8% of the nominal lap length'
     ])+
     caption('Mean speed and straight-length share are calculated from the circuit specifications. Straight length does not determine full-throttle time. Timing locations follow the 2025 FIA map. '+external('https://www.fia.com/system/files/decision-document/2025_sakhir_event_-_circuit_map_v4_-_bahrain_2025_0.pdf#page=2','FIA timing reference'))+
+    '<h2>The gamble on lap 32</h2>'+
+    '<p>At the 2025 Bahrain Grand Prix, Lando Norris made his first stop four laps before Oscar Piastri. When the Safety Car came out, all three eventual podium finishers pitted on lap 32. Their different opening strategies had led to the same problem. How hard could they push for the remaining 25 laps?</p>'+
+    `<figure class="race-graphic"><figcaption>2025 podium · laps per stint</figcaption>
+      ${podium.map(([name,first])=>`<div class="pit-row"><span>${name}</span><div>${[first,32-first,25].map(n=>`<b style="flex:${n}">${n}</b>`).join('')}</div></div>`).join('')}
+    </figure>`+
+    caption('Each colour marks a stint in race order. The numbers include laps behind the Safety Car. '+external('https://www.formula1.com/en/results/2025/races/1257/bahrain/pit-stop-summary','F1 pit stop summary'))+
+    '<p>George Russell took soft tyres for the run to the flag. The gamble was whether he could keep enough grip to defend second place. As Norris closed in, Russell had to protect his exits while managing a brake system problem. He held on by just <strong>0.774 seconds</strong>. Piastri finished 15.499 seconds up the road.</p>'+
+    caption(external('https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-bahrain-2025.6hmWOxPeTgdGYgSMFu7hSN.6hmWOxPeTgdGYgSMFu7hSN','Race day interviews')+' · '+external('https://www.formula1.com/en/results/2025/races/1257/bahrain/race-result','Official classification'))+
+    '<h2>What the field ran</h2>'+
+    '<p>Fifteen of the 20 drivers started on soft tyres. Yet the soft covered the fewest laps of any compound. The medium did most of the work, accounting for almost half of all laps across the field.</p>'+
+    `<figure class="race-graphic"><figcaption>Share of all 1,128 driver laps · 2025</figcaption><div class="tyre-grid">
+      ${compounds.map(([name,laps,color])=>{
+        const share = (100* laps/totalLaps).toFixed(1)
+        return `<div><b style="--rubber:${color};--share:${share}%">${share}%</b>${name}<small>${laps} laps</small></div>`
+      }).join('')}
+    </div></figure>`+
+    caption('Each lap by each driver counts once. Percentages are rounded. '+external('https://press.pirelli.com/piastris-clean-sweep-in-mclarens-second-home-race/','Pirelli race analysis'))+
     '<h2>Engineering the race</h2>'+
     rows(
       ['Traction and degradation','A car that repeatedly slides its rear tyres under acceleration generates excess heat and can lose pace late in a stint. Drivers must balance aggressive corner exits with tyre preservation.'],

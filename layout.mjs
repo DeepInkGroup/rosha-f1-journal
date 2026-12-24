@@ -60,7 +60,7 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${preloadCover?'<link rel="preload" href="/cover.jpg" as="image">':''}
-  <link rel="stylesheet" href="/style.css?v=3">
+  <link rel="stylesheet" href="/style.css?v=4">
   <script defer src="/reader.js?v=3"></script>
 </head>
 <body>
@@ -76,10 +76,10 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <div id="privacyNotice" role="status">Reading paused<span>Return to the reader to continue.</span></div>
 </body></html>`
 }
-const homeLink = `<a href="/" class="home-link">${icon('grid')}<span>All articles</span></a>`
+const homeLink = `<a href="/" class="home-link" aria-label="All articles">${icon('grid')}<span>All articles</span></a>`
 export function render(n) {
   const p = pages[n-1]
-  const controls = `<a href="/" class="home-link header-home" aria-label="All articles">${icon('grid')}<span>All articles</span></a>
+  const controls = `<a href="/" class="home-link header-home" aria-label="All articles" title="All articles">${icon('grid')}<span>All articles</span></a>
     <button data-open="contents" aria-label="Contents">${icon('list')}<span>Contents</span></button>
     <div class="divider"></div>
     <button id="mark" title="Bookmark page" aria-label="Bookmark page">${icon('bookmark')}</button>
@@ -108,7 +108,7 @@ export function renderLibrary() {
       </a>
       <a class="article-card bahrain-card" href="/articles/bahrain">
         <div class="card-art"><span>BAHRAIN<br><em>5.412 KM</em></span>${circuitOutline()}</div>
-        <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${bahrain.title}</h2><p>A technical guide to Sakhir, its history and the 2027 opening weekend.</p></div>${icon('arrow')}</div>
+        <div class="card-info"><div><small>Circuit guide · 7 min read</small><h2>${bahrain.title}</h2><p>Explore all 15 corners, then see how a lap 32 tyre gamble shaped the 2025 podium.</p></div>${icon('arrow')}</div>
       </a>
     </div>
   </section>`,'',`<footer class="library-footer"><span>Rosha F1 Journal</span><span>Updated 24 December 2026 · Artin Zomorodian</span></footer>`)
