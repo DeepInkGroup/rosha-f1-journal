@@ -1,4 +1,5 @@
 import { circuitGuide } from './sakhir.mjs'
+import { jeddahGuide } from './jeddah.mjs'
 
 export const pad = n => String(n).padStart(2,'0')
 export const url = n => n===1 ? '/articles/2027-regulations' : '/page/'+n
@@ -413,19 +414,26 @@ export const saudi = {
   title:'Saudi Arabian Grand Prix',
   category:'Circuit guide',
   body: lead('Ten milliseconds separated Max Verstappen and Oscar Piastri over a lap of Jeddah in 2025. At the average speed of the pole lap, that gap works out to about 71 centimetres. By the first corner on Sunday, the two cars were side by side.')+
-    `<figure class="race-graphic jeddah-map"><figcaption>Jeddah Corniche Circuit · Red Sea coast</figcaption>${jeddahMap()}</figure>`+
-    caption('The arrow shows the run from the start and finish line (S/F) towards Turn 1. North is to the right. '+external('https://github.com/bacinger/f1-circuits/blob/master/circuits/sa-2021.geojson','Track data by Tomislav Bacinger'))+
-    stats(['6.174 km','Lap length · 2025'],['27','Turns'],['254.6','Pole lap average · km/h'])+
-    '<h2>Where the lap turns</h2>'+
-    '<p>Look at the narrow strip of asphalt between the two ends of the map. The cars pass through it twice, in opposite directions. From an onboard camera, the walls hide much of what comes next. Watch where the driver puts the car before each change of direction.</p>'+
-    rows(
-      ['Turns 1–2','The pit straight ends in a left-right chicane. A driver who dives up the inside for the left arrives on the outside for the right. Watch whether the attacking car can slow down enough to leave room through the second apex.'],
-      ['Turns 3–12','Follow the steering wheel through the rapid changes of direction. A correction on one exit can leave the car on the wrong side of the road for the next corner. That forces a tighter line and often a lift off the throttle.'],
-      ['Turn 13','At the northern end, the road tilts inward by about 12 degrees. The banking helps turn the car as it sweeps left. A driver can carry speed deep into the bend, but running wide too soon leaves little space to accelerate out.'],
-      ['Turns 14–23','The field heads back along the coast. A car set up for low drag gains speed on the fast stretches. The price shows up when the driver needs front grip to change direction through Turns 22 and 23.'],
-      ['Turns 24–27','The last run builds speed all the way to the braking zone for Turn 27. A following driver has a choice. Attack the final left immediately, or leave a small gap, turn in late and aim for a better exit onto the pit straight.']
-    )+
+    '<h2>One lap of Jeddah</h2><p>Start at the final left, Turn 27. A driver can risk a pass here or take a wider entry to get back on the throttle sooner. Follow the run to Turn 1, then select any corner to see how it shapes the next one.</p>'+
+    jeddahGuide()+
+    caption('Jeddah Corniche Circuit · 2025 layout. Sector boundaries, pit lane and line positions are schematic. '+external('https://www.fia.com/system/files/decision-document/2025_saudi_arabian_grand_prix_-_event_notes_-_circuit_map_pit_lane_and_quarantine_zone.pdf#page=2','FIA circuit map'))+
+    stats(['6.174 km','Lap length · 2025'],['27','Corners · 16 left, 11 right'],['1:30.734','Race lap record in 2025 · Lewis Hamilton, 2021'])+
+    '<h2>Technical profile</h2>'+
+    table('Circuit specification|Grand Prix configuration',[
+      'Location|Jeddah Corniche, Red Sea coast, Saudi Arabia','First Grand Prix|2021','Circuit type|Street circuit with permanent sections','Driving direction|Anticlockwise','Turn 13 banking|Approximately 12 degrees','2025 race distance|308.450 km over 50 laps'
+    ])+
     caption(external('https://jeddahcircuit.com/en','Circuit guide and banking')+' · '+external('https://www.formula1.com/en/racing/2025/saudi-arabia','F1 2025 circuit specifications'))+
+    '<h2>Braking into Turn 1</h2>'+
+    '<p>In Brembo’s model for the first Saudi Arabian Grand Prix, a driver shed 211 km/h in just 114 metres at Turn 1. Turn 27 needed another 13 metres of road, even though the speed loss was slightly smaller.</p>'+
+    stats(['313 → 102','Turn 1 · km/h'],['2.31 s','Time on the brakes'],['4.5 g','Peak deceleration'])+
+    table('Turn|Speed · km/h|Distance|Time|Peak load',[
+      '1|313 → 102|114 m|2.31 s|4.5 g','4|281 → 194|71 m|1.14 s|4.0 g','7|259 → 237|22 m|0.32 s|2.2 g','13|296 → 142|112 m|1.98 s|4.1 g','16|295 → 244|40 m|0.56 s|3.7 g','22|308 → 246|55 m|0.71 s|3.3 g','27|317 → 110|127 m|2.60 s|4.3 g'
+    ])+
+    caption('Brembo identified seven braking zones in 2021. The figures describe that car generation and layout. '+external('https://www.mediakit.brembo.com/component/phocadownload/category/359-english?download=1762%3Agp-saudi-arabia-jeddah-corniche-circuit','Brembo technical sheet'))+
+    '<h2>Timing and performance</h2>'+
+    table('Measurement|2025 reference|What to watch',[
+      'First split|265 m before Turn 13|The first sector ends before the banked left.','Second split|120 m before Turn 22|The final sector includes the fast chicane.','Speed trap|200 m before Turn 27|A slipstream can lift the reading before the final braking zone.','Pole lap average|254.6 km/h|Even the two slow ends of the circuit are included.'
+    ])+
     '<h2>Ten milliseconds for pole</h2>'+
     table('Driver|Final qualifying lap|Gap',[
       'Max Verstappen|1:27.294|Pole','Oscar Piastri|1:27.304|+0.010 s','George Russell|1:27.407|+0.113 s','Charles Leclerc|1:27.670|+0.376 s'
@@ -439,9 +447,26 @@ export const saudi = {
     '<p>Charles Leclerc stayed out until lap 29. That left him with just 21 laps to cover on his second set of tyres. George Russell, who had started one place ahead of him, had already spent nine laps on his. Leclerc caught and passed Russell to take third, then held off Lando Norris by 1.092 seconds.</p>'+
     '<p>Piastri won by 2.843 seconds. It is tempting to subtract the penalty and declare Verstappen the winner. That calculation misses what track position bought Piastri. He could choose his line in clean air while Verstappen had to close the gap and find a way past.</p>'+
     caption(external(results+'pit-stop-summary','Pit stops')+' · '+external(results+'race-result','Race classification')+' · '+external('https://www.formula1.com/en/latest/article/piastri-clinches-victory-in-saudi-arabia-from-verstappen-and-leclerc-as.1XBezBwUfLfjOayPSKNs41','F1 race report'))+
-    '<h2>Back to Jeddah</h2>'+
-    '<p>The Saudi Arabian Grand Prix is scheduled for 19–21 March 2027. During qualifying, watch the steering corrections through the opening sequence. On Sunday, follow a pair of cars from Turn 27 into Turn 1. The move that looks like late braking often begins with an earlier return to the throttle.</p>'+
-    caption(external('https://ticketing.formula1.com/saudi-arabia/','2027 event details')),
+    '<h2>What changed on tyres</h2>'+
+    '<p>Pirelli moved the entire dry range one step softer for 2025. The same C3 rubber that carried a yellow stripe as the medium in 2024 returned with a white stripe as the hard. Comparing tyre colours alone can hide that change.</p>'+
+    `<figure class="race-graphic"><figcaption>2025 dry tyre allocation · 13 sets per driver</figcaption><div class="tyre-grid">
+      ${[['Soft',5,8,'#ff584a'],['Medium',4,3,'#f8cd52'],['Hard',3,2,'#eef1f5']].map(([name,c,n,color])=>`<div><b style="--rubber:${color};--share:${100*n/13}%">C${c}</b>${name}<small>${n} sets</small></div>`).join('')}
+    </div></figure>`+
+    caption('The rings show the share of sets available at the start of the weekend. '+external('https://press.pirelli.com/2025-compounds-something-new-for-jeddah/','Pirelli compound selection')+' · '+external('https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2025-saudi-arabian-grand.51lzVd1cvHKJoZ7S6VLGQr','F1 tyre allocation'))+
+    '<h2>Engineering the race</h2>'+
+    rows(
+      ['Wing level','A smaller rear wing helps a car accelerate down the straight. Watch the first sector for the cost. If the driver needs a lift through a fast bend, the loss can carry through several corners.'],
+      ['Following another car','The tow helps on the run to Turn 27. In the linked bends, disturbed air reduces front grip. A driver may drop back slightly through the middle sector to keep the front tyres cool enough for an attack.'],
+      ['The pit window','Stopping early buys a chance to use fresh tyres in clear air. Rejoin behind a slower car and that advantage can disappear before the rival stops. The alternative is to extend the first stint, as Leclerc did in 2025.']
+    )+
+    '<h2>2027 race weekend</h2>'+
+    '<p>Jeddah hosts the second round on 19–21 March. All times are local to Saudi Arabia (UTC+3). The second practice session starts closest to Sunday’s race time, making it a useful session for comparing long runs under the lights.</p>'+
+    table('Date|Session|Local start',['19 Mar|Practice 1|16:30','19 Mar|Practice 2|20:00','20 Mar|Practice 3|16:30','20 Mar|Qualifying|20:00','21 Mar|Grand Prix|21:00'])+
+    caption('Formula 1 lists 6.175 km for 2027, one metre longer than the 2025 FIA map used above. Session times are subject to change. '+external('https://www.formula1.com/en/racing/2027/saudi-arabia','Official 2027 event page'))+
+    '<h2>Milestones</h2>'+
+    rows(['2021','The inaugural Grand Prix gave Jeddah its race lap benchmark. Lewis Hamilton set a time of 1:30.734.'],['2024','Eighteen of the 20 starters chose the medium. An early neutralisation prompted 14 of them to switch to hards and run to the flag.'],['2025','Piastri beat Verstappen by 2.843 seconds and left Jeddah leading the championship.'])+
+    caption(external('https://www.formula1.com/en/racing/2025/saudi-arabia','Circuit history')+' · '+external('https://press.pirelli.com/2025-compounds-something-new-for-jeddah/','2024 tyre strategy')+' · '+external(results+'race-result','2025 results'))+
+    note('On the next onboard lap, watch where the driver first straightens the wheel out of Turn 27. Then follow the gap to the car ahead all the way to the braking boards at Turn 1.'),
   ref:'Updated 24 December 2026 · Artin Zomorodian'
 }
 

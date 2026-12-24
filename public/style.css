@@ -332,7 +332,11 @@ body:is(.shield,.inactive) #privacyNotice{display:grid}
 .jeddah-card .card-art span{font-size:clamp(34px,4vw,64px)}
 .jeddah-card em{color:#69e0bf;font-size:.6em}
 .jeddah-card svg:not(.icon){position:absolute;width:70%;max-width:390px;right:4%;bottom:10%;transform:rotate(-12deg)}
-.jeddah-map svg{width:100%;display:block}
+.jeddah-guide .lap-map{aspect-ratio:800/880;max-width:510px;margin-inline:auto}
+.jeddah-guide .apex{width:clamp(22px,7.6cqw,35px)}
+.jeddah-guide .apex[aria-pressed=true]{background:var(--s1);color:#101215}
+.jeddah-guide .corner-panel{justify-content:center;gap:32px}
+@media(max-width:900px){.jeddah-guide .corner-panel{gap:14px}}
 .jeddah-stints .pit-row{grid-template-columns:5.5em 1fr}
 .jeddah-stints .pit-row b:first-child{background:#69e0bf}
 .card-art{min-height:clamp(200px,32vh,340px);display:flex;align-items:center;padding:25px;overflow:hidden;background:#17191c}
@@ -467,4 +471,7 @@ body:has(main article.paper) .reader-credit{color:#54565a}
   .lap-plan::after {content:"Select a turn for corner notes";display:block;text-align:center;font:11px/1.5 var(--mono);color:var(--muted)}
   .corner-note strong {display:block;margin-top:6px}
   .corner-note p {min-height:7.4em}
+}
+@media print{
+  html,body,body>*,dialog[open],dialog::backdrop{display:none!important}
 }

@@ -142,6 +142,7 @@ const lapGuide = $('.lap-guide')
 if (lapGuide) {
   const markers = all('.apex')
   const dots = all('.apex-dot')
+  const leaders = all('.lap-map .leader')
   const notes = all('.corner-note')
   const [previous, next] = all('.corner-controls button')
   let active = 0
@@ -150,6 +151,7 @@ if (lapGuide) {
     markers.forEach((marker, i) => {
       marker.setAttribute('aria-pressed', i === active)
       dots[i].toggleAttribute('hidden', i !== active)
+      leaders[i]?.toggleAttribute('hidden', i !== active)
       notes[i].hidden = i !== active
     })
     const bounds = lapGuide.getBoundingClientRect()
@@ -227,12 +229,12 @@ function hideForShortcut() {
   revealTimer = window.setTimeout(()=>document.body.classList.remove('shield'),1600)
 }
 function shield(e) {
-  const capture = e.key==='PrintScreen' ||
+  const capture = e.key==='PrintScreen' || e.code==='PrintScreen' || e.keyCode===44 ||
     ((e.metaKey || e.ctrlKey) && e.shiftKey && e.code==='KeyS') ||
     (e.metaKey && e.shiftKey && ['Digit3','Digit4','Digit5'].includes(e.code))
   // On Windows browsers report the Windows key as Meta (or OS in some engines).
   // Hide at the first key event so Win+Shift+S is covered before its final chord.
-  if (e.key==='Meta' || e.key==='OS' || e.code==='MetaLeft' || e.code==='MetaRight') hideForShortcut()
+  if (e.key==='Meta' || e.key==='OS' || e.code==='MetaLeft' || e.code==='MetaRight' || (e.metaKey && e.shiftKey)) hideForShortcut()
   if (!capture) return
   restricted(e)
   hideForShortcut()
@@ -255,8 +257,10 @@ document.addEventListener('visibilitychange',()=>{
   else resumeReading()
 })
 if (document.hidden) pauseReading()
-document.addEventListener('keyup',shield)
-document.addEventListener('keydown',e=>{
+window.addEventListener('beforeprint',hideForShortcut)
+window.addEventListener('afterprint',()=>document.body.classList.remove('shield'))
+window.addEventListener('keyup',shield,true)
+window.addEventListener('keydown',e=>{
   shield(e)
-  if ((e.ctrlKey || e.metaKey) && ['s','p','c'].includes(e.key.toLowerCase())) return restricted(e)
-})
+  if ((e.ctrlKey || e.metaKey) && (['s','p','c'].includes(e.key.toLowerCase()) || e.code==='KeyP')) restricted(e)
+},true)

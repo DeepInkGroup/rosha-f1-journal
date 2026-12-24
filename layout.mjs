@@ -60,8 +60,8 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${preloadCover?'<link rel="preload" href="/cover.jpg" as="image">':''}
-  <link rel="stylesheet" href="/style.css?v=5">
-  <script defer src="/reader.js?v=5"></script>
+  <link rel="stylesheet" href="/style.css?v=6">
+  <script defer src="/reader.js?v=6"></script>
 </head>
 <body>
   <div class="cover-backdrop" aria-hidden="true"><div class="photo"></div></div>
@@ -108,7 +108,7 @@ export function renderLibrary() {
       </a>
       <a class="article-card jeddah-card" href="/articles/saudi-arabian-gp">
         <div class="card-art"><span>JEDDAH<br><em>6.174 KM</em></span>${jeddahMap(false)}</div>
-        <div class="card-info"><div><small>Circuit guide · 3 min read</small><h2>${saudi.title}</h2><p>How ten milliseconds decided pole and a fight at Turn 1 changed the race.</p></div>${icon('arrow')}</div>
+        <div class="card-info"><div><small>Circuit guide · 6 min read</small><h2>${saudi.title}</h2><p>How ten milliseconds decided pole and a fight at Turn 1 changed the race.</p></div>${icon('arrow')}</div>
       </a>
       <a class="article-card bahrain-card" href="/articles/bahrain">
         <div class="card-art"><span>BAHRAIN<br><em>5.412 KM</em></span>${circuitOutline()}</div>
