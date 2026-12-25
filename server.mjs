@@ -1,7 +1,7 @@
 import { createServer } from 'node:http'
 import { readFileSync, readdirSync } from 'node:fs'
 import { extname } from 'node:path'
-import { render, renderLibrary, renderBahrain, renderSaudi, renderAustralia } from './layout.mjs'
+import { render, renderLibrary, renderBahrain, renderSaudi, renderAustralia, renderJapan, renderChina } from './layout.mjs'
 import { pages, url } from './issue.mjs'
 
 const mime = { '.woff2':'font/woff2', '.css':'text/css', '.js':'text/javascript', '.jpg':'image/jpeg', '.svg':'image/svg+xml', '.txt':'text/plain' }
@@ -16,6 +16,8 @@ documents.set('/',renderLibrary())
 documents.set('/articles/bahrain',renderBahrain())
 documents.set('/articles/saudi-arabian-gp', renderSaudi())
 documents.set('/articles/australian-gp', renderAustralia())
+documents.set('/articles/japanese-gp', renderJapan())
+documents.set('/articles/chinese-gp', renderChina())
 export function serve(req, res) {
   res.setHeader('X-Content-Type-Options','nosniff')
   res.setHeader('Referrer-Policy','no-referrer')

@@ -1,4 +1,4 @@
-import { pages, chapters, url, pad, bahrain, saudi, australia } from './issue.mjs'
+import { pages, chapters, url, pad, bahrain, saudi, australia, japan, china } from './issue.mjs'
 import { poster } from './covers.mjs'
 
 const paths = {
@@ -60,7 +60,7 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${preloadCover?'<link rel="preload" href="/cover.jpg" as="image">':''}
-  <link rel="stylesheet" href="/style.css?v=7">
+  <link rel="stylesheet" href="/style.css?v=8">
   <script defer src="/reader.js?v=6"></script>
 </head>
 <body>
@@ -69,8 +69,8 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
     <a href="/" class="brand" aria-label="Rosha F1 Journal home"><img src="/mark.svg" alt="">Rosha<span>F1 Journal</span></a>
     <div class="tools">${controls}</div>
   </header>
-  <main tabindex="-1" ${number!==''?`data-number="${number}"`:''}>${content}</main>
-  ${footer}
+  <main tabindex="-1" ${number!==''?`data-number="${number}"`:'class="journal-scroll"'}>${content}${number===''?footer:''}</main>
+  ${number!==''?footer:''}
   ${extra}
   <div id="toast" role="status"></div>
   <div id="privacyNotice" role="status">Reading paused<span>Return to the reader to continue.</span></div>
@@ -118,20 +118,29 @@ export function renderLibrary() {
         ${poster('melbourne')}
         <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${australia.title}</h2><p>Trace all 14 turns at Albert Park and see how two laps in the rain decided the 2025 race.</p></div>${icon('arrow')}</div>
       </a>
+      <a class="article-card suzuka-card" href="/articles/japanese-gp">
+        ${poster('suzuka')}
+        <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${japan.title}</h2><p>Follow Suzuka’s figure of eight and the 0.012 seconds that put Verstappen on pole.</p></div>${icon('arrow')}</div>
+      </a>
+      <a class="article-card shanghai-card" href="/articles/chinese-gp">
+        ${poster('shanghai')}
+        <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${china.title}</h2><p>From the opening spiral to a 42-lap final stint, see how Shanghai tests the tyres.</p></div>${icon('arrow')}</div>
+      </a>
     </div>
-  </section>`,'',`<footer class="library-footer"><span>Rosha F1 Journal</span><span>Updated 24 December 2026 · Artin Zomorodian</span></footer>`)
+  </section>`,'',`<footer class="library-footer"><span>Rosha F1 Journal</span><span>Updated 25 December 2026 · Artin Zomorodian</span></footer>`)
 }
 
 export const renderBahrain = () => renderCircuit(bahrain,'bahrain','2027 &nbsp;/&nbsp; Sakhir')
 export const renderSaudi = () => renderCircuit(saudi,'saudi','Jeddah Corniche Circuit')
 export const renderAustralia = () => renderCircuit(australia,'australia','Melbourne · Albert Park')
+export const renderJapan = () => renderCircuit(japan,'japan','Japan · Suzuka')
+export const renderChina = () => renderCircuit(china,'china','China · Shanghai')
 function renderCircuit(guide,slug,location) {
   const content = `<article class="night bahrain-article"><div class="sheet">
     <div class="folio"><span>${guide.category}</span><span>${location}</span></div>
     <h1>${guide.title}</h1>
     ${guide.body}
-    <div class="sources">${guide.ref}</div>
   </div></article>`
   const bookmark = `<button id="articleMark" data-guide="${slug}" aria-label="Bookmark article" title="Bookmark article">${icon('bookmark')}</button>`
-  return document(guide.title,content,homeLink+bookmark+fullButton(),`<footer class="article-footer">${homeLink}<span>Updated 24 December 2026 · Artin Zomorodian</span></footer>`)
+  return document(guide.title,content,homeLink+bookmark+fullButton(),`<footer class="article-footer">${homeLink}<span>${guide.ref}</span></footer>`)
 }

@@ -1,6 +1,7 @@
 import { circuitGuide } from './sakhir.mjs'
 import { jeddahGuide } from './jeddah.mjs'
 import { melbourneGuide } from './melbourne.mjs'
+import { japanGuide, chinaGuide } from './asia.mjs'
 
 export const pad = n => String(n).padStart(2,'0')
 export const url = n => n===1 ? '/articles/2027-regulations' : '/page/'+n
@@ -297,6 +298,27 @@ const podium = [['Piastri',14],['Russell',13],['Norris',10]]
 const compounds = [['Soft',295,'#ff584a'],['Medium',517,'#f8cd52'],['Hard',316,'#eef1f5']]
 const totalLaps = compounds.reduce((sum,[,laps])=>sum+laps,0)
 
+const paceData = {
+  bahrain:[1257,5.412,'Piastri',89.841,'Piastri',95.140,36,'Piastri set both benchmarks. His fastest race lap came four laps after his second stop.'],
+  'saudi-arabia':[1258,6.174,'Verstappen',87.294,'Norris',91.778,41,'Norris set the fastest race lap on his way from tenth on the grid to fourth. The 2025 times use the 6.174 km layout.'],
+  australia:[1254,5.278,'Norris',75.096,'Norris',82.167,43,'Norris set his best race time just one lap before switching back to intermediates. Changing grip made the dry qualifying pace a distant target.'],
+  japan:[1256,5.807,'Verstappen',86.983,'Antonelli',90.965,50,'Antonelli set the race lap record with three laps left. Verstappen’s pole lap was nearly four seconds quicker. Only race laps count towards the record.'],
+  china:[1255,5.451,'Piastri',90.641,'Norris',95.454,53,'Norris had already completed 37 laps since his stop when he began his fastest lap. Lower fuel weight helped offset the mileage on his tyres.']
+}
+function paceProfile(slug){
+  const [id,km,pole,q,fastest,r,lap,story]=paceData[slug]
+  const base='https://www.formula1.com/en/results/2025/races/'+id+'/'+slug+'/'
+  const time=s=>'1:'+(s-60).toFixed(3).padStart(6,'0')
+  const speed=s=>(km*3600/s).toFixed(2)+' km/h'
+  return '<h3>Qualifying and race pace · 2025</h3>'+
+    table('Session|Driver|Lap time|Mean speed',[
+      'Pole position|'+pole+'|'+time(q)+'|'+speed(q),
+      'Race lap '+lap+'|'+fastest+'|'+time(r)+'|'+speed(r)
+    ])+
+    '<p>'+story+'</p>'+
+    caption('The gap was '+(r-q).toFixed(3)+' seconds, or '+((r/q-1)*100).toFixed(1)+'% of the pole time. Mean speeds use the published lap length. '+external(base+'qualifying','Qualifying')+' · '+external(base+'fastest-laps','Fastest laps'))
+}
+
 export const bahrain = {
   title: 'Bahrain after dark',
   category: 'Circuit guide',
@@ -319,6 +341,7 @@ export const bahrain = {
       'Traditional race distance|308.238 km / 57 laps'
     ])+
     caption('The published historic race distance includes the start-line offset. Circuit length multiplied by laps gives a slightly different distance. '+external('https://www.bahraingp.com/corporate-sales/track-hire/','Circuit specifications')+' · '+external('https://www.formula1.com/en/information/bahrain-bahrain-international-circuit-sakhir.2CaIdaOTCgQ3Yfnb37NmSS','Official F1 circuit profile'))+
+    paceProfile('bahrain')+
     '<h2>Braking into Turn 1</h2>'+
     '<p>The first corner combines the circuit’s longest straight with a tight exit. Brembo’s 2025 analysis gives a useful reference for the scale of the braking demand.</p>'+
     stats(['313 → 66','Entry and exit speeds · km/h'],['2.89 s','Braking time'],['4.2 g','Reported deceleration'])+
@@ -394,7 +417,7 @@ export const bahrain = {
     )+
     caption(external('https://www.bahraingp.com/blog/events/bahrain-gp-history/','Circuit history')+' · '+external('https://www.formula1.com/en/results/2004/races/755/bahrain/race-result','2004 race results')+' · '+external('https://www.formula1.com/en/results/2025/races/1257/bahrain/race-result','2025 race results')+' · '+external('https://www.formula1.com/en/results/2026/races/1308/bahrain/race-result','2026 race results'))+
     note('Watch Turn 1 overtaking, front-wheel locking into Turn 10 and the pace difference between early and late stints. Together, these reveal how well a car balances braking, traction and tyre life at Bahrain.'),
-  ref: 'Updated 24 December 2026 · Artin Zomorodian'
+  ref: 'Updated 25 December 2026 · Artin Zomorodian'
 }
 
 const ausResults = 'https://www.formula1.com/en/results/2025/races/1254/australia/'
@@ -412,6 +435,7 @@ export const australia = {
       'Location|Albert Park Lake, Melbourne, Victoria','First Melbourne Grand Prix|1996','Circuit type|Temporary street circuit','Key roads|Aughtie Drive and Lakeside Drive','2025 scheduled distance|58 laps · 306.124 km','2025 completed distance|57 laps'
     ])+
     caption('The 2025 classification covers one lap fewer than the scheduled distance. '+external('https://www.formula1.com/en/racing/2025/australia','F1 circuit profile')+' · '+external(ausResults+'race-result','Race classification'))+
+    paceProfile('australia')+
     '<h2>Braking into Turn 11</h2>'+
     '<p>Turn 11 offers a chance to pass, but the move starts two corners earlier. A driver who rides too much kerb at Turn 9 may have to lift through Turn 10. By the time the braking boards come into view, the car ahead can already be out of reach.</p>'+
     stats(['288 → 138','Entry and exit · km/h'],['2.16 s','Braking time'],['116 m','Braking distance'])+
@@ -442,7 +466,7 @@ export const australia = {
     '<h2>Milestones</h2>'+
     rows(['1996','Melbourne took over from Adelaide, bringing Formula 1 to the roads around Albert Park Lake.'],['2022','A revised lap removed the old chicane on Lakeside Drive. Turn 1 was widened by 2.5 metres, giving drivers more room to race side by side.'],['2024','Charles Leclerc set the race lap record in a Ferrari.'],['2025','Norris won a rain-affected season opener ahead of Verstappen and Russell.'])+
     note('During the Sprint, follow a pair of cars from Turn 9 through Turn 11. Watch the gap at the exit of Turn 10, then see how much of it the chasing driver can recover under braking.'),
-  ref:'Updated 24 December 2026 · Artin Zomorodian'
+  ref:'Updated 25 December 2026 · Artin Zomorodian'
 }
 
 const results = 'https://www.formula1.com/en/results/2025/races/1258/saudi-arabia/'
@@ -459,6 +483,7 @@ export const saudi = {
       'Location|Jeddah Corniche, Red Sea coast, Saudi Arabia','First Grand Prix|2021','Circuit type|Street circuit with permanent sections','Driving direction|Anticlockwise','Turn 13 banking|Approximately 12 degrees','2025 race distance|308.450 km over 50 laps'
     ])+
     caption(external('https://jeddahcircuit.com/en','Circuit guide and banking')+' · '+external('https://www.formula1.com/en/racing/2025/saudi-arabia','F1 2025 circuit specifications'))+
+    paceProfile('saudi-arabia')+
     '<h2>Braking into Turn 1</h2>'+
     '<p>In Brembo’s model for the first Saudi Arabian Grand Prix, a driver shed 211 km/h in just 114 metres at Turn 1. Turn 27 needed another 13 metres of road, even though the speed loss was slightly smaller.</p>'+
     stats(['313 → 102','Turn 1 · km/h'],['2.31 s','Time on the brakes'],['4.5 g','Peak deceleration'])+
@@ -503,6 +528,70 @@ export const saudi = {
     rows(['2021','The inaugural Grand Prix gave Jeddah its race lap benchmark. Lewis Hamilton set a time of 1:30.734.'],['2024','Eighteen of the 20 starters chose the medium. An early neutralisation prompted 14 of them to switch to hards and run to the flag.'],['2025','Piastri beat Verstappen by 2.843 seconds and left Jeddah leading the championship.'])+
     caption(external('https://www.formula1.com/en/racing/2025/saudi-arabia','Circuit history')+' · '+external('https://press.pirelli.com/2025-compounds-something-new-for-jeddah/','2024 tyre strategy')+' · '+external(results+'race-result','2025 results'))+
     note('On the next onboard lap, watch where the driver first straightens the wheel out of Turn 27. Then follow the gap to the car ahead all the way to the braking boards at Turn 1.'),
-  ref:'Updated 24 December 2026 · Artin Zomorodian'
+  ref:'Updated 25 December 2026 · Artin Zomorodian'
+}
+
+function podiumStints(slug,laps,drivers){
+  const base='https://www.formula1.com/en/results/2025/races/'+paceData[slug][0]+'/'+slug+'/'
+  return `<figure class="race-graphic jeddah-stints"><figcaption>2025 podium · laps before and after the stop</figcaption>
+    ${drivers.map(([driver,pit])=>`<div class="pit-row"><span>${driver}</span><div><b style="flex:${pit}">${pit}</b><b style="flex:${laps-pit}">${laps-pit}</b></div></div>`).join('')}
+  </figure>`+caption('Drivers appear in finishing order. Each bar covers the full '+laps+' laps. '+external(base+'pit-stop-summary','Pit stops')+' · '+external(base+'race-result','Race results'))
+}
+export const japan = {
+  title:'Japanese Grand Prix',category:'Circuit guide',
+  body:lead('Twelve thousandths of a second separated Max Verstappen and Lando Norris in qualifying at Suzuka in 2025. On Sunday they came into the pits together and left in the same order. The best chance to win may have come a day earlier.')+
+    '<h2>One lap of Suzuka</h2><p>Trace the figure of eight from the Esses to Spoon. At Turn 9 the cars dive under a bridge. Six corners later they reach 130R after crossing the very same bridge from above.</p>'+
+    japanGuide()+
+    caption('Select a turn for a driver’s view. The white stripe marks the timing line on this schematic. '+external('https://api.fia.com/sites/default/files/f1_gulf_air_bahrain_grand_prix_2025_media_kit_09042025_final.pdf#page=30','FIA Suzuka map'))+
+    stats(['5.807 km','Lap length'],['18','Corners'],['1:30.965','Race lap record · Kimi Antonelli, 2025'])+
+    '<h2>Technical profile</h2>'+
+    table('Circuit specification|Grand Prix configuration',['Location|Suzuka, Mie Prefecture, Japan','First Suzuka Grand Prix|1987','Layout|Permanent circuit with a figure-eight crossover','2025 race distance|307.471 km · 53 laps','First split|105 m before Turn 8','Second split|270 m before Turn 15','Speed trap|70 m after Turn 15'])+
+    caption(external('https://www.formula1.com/en/racing/2025/japan','Formula 1 circuit profile'))+
+    paceProfile('japan')+
+    '<h2>Braking after 130R</h2><p>Suzuka asks a lot of the tyres through its long bends but gives the brakes time to cool. Brembo rated it just one out of five for brake demand in 2026. The exception comes at Turn 16, where the driver has to shed 179 km/h for the chicane.</p>'+
+    stats(['283 → 104','Speed · km/h'],['2.81 s','Braking time'],['135 m','Distance'])+
+    table('2026 simulation|Turn 16',['Pedal load|99 kg-force','Deceleration|3.7 g','Braking power|1,413 kW','Time on brakes across the lap|Just over 9 seconds'])+
+    caption(external('https://www.brembo.com/en/motorsport/formula1/2026/facts-2026-japan','Brembo braking analysis'))+
+    '<h2>One lap to make a difference</h2><p>Oscar Piastri stopped on lap 20. Both cars ahead of him stayed out for one more lap. That gave Piastri a brief chance to gain ground on fresh hard tyres, but he also had to bring them up to temperature.</p>'+
+    podiumStints('japan',53,[['Verstappen',21],['Norris',21],['Piastri',20]])+
+    '<p>The pit lane nearly changed the order. Formula 1 recorded 24.397 seconds for Verstappen and 23.222 for Norris, a gain of 1.175 seconds for the McLaren. Those times include travel through the lane. Verstappen stayed ahead and won by 1.423 seconds. Piastri finished another 0.706 seconds behind Norris.</p>'+
+    '<h2>Engineering the race</h2>'+
+    rows(['The Esses','If the car slides wide in Turn 3, it arrives at Turn 4 from a tighter angle. The driver has to slow down or add steering, heating the front tyres. A small mistake can last half a sector.'],['Spoon and the straight','A driver who saves some road at the first left can accelerate earlier through the second. Look at the gap between two cars before Spoon and again on the bridge.'],['Tyre life','All three podium finishers switched from medium to hard. The cool conditions let the hard compound hold its pace over more than 30 laps, leaving little incentive to give up track position for another stop.'])+
+    caption(external('https://press.pirelli.com/the-suzuka-challenge-with-the-hardest-trio-in-the-range/','Pirelli tyre analysis'))+
+    '<h2>2027 race weekend</h2><p>Suzuka hosts a Sprint weekend. With only one practice session, teams have to balance a qualifying simulation against a longer run to check how the front tyres cope through the Esses.</p>'+
+    table('Date|Session|Local start',['9 Apr|Practice 1|11:30','9 Apr|Sprint qualifying|15:30','10 Apr|Sprint|11:00','10 Apr|Grand Prix qualifying|15:00','11 Apr|Grand Prix|15:00'])+
+    caption('Japan Standard Time · UTC+9. '+external(calendar+'/japan','Official 2027 schedule'))+
+    '<h2>Milestones</h2>'+rows(['1962','Suzuka opened as a Honda test track. The bridge allowed the designers to fit two intersecting loops into the site.'],['1987','Suzuka hosted the Japanese Grand Prix for the first time.'],['2025','Verstappen took pole in 1:26.983. Norris and Piastri were both within 0.044 seconds.'])+
+    note('Watch Turn 14 on a qualifying lap. The driver who gets back to full throttle first can carry that advantage over the bridge, through 130R and all the way to the final chicane.'),
+  ref:'Updated 25 December 2026 · Artin Zomorodian'
+}
+
+export const china = {
+  title:'Chinese Grand Prix',category:'Circuit guide',
+  body:lead('Shanghai gives drivers two very different ways to lose time. Turn 1 tightens long after the driver starts turning. At the other end of the lap, a slow exit from Turn 13 gives a rival 1.2 kilometres to catch up.')+
+    '<h2>One lap of Shanghai</h2><p>Follow the opening spiral through Turns 1 to 4, then compare it with the banked right at Turn 13. The first asks the driver to keep reducing speed. The second rewards getting back to full power as soon as the road opens.</p>'+
+    chinaGuide()+
+    caption('Select a turn to explore the lap. The white stripe marks the control line. '+external('https://www.fia.com/system/files/decision-document/2025_chinese_grand_prix_-_event_notes_-_circuit_map_pit_lane_and_quarantine_zone.pdf#page=2','FIA circuit map'))+
+    stats(['5.451 km','Lap length'],['16','Corners'],['1:32.238','Race lap record · Michael Schumacher, 2004'])+
+    '<h2>Technical profile</h2>'+
+    table('Circuit specification|Grand Prix configuration',['Location|Jiading District, Shanghai, China','First Grand Prix|2004','Driving direction|Clockwise','2025 race distance|305.066 km · 56 laps','Back straight|1.2 km · Turns 13 to 14','First split|150 m before Turn 6','Second split|143 m before Turn 11','Speed trap|240 m before Turn 14'])+
+    caption(external('https://www.formula1.com/en/racing/2025/china','Formula 1 circuit profile'))+
+    paceProfile('china')+
+    '<h2>Braking into Turn 14</h2><p>The speed trap sits 240 metres before the hairpin. A driver in a slipstream can arrive faster than on a solo lap, just as the car has to slow down for one of the tightest corners on the circuit.</p>'+
+    stats(['314 → 77','Speed · km/h'],['3.51 s','Braking time'],['158 m','Distance'])+
+    table('2026 simulation|Brembo reference',['Circuit brake difficulty|3 out of 5','Braking zones per lap|7 · three classified as hard','Total braking time|16.3 seconds per lap','Turn 14 pedal load|105 kg-force','Deceleration|3.9 g','Braking power|1,665 kW'])+
+    caption(external('https://www.brembo.com/en/motorsport/formula1/2026/facts-2026-china','Brembo braking analysis'))+
+    '<h2>Forty-two laps on one set</h2><p>Oscar Piastri and George Russell both pitted on lap 14 in 2025. With three quarters of the race still to run, each had to make one set of tyres last 42 laps. Lando Norris stopped a lap later.</p>'+
+    podiumStints('china',56,[['Piastri',14],['Norris',15],['Russell',14]])+
+    '<p>Pirelli found that the hard compound resisted graining and stayed consistent over long runs. No driver used the soft in the Grand Prix. Piastri won by 9.748 seconds, while only 1.349 seconds separated Norris and Russell at the flag.</p>'+
+    caption(external('https://press.pirelli.com/the-first-sprint-of-the-season-in-shanghai/','Pirelli race analysis'))+
+    '<h2>Engineering the race</h2>'+
+    rows(['Front tyre load','The long opening right loads the left front. If it begins to slide, adding steering can scrub the surface and make the grip problem worse. A slightly slower entry can save time through the following left.'],['Wing choice','Reducing drag helps on the back straight. Watch the trade-off at Turns 7 and 8, where the car needs enough downforce to change direction without a lift.'],['Passing at the hairpin','A driver who brakes too late at Turn 14 can reach the apex first and still lose the position. The other car can turn underneath and accelerate earlier towards the final left.'])+
+    '<h2>2027 race weekend</h2><p>Shanghai returns to three practice sessions. Friday afternoon gives teams time to compare longer runs before deciding how much straight-line speed to trade for cornering grip.</p>'+
+    table('Date|Session|Local start',['16 Apr|Practice 1|13:30','16 Apr|Practice 2|17:00','17 Apr|Practice 3|12:30','17 Apr|Grand Prix qualifying|16:00','18 Apr|Grand Prix|15:00'])+
+    caption('China Standard Time · UTC+8. '+external(calendar+'/china','Official 2027 schedule'))+
+    '<h2>Milestones</h2>'+rows(['2004','Rubens Barrichello won the inaugural race. His Ferrari teammate Michael Schumacher set the race lap record.'],['2024','The Chinese Grand Prix returned for the first time since 2019.'],['2025','Piastri took pole by 0.082 seconds over Russell and led McLaren to a one-two finish.'])+
+    note('Compare the gap at the exit of Turn 13 with the gap at the speed trap. That tells you how much ground the chasing car gained before either driver touched the brakes.'),
+  ref:'Updated 25 December 2026 · Artin Zomorodian'
 }
 

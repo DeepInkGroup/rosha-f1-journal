@@ -43,7 +43,7 @@ export function jeddahGuide(){
       <path d="M555 781l-11 0 4 11M117 331l5 11-11 1M550 930l12-2-3-11" fill="none" stroke="#111" stroke-width="4"/>`)
 }
 
-export function lapGuide(corners,paths,splits,name,details){
+export function lapGuide(corners,paths,splits,name,details,transform=''){
   const buttons = [], notes = [], pins = [], dots = []
   corners.forEach(([x,y,lx,ly,side,title,body],i)=>{
     const n=i+1, sector=n<=splits[0]?1:n<=splits[1]?2:3
@@ -56,8 +56,10 @@ export function lapGuide(corners,paths,splits,name,details){
     <div class="lap-plan"><div class="lap-key">${paths.map((_,i)=>`<span style="--swatch:var(--s${i+1})">Sector ${i+1}</span>`).join('')}</div>
     <div class="lap-map" role="group" aria-label="Select a turn"><svg viewBox="0 200 800 880" aria-hidden="true">
       ${pins.join('')}
-      ${paths.map((d,i)=>`<path d="${d}" stroke="var(--s${i+1})" stroke-width="13" stroke-linejoin="round" fill="none"/>`).join('')}
+      <g transform="${transform}">
+      ${paths.map((d,i)=>`<path d="${d}" stroke="var(--s${i+1})" stroke-width="13" vector-effect="non-scaling-stroke" style="stroke-width:1.55cqw" stroke-linejoin="round" fill="none"/>`).join('')}
       ${details}
+      </g>
       ${dots.join('')}
     </svg>${buttons.join('')}</div></div>
     <div class="corner-panel"><div aria-live="polite" aria-atomic="true">${notes.join('')}</div><div class="corner-controls"><button type="button" aria-label="Previous turn">←</button><span>Select a turn</span><button type="button" aria-label="Next turn">→</button></div></div>

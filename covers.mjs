@@ -1,8 +1,11 @@
 import { sectors } from './sakhir.mjs'
 import { paths } from './jeddah.mjs'
 import { melbournePaths } from './melbourne.mjs'
+import { suzuka, shanghai } from './asia.mjs'
 
 const covers = {
+  suzuka:['04','Suzuka','Japan','5.807',18,'#ffacc4','#8e2846',suzuka,'translate(470 159) rotate(-13) scale(.71) translate(-292 -418)'],
+  shanghai:['05','Shanghai','China','5.451',16,'#ffcd68','#865018',shanghai,'translate(473 159) rotate(-9) scale(.50) translate(-292 -422)'],
   bahrain:['01','Bahrain','Sakhir','5.412',15,'#ff8053','#893323',sectors,'translate(469 157) rotate(-12) scale(.37) translate(-375 -267)'],
   jeddah:['02','Jeddah','Corniche','6.175',27,'#55e4bf','#11665f',paths,'translate(467 158) rotate(-6) scale(.33) translate(-390 -620)'],
   melbourne:['03','Melbourne','Albert Park','5.278',14,'#87c6ff','#214c93',melbournePaths,'translate(478 158) rotate(-8) scale(.296) translate(-410 -615)']
@@ -29,7 +32,7 @@ export function poster(id){
       <text x="28" y="207">${venue.toUpperCase()}</text>
       <text x="28" y="291" fill="#fff">${km} KM<tspan fill="${ink}">  /  </tspan>${turns} TURNS</text>
     </g>
-    <text x="25" y="173" font-family="Anton,Impact,sans-serif" font-size="${city==='Melbourne'?59:78}" fill="#fff9ee">${city.toUpperCase()}</text>
+    <text x="25" y="173" font-family="Anton,Impact,sans-serif" font-size="${city.length>7?59:78}" fill="#fff9ee">${city.toUpperCase()}</text>
     <path d="M28 257H290" stroke="${ink}" stroke-opacity=".6"/>
   </svg>`
 }

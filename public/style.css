@@ -350,7 +350,9 @@ body:is(.shield,.inactive) #privacyNotice{display:grid}
 .card-info p{color:#bcbcbf;font-size:17px;line-height:1.4}
 .article-card:hover .card-info .icon{color:var(--red);transform:translateX(4px)}
 .article-card .icon{transition:transform .18s,color .18s}
-.library-footer,.article-footer{font:12px var(--mono);color:#a8a8ab;letter-spacing:.5px}
+.journal-scroll{display:flex;flex-direction:column;background:transparent}
+.journal-scroll>article,.journal-scroll>.library{flex:none;min-height:0;background:transparent}
+.journal-scroll>footer{flex:none;margin-top:auto;background:none;font:12px var(--mono);color:#a8a8ab;letter-spacing:.5px}
 .bahrain-article .sheet>h2{font-size:clamp(28px,4.2vw,53px);margin-top:56px;padding-top:24px;border-top:1px solid var(--rule);line-height:1.12}
 .bahrain-article .sheet .rows{margin-top:16px}
 .bahrain-article .sheet .rows section:first-child{border-top:0}
@@ -362,7 +364,7 @@ body:is(.shield,.inactive) #privacyNotice{display:grid}
   .article-grid{grid-template-columns:1fr;gap:20px}
   .regulation-card .card-art span{font-size:min(11vw,64px)}
   .card-art span{font-size:54px}
-  .library-footer,.article-footer{font-size:10px}
+  .journal-scroll>footer{font-size:10px}
   .library-footer{height:48px;gap:12px}
   .article-footer>span{max-width:180px;text-align:right;font-size:10px}
   .bahrain-article .sheet>h2{margin-top:36px}
