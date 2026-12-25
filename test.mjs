@@ -50,7 +50,7 @@ test('32 regulation pages, 24 circuit calculations and 10 Sprints',async()=>{
 test('the library links to independent articles',async()=>{
   const library = await (await fetch(origin+'/')).text()
   const index = new window.DOMParser().parseFromString(library,'text/html')
-  assert.equal(index.querySelectorAll('.article-card').length,6)
+  assert.equal(index.querySelectorAll('.article-card').length,8)
   const detail = await (await fetch(origin+'/articles/bahrain')).text()
   const d = new window.DOMParser().parseFromString(detail,'text/html')
   assert.equal(d.querySelector('main h1').textContent,'Bahrain after dark')

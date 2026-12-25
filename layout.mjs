@@ -1,4 +1,4 @@
-import { pages, chapters, url, pad, bahrain, saudi, australia, japan, china } from './issue.mjs'
+import { pages, chapters, url, pad, bahrain, saudi, australia, japan, china, miami, canada } from './issue.mjs'
 import { poster } from './covers.mjs'
 
 const paths = {
@@ -116,7 +116,7 @@ export function renderLibrary() {
       </a>
       <a class="article-card melbourne-card" href="/articles/australian-gp">
         ${poster('melbourne')}
-        <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${australia.title}</h2><p>Trace all 14 turns at Albert Park and see how two laps in the rain decided the 2025 race.</p></div>${icon('arrow')}</div>
+        <div class="card-info"><div><small>Circuit guide · 6 min read</small><h2>${australia.title}</h2><p>How a wider Turn 6 changed the run along the lake, and two laps in the rain decided the race.</p></div>${icon('arrow')}</div>
       </a>
       <a class="article-card suzuka-card" href="/articles/japanese-gp">
         ${poster('suzuka')}
@@ -124,7 +124,15 @@ export function renderLibrary() {
       </a>
       <a class="article-card shanghai-card" href="/articles/chinese-gp">
         ${poster('shanghai')}
-        <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${china.title}</h2><p>From the opening spiral to a 42-lap final stint, see how Shanghai tests the tyres.</p></div>${icon('arrow')}</div>
+        <div class="card-info"><div><small>Circuit guide · 6 min read</small><h2>${china.title}</h2><p>Three seconds faster on fresh asphalt. What changed for Shanghai’s front tyres?</p></div>${icon('arrow')}</div>
+      </a>
+      <a class="article-card miami-card" href="/articles/miami-gp">
+        ${poster('miami')}
+        <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${miami.title}</h2><p>How George Russell spent longer in the pit lane and still took third place.</p></div>${icon('arrow')}</div>
+      </a>
+      <a class="article-card canada-card" href="/articles/canadian-gp">
+        ${poster('canada')}
+        <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${canada.title}</h2><p>Two very different braking challenges between the hairpin and the Wall of Champions.</p></div>${icon('arrow')}</div>
       </a>
     </div>
   </section>`,'',`<footer class="library-footer"><span>Rosha F1 Journal</span><span>Updated 25 December 2026 · Artin Zomorodian</span></footer>`)
@@ -135,6 +143,8 @@ export const renderSaudi = () => renderCircuit(saudi,'saudi','Jeddah Corniche Ci
 export const renderAustralia = () => renderCircuit(australia,'australia','Melbourne · Albert Park')
 export const renderJapan = () => renderCircuit(japan,'japan','Japan · Suzuka')
 export const renderChina = () => renderCircuit(china,'china','China · Shanghai')
+export const renderMiami = () => renderCircuit(miami,'miami','USA · Miami Gardens')
+export const renderCanada = () => renderCircuit(canada,'canada','Canada · Montréal')
 function renderCircuit(guide,slug,location) {
   const content = `<article class="night bahrain-article"><div class="sheet">
     <div class="folio"><span>${guide.category}</span><span>${location}</span></div>

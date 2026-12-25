@@ -2,8 +2,11 @@ import { sectors } from './sakhir.mjs'
 import { paths } from './jeddah.mjs'
 import { melbournePaths } from './melbourne.mjs'
 import { suzuka, shanghai } from './asia.mjs'
+import { miamiPaths, canadaPaths } from './americas.mjs'
 
 const covers = {
+  miami:['06','Miami','Miami Gardens','5.412',19,'#56e3fa','#156289',miamiPaths,'translate(466 155) rotate(8) scale(.53) translate(-277 -451)'],
+  canada:['07','Montréal','Canada','4.361',14,'#ff746f','#90222a',canadaPaths,'translate(470 157) rotate(-35) scale(.54) translate(-307 -400)'],
   suzuka:['04','Suzuka','Japan','5.807',18,'#ffacc4','#8e2846',suzuka,'translate(470 159) rotate(-13) scale(.71) translate(-292 -418)'],
   shanghai:['05','Shanghai','China','5.451',16,'#ffcd68','#865018',shanghai,'translate(473 159) rotate(-9) scale(.50) translate(-292 -422)'],
   bahrain:['01','Bahrain','Sakhir','5.412',15,'#ff8053','#893323',sectors,'translate(469 157) rotate(-12) scale(.37) translate(-375 -267)'],

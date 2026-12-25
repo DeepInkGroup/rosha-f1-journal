@@ -2,6 +2,7 @@ import { circuitGuide } from './sakhir.mjs'
 import { jeddahGuide } from './jeddah.mjs'
 import { melbourneGuide } from './melbourne.mjs'
 import { japanGuide, chinaGuide } from './asia.mjs'
+import { miamiGuide, canadaGuide } from './americas.mjs'
 
 export const pad = n => String(n).padStart(2,'0')
 export const url = n => n===1 ? '/articles/2027-regulations' : '/page/'+n
@@ -299,6 +300,8 @@ const compounds = [['Soft',295,'#ff584a'],['Medium',517,'#f8cd52'],['Hard',316,'
 const totalLaps = compounds.reduce((sum,[,laps])=>sum+laps,0)
 
 const paceData = {
+  miami:[1259,5.412,'Verstappen',86.204,'Norris',89.746,36,'Norris set his fastest lap seven laps after his stop. He was just 0.038 seconds outside Max Verstappen’s 2023 race lap record.'],
+  canada:[1263,4.361,'Russell',70.899,'Russell',74.119,63,'Russell set the fastest lap 21 laps into his final stint. He was still finding time as the fuel load fell, even on a well-used set of tyres.'],
   bahrain:[1257,5.412,'Piastri',89.841,'Piastri',95.140,36,'Piastri set both benchmarks. His fastest race lap came four laps after his second stop.'],
   'saudi-arabia':[1258,6.174,'Verstappen',87.294,'Norris',91.778,41,'Norris set the fastest race lap on his way from tenth on the grid to fourth. The 2025 times use the 6.174 km layout.'],
   australia:[1254,5.278,'Norris',75.096,'Norris',82.167,43,'Norris set his best race time just one lap before switching back to intermediates. Changing grip made the dry qualifying pace a distant target.'],
@@ -436,6 +439,12 @@ export const australia = {
     ])+
     caption('The 2025 classification covers one lap fewer than the scheduled distance. '+external('https://www.formula1.com/en/racing/2025/australia','F1 circuit profile')+' · '+external(ausResults+'race-result','Race classification'))+
     paceProfile('australia')+
+    '<h2>How the lake road got faster</h2>'+
+    '<p>Crews widened Turn 6 by 7.5 metres before Formula 1 returned to Melbourne in 2022. The extra space let drivers take a much broader arc, carrying more speed through the right and into the sweep beside the lake.</p>'+
+    `<figure class="race-graphic"><figcaption>Turn 6 · minimum speed in km/h</figcaption>${bars(240,['Old layout',149],['Revised layout',219,true])}</figure>`+
+    '<p>That is a 70 km/h increase, about 47%. The old chicane further down Lakeside Drive disappeared too. From Turn 8, drivers can now stay on full throttle for more than 1.3 kilometres before turning left at Turn 9. That stretch alone covers roughly a quarter of the lap.</p>'+
+    table('Corner|Extra width|What changed',['Turn 1|2.5 m|More space for two cars to enter together.','Turn 6|7.5 m|A wider arc through the fast right.','Turn 13|3.5 m|More room for an inside move before the final corner.'])+
+    caption('The speed figures compare the layouts in the '+external('https://program.grandprix.com.au/issue-0-formula-1/track-guide/','Australian Grand Prix track guide')+'. Individual speeds vary with the car, fuel and weather.')+
     '<h2>Braking into Turn 11</h2>'+
     '<p>Turn 11 offers a chance to pass, but the move starts two corners earlier. A driver who rides too much kerb at Turn 9 may have to lift through Turn 10. By the time the braking boards come into view, the car ahead can already be out of reach.</p>'+
     stats(['288 → 138','Entry and exit · km/h'],['2.16 s','Braking time'],['116 m','Braking distance'])+
@@ -533,10 +542,74 @@ export const saudi = {
 
 function podiumStints(slug,laps,drivers){
   const base='https://www.formula1.com/en/results/2025/races/'+paceData[slug][0]+'/'+slug+'/'
-  return `<figure class="race-graphic jeddah-stints"><figcaption>2025 podium · laps before and after the stop</figcaption>
-    ${drivers.map(([driver,pit])=>`<div class="pit-row"><span>${driver}</span><div><b style="flex:${pit}">${pit}</b><b style="flex:${laps-pit}">${laps-pit}</b></div></div>`).join('')}
+  return `<figure class="race-graphic jeddah-stints"><figcaption>2025 podium · laps per stint</figcaption>
+    ${drivers.map(([driver,...stops])=>{
+      const lengths=[...stops,laps].map((end,i)=>end-(stops[i-1]||0))
+      return `<div class="pit-row"><span>${driver}</span><div>${lengths.map(n=>`<b style="flex:${n}">${n}</b>`).join('')}</div></div>`
+    }).join('')}
   </figure>`+caption('Drivers appear in finishing order. Each bar covers the full '+laps+' laps. '+external(base+'pit-stop-summary','Pit stops')+' · '+external(base+'race-result','Race results'))
 }
+export const miami = {
+  title:'Miami Grand Prix',category:'Circuit guide',
+  body:lead('George Russell spent 1.756 seconds longer in the pit lane than Max Verstappen in Miami in 2025. He still came out ahead. The explanation lies in what the cars on the track were doing during those stops.')+
+    '<h2>One lap of Miami Gardens</h2><p>Designers simulated 36 layouts before choosing this route around Hard Rock Stadium. Start at the crest of Turn 14 beneath the highway ramps. In just three corners the driver goes from balancing a car over a kerb to braking from 320 km/h.</p>'+
+    miamiGuide()+
+    caption('Select a turn for a closer look. The white stripe marks the control line on this schematic. '+external('https://www.fia.com/system/files/decision-document/2025_miami_grand_prix_-_event_notes_-_circuit_map_pit_lane_quarantine_zone_emergency_exits_and_red_zones_.pdf#page=2','FIA circuit map'))+
+    stats(['5.412 km','Lap length'],['19','Corners'],['1:29.708','Race lap record · Max Verstappen, 2023'])+
+    '<h2>Technical profile</h2>'+
+    table('Miami International Autodrome|Grand Prix configuration',['Location|Miami Gardens, Florida, USA','First Grand Prix|2022','2025 race distance|308.326 km · 57 laps','First split|110 m after Turn 8','Second split|70 m after Turn 16','Speed trap|150 m before Turn 17'])+
+    caption(external('https://www.formula1.com/en/racing/2025/miami','Formula 1 circuit profile'))+
+    paceProfile('miami')+
+    '<h2>The stop at Turn 17</h2><p>Miami and Bahrain share a lap length down to the metre. At Miami, the most demanding stop comes near the end. Brembo calculated a speed loss of 242 km/h at Turn 17, with a peak deceleration of 4 g.</p>'+
+    stats(['320 → 78','Speed · km/h'],['3.66 s','Braking time'],['165 m','Braking distance'])+
+    '<p>The road stayed the same length, but the braking points moved with the new generation of cars. At Turn 1, Brembo’s figures show a 19-metre increase in braking distance even as the driver needed less force on the pedal.</p>'+
+    table('Turn 1|2025|2026',['Braking distance|117 m|136 m','Time on brakes|2.60 s|2.94 s','Pedal load|169 kg-force|120 kg-force','Braking power|2,426 kW|1,660 kW'])+
+    caption('Brembo simulations. The Turn 17 figures above refer to 2026. '+external('https://www.brembo.com/en/motorsport/formula1/2026/facts-miami-2026','Full brake analysis'))+
+    '<h2>What changed on lap 29</h2><p>Oscar Piastri took the lead on lap 14 when Verstappen ran wide under braking. Verstappen pitted on lap 26. Three laps later, Ollie Bearman stopped on track, triggering a Virtual Safety Car. McLaren brought both cars in, one after the other. Russell stopped on the same lap.</p>'+
+    podiumStints('miami',57,[['Piastri',29],['Norris',29],['Russell',29]])+
+    table('Driver|Stop lap|Pit lane time',['Verstappen|26|22.501 s','Piastri|29|22.106 s','Norris|29|22.044 s','Russell|29|24.257 s'])+
+    '<p>Under a Virtual Safety Car, drivers on the circuit must slow down. A car in the pit lane already has a speed limit. So while Russell spent longer in the lane, his rivals covered less ground during his stop. He rejoined ahead of Verstappen and finished third.</p>'+
+    caption('Pit lane times include travel and service. '+external('https://www.formula1.com/en/latest/article/piastri-wins-from-norris-and-russell-as-mclaren-seal-commanding-1-2-in-miami.6Vfaf5zEMOKmPHzHdkGdof','2025 race report'))+
+    '<h2>Engineering the race</h2>'+
+    rows(['Ride height','The climb into Turns 14 and 15 ends in a crest. A car set too low can strike the ground and lose grip as it lands. Look for the driver avoiding the tallest part of the kerb.'],['Rear traction','Turn 16 rewards patience. A burst of wheelspin here costs speed for the entire straight and makes the car vulnerable at Turn 17.'],['Wing choice','Less drag helps on the straights. The cost is easiest to spot through Turns 4 to 8, where the driver may have to lift to keep the front tyres on line.'])+
+    '<h2>2027 race weekend</h2><p>Miami has three practice sessions. Saturday qualifying and Sunday’s race both begin at 16:00, making the afternoon track conditions especially useful for setup work.</p>'+
+    table('Date|Session|Local start',['30 Apr|Practice 1|13:30','30 Apr|Practice 2|17:00','1 May|Practice 3|12:30','1 May|Qualifying|16:00','2 May|Grand Prix|16:00'])+
+    caption('Eastern Daylight Time · UTC−4. '+external(calendar+'/miami','Official 2027 schedule'))+
+    '<h2>Milestones</h2>'+rows(['2022','Formula 1 arrived at the stadium circuit in Miami Gardens.'],['2023','Verstappen set the race lap record that Norris came within four hundredths of matching in 2025.'],['2025','Piastri beat Norris by 4.630 seconds. Russell finished 37.644 seconds behind the winner.'])+
+    note('During the next Virtual Safety Car, watch the gap between a driver leaving the pits and the nearest car on track. The pit lane clock alone tells only half the story.'),
+  ref:'Updated 25 December 2026 · Artin Zomorodian'
+}
+
+export const canada = {
+  title:'Canadian Grand Prix',category:'Circuit guide',
+  body:lead('The longest stop in Montréal and the hardest one are two different corners. At the hairpin the driver spends nearly four seconds on the brakes. At the final chicane there is less than half that time to slow down and aim between the kerbs.')+
+    '<h2>One lap of Île Notre-Dame</h2><p>Montréal built this island in the St Lawrence River for Expo 67. Eleven years later its roads hosted a Grand Prix. Follow the run from the Turn 10 hairpin to the Wall of Champions, where the drivers have to thread a narrow right-left at the end of the lap.</p>'+
+    canadaGuide()+
+    caption('Select any corner to follow the lap. The white stripe marks the control line on this schematic. '+external('https://www.fia.com/system/files/decision-document/2025_canadian_grand_prix_-_event_notes_-_circuit_map_pit_lane_emergency_exits_map_ers_battery_containment_area_red_zones.pdf#page=3','FIA circuit map'))+
+    stats(['4.361 km','Lap length'],['14','Corners'],['1:13.078','Race lap record · Valtteri Bottas, 2019'])+
+    '<h2>Technical profile</h2>'+
+    table('Circuit Gilles Villeneuve|Grand Prix configuration',['Location|Montréal, Québec, Canada','First Montréal Grand Prix|1978','2025 race distance|305.270 km · 70 laps','First split|145 m before Turn 6','Second split|190 m before Turn 10','Speed trap|250 m before Turn 13'])+
+    caption(external('https://www.formula1.com/en/racing/2025/canada','Formula 1 circuit profile'))+
+    paceProfile('canada')+
+    '<h2>Two ways to slow down</h2><p>Brembo rates Montréal four out of five for brake demand. Six heavy braking zones take up more than 14 seconds per lap. The final chicane is the most demanding in the 2026 simulation, even though the hairpin takes more road.</p>'+
+    stats(['306 → 147','Turn 13 · km/h'],['1.93 s','Braking time'],['114 m','Braking distance'])+
+    table('2026 simulation|Turn 10|Turn 13',['Distance|158 m|114 m','Time|3.94 s|1.93 s','Pedal load|87 kg-force|101 kg-force','Deceleration|3.1 g|3.7 g'])+
+    '<p>At the hairpin, the car must slow enough to turn back on itself. At Turn 13 the driver sheds 159 km/h in under two seconds, then immediately changes direction. A car that pitches forward too sharply under braking can be difficult to place over the first kerb.</p>'+
+    caption(external('https://www.brembo.com/en/motorsport/formula1/2026/facts-canada-2026','Brembo Montréal simulations'))+
+    '<h2>Five laps in hand</h2><p>In 2025, Verstappen made his second stop on lap 37. Kimi Antonelli followed a lap later. Russell stayed out until lap 42. That left him 28 laps to run on his final set, five fewer than Verstappen.</p>'+
+    podiumStints('canada',70,[['Russell',13,42],['Verstappen',12,37],['Antonelli',14,38]])+
+    '<p>Russell set the fastest lap on lap 63. Then the two McLarens collided and the race ended behind the Safety Car. The official gap of 0.228 seconds between Russell and Verstappen reflects the bunched field at the flag. Antonelli finished third for his first Formula 1 podium.</p>'+
+    caption(external('https://www.formula1.com/en/latest/article/russell-takes-solid-victory-as-piastri-and-norris-collide-late-on-in.2cri9oFCALqhfsbvpqDfBq','2025 Canadian Grand Prix report'))+
+    '<h2>Engineering the race</h2>'+
+    rows(['Brake cooling','Following another car limits the clean airflow reaching the brake ducts. A driver may pull out of the slipstream before the braking zone to help control temperatures.'],['Kerb compliance','A softer suspension can help the tyres stay in contact over the chicanes. Watch how quickly the driver can return to full throttle after the second kerb.'],['The hairpin exit','The shortest route around Turn 10 can leave the car pointing across the track. A slightly later turn lets the driver straighten the wheel sooner and put more power down.'])+
+    '<h2>2027 race weekend</h2><p>Montréal hosts a Sprint weekend. With only one practice session, teams have to choose how much of Friday to spend measuring brake temperatures in traffic before preparing for Sprint qualifying.</p>'+
+    table('Date|Session|Local start',['21 May|Practice 1|12:30','21 May|Sprint qualifying|16:30','22 May|Sprint|12:00','22 May|Grand Prix qualifying|16:00','23 May|Grand Prix|15:00'])+
+    caption('Eastern Daylight Time · UTC−4. '+external(calendar+'/canada','Official 2027 schedule'))+
+    '<h2>Milestones</h2>'+rows(['1978','Montréal hosted its first Canadian Grand Prix. Gilles Villeneuve won on home soil.'],['1999','Damon Hill, Michael Schumacher and Jacques Villeneuve all hit the wall at the final chicane. The name Wall of Champions stuck.'],['2019','Bottas set the race lap record at 1:13.078.'])+
+    note('Watch the car as it lands after Turn 14. The driver needs the rear tyres to settle almost immediately, with the wall on one side and the entire pit straight ahead.'),
+  ref:'Updated 25 December 2026 · Artin Zomorodian'
+}
+
 export const japan = {
   title:'Japanese Grand Prix',category:'Circuit guide',
   body:lead('Twelve thousandths of a second separated Max Verstappen and Lando Norris in qualifying at Suzuka in 2025. On Sunday they came into the pits together and left in the same order. The best chance to win may have come a day earlier.')+
@@ -577,6 +650,15 @@ export const china = {
     table('Circuit specification|Grand Prix configuration',['Location|Jiading District, Shanghai, China','First Grand Prix|2004','Driving direction|Clockwise','2025 race distance|305.066 km · 56 laps','Back straight|1.2 km · Turns 13 to 14','First split|150 m before Turn 6','Second split|143 m before Turn 11','Speed trap|240 m before Turn 14'])+
     caption(external('https://www.formula1.com/en/racing/2025/china','Formula 1 circuit profile'))+
     paceProfile('china')+
+    '<h2>Three seconds on fresh asphalt</h2>'+
+    '<p>Shanghai resurfaced the entire circuit in August 2024. The following spring, Oscar Piastri took pole 3.019 seconds faster than Max Verstappen had a year earlier. The extra grip came with a problem that showed up most clearly in Saturday’s Sprint.</p>'+
+    table('Grand Prix qualifying|Pole time|Average speed',['2024 · Verstappen|1:33.660|'+(5.451*3600/93.66).toFixed(1)+' km/h','2025 · Piastri|1:30.641|'+(5.451*3600/90.641).toFixed(1)+' km/h'])+
+    '<p>On the smooth new surface, the front tyres were prone to graining. When a tyre slides, small ridges of rubber can form across its tread. Those ridges interrupt contact with the road. In the opening spiral, the first clue is often a driver adding steering while the car still drifts wide.</p>'+
+    '<p>By Sunday the racing line had picked up more rubber and Pirelli saw less graining. That helps explain why a 19-lap Sprint could make the front tyres look vulnerable, yet the Grand Prix leaders managed more than 40 laps on their second sets.</p>'+
+    caption('Cars and conditions also changed between seasons, so the pole-time gain cannot be attributed entirely to the asphalt. '+external('https://www.formula1.com/en/results/2024/races/1233/china/qualifying','2024 qualifying')+' · '+external('https://www.formula1.com/en/results/2025/races/1255/china/sprint-results','2025 Sprint')+' · '+external('https://press.pirelli.com/the-first-sprint-of-the-season-in-shanghai/','Pirelli surface analysis'))+
+    '<h2>How much is a good exit worth?</h2>'+
+    '<p>Imagine two cars covering the 1.2 km back straight at constant speeds. At 300 km/h the run takes 14.40 seconds. At 305 km/h it takes 14.16. That quarter of a second is enough to put a chasing car roughly 20 metres closer before the hairpin.</p>'+
+    caption('A simplified illustration. Real cars accelerate, gain speed in the tow and begin braking before the corner.')+
     '<h2>Braking into Turn 14</h2><p>The speed trap sits 240 metres before the hairpin. A driver in a slipstream can arrive faster than on a solo lap, just as the car has to slow down for one of the tightest corners on the circuit.</p>'+
     stats(['314 → 77','Speed · km/h'],['3.51 s','Braking time'],['158 m','Distance'])+
     table('2026 simulation|Brembo reference',['Circuit brake difficulty|3 out of 5','Braking zones per lap|7 · three classified as hard','Total braking time|16.3 seconds per lap','Turn 14 pedal load|105 kg-force','Deceleration|3.9 g','Braking power|1,665 kW'])+
