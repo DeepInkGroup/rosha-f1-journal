@@ -3,6 +3,7 @@ import { jeddahGuide } from './jeddah.mjs'
 import { melbourneGuide } from './melbourne.mjs'
 import { japanGuide, chinaGuide } from './asia.mjs'
 import { miamiGuide, canadaGuide } from './americas.mjs'
+import { monacoGuide, portugalGuide } from './europe.mjs'
 
 export const pad = n => String(n).padStart(2,'0')
 export const url = n => n===1 ? '/articles/2027-regulations' : '/page/'+n
@@ -300,6 +301,8 @@ const compounds = [['Soft',295,'#ff584a'],['Medium',517,'#f8cd52'],['Hard',316,'
 const totalLaps = compounds.reduce((sum,[,laps])=>sum+laps,0)
 
 const paceData = {
+  monaco:[1261,3.337,'Norris',69.954,'Norris',73.221,78,'Norris broke the 70-second barrier in qualifying. With clear road ahead on the last lap of the race, he also set the fastest lap of the afternoon.'],
+  portugal:[1066,4.653,'Bottas',78.348,'Bottas',79.865,65,'Bottas won pole by seven thousandths of a second. His fastest race lap came on fresh tyres with only one lap left.',2021],
   miami:[1259,5.412,'Verstappen',86.204,'Norris',89.746,36,'Norris set his fastest lap seven laps after his stop. He was just 0.038 seconds outside Max Verstappen’s 2023 race lap record.'],
   canada:[1263,4.361,'Russell',70.899,'Russell',74.119,63,'Russell set the fastest lap 21 laps into his final stint. He was still finding time as the fuel load fell, even on a well-used set of tyres.'],
   bahrain:[1257,5.412,'Piastri',89.841,'Piastri',95.140,36,'Piastri set both benchmarks. His fastest race lap came four laps after his second stop.'],
@@ -308,12 +311,16 @@ const paceData = {
   japan:[1256,5.807,'Verstappen',86.983,'Antonelli',90.965,50,'Antonelli set the race lap record with three laps left. Verstappen’s pole lap was nearly four seconds quicker. Only race laps count towards the record.'],
   china:[1255,5.451,'Piastri',90.641,'Norris',95.454,53,'Norris had already completed 37 laps since his stop when he began his fastest lap. Lower fuel weight helped offset the mileage on his tyres.']
 }
+function raceResults(slug){
+  const [id,,,,,,,,year=2025]=paceData[slug]
+  return 'https://www.formula1.com/en/results/'+year+'/races/'+id+'/'+slug+'/'
+}
 function paceProfile(slug){
-  const [id,km,pole,q,fastest,r,lap,story]=paceData[slug]
-  const base='https://www.formula1.com/en/results/2025/races/'+id+'/'+slug+'/'
+  const [id,km,pole,q,fastest,r,lap,story,year=2025]=paceData[slug]
+  const base=raceResults(slug)
   const time=s=>'1:'+(s-60).toFixed(3).padStart(6,'0')
   const speed=s=>(km*3600/s).toFixed(2)+' km/h'
-  return '<h3>Qualifying and race pace · 2025</h3>'+
+  return '<h3>Qualifying and race pace · '+year+'</h3>'+
     table('Session|Driver|Lap time|Mean speed',[
       'Pole position|'+pole+'|'+time(q)+'|'+speed(q),
       'Race lap '+lap+'|'+fastest+'|'+time(r)+'|'+speed(r)
@@ -541,14 +548,76 @@ export const saudi = {
 }
 
 function podiumStints(slug,laps,drivers){
-  const base='https://www.formula1.com/en/results/2025/races/'+paceData[slug][0]+'/'+slug+'/'
-  return `<figure class="race-graphic jeddah-stints"><figcaption>2025 podium · laps per stint</figcaption>
+  const base=raceResults(slug)
+  return `<figure class="race-graphic jeddah-stints"><figcaption>${paceData[slug][8]??2025} podium · laps per stint</figcaption>
     ${drivers.map(([driver,...stops])=>{
       const lengths=[...stops,laps].map((end,i)=>end-(stops[i-1]||0))
       return `<div class="pit-row"><span>${driver}</span><div>${lengths.map(n=>`<b style="flex:${n}">${n}</b>`).join('')}</div></div>`
     }).join('')}
   </figure>`+caption('Drivers appear in finishing order. Each bar covers the full '+laps+' laps. '+external(base+'pit-stop-summary','Pit stops')+' · '+external(base+'race-result','Race results'))
 }
+export const monaco = {
+  title:'Monaco Grand Prix',category:'Circuit guide',
+  body:lead('Max Verstappen led the 2025 Monaco Grand Prix with two laps to go. Lando Norris was close behind, with no obvious way past. The decisive number was on the pit wall. Norris had stopped twice. Verstappen had stopped once.')+
+    '<h2>One lap of Monte Carlo</h2><p>Start at Portier, the right turn before the tunnel. A driver who gets on the throttle early here has a chance to draw alongside another car before the harbour chicane. Miss that opportunity and the road narrows again at Tabac.</p>'+
+    monacoGuide()+
+    caption('Select a numbered corner for the driving line. The white stripe marks the control line on this schematic. '+external('https://www.fia.com/system/files/decision-document/2025_monaco_grand_prix_-_race_directors_event_notes_-_circuit_map_pit_lane_map_ers_battery_containment_area_red_zones.pdf#page=2','FIA circuit map')+' · '+external('https://www.formula1.com/en/latest/article/explained-how-every-monaco-corner-got-its-name.5ClYqWmfpeUpsRJA6mDNaX','The stories behind the corner names'))+
+    stats(['3.337 km','Lap length'],['19','Corners'],['1:12.909','Race lap record · Lewis Hamilton, 2021'])+
+    '<h2>Technical profile</h2>'+
+    table('Circuit de Monaco|Grand Prix configuration',['First World Championship race|1950','2025 race distance|260.286 km · 78 laps','First split|60 m before Turn 5','Second split|67 m before Turn 13','Speed trap|188 m before Turn 10'])+
+    caption(external('https://www.formula1.com/en/racing/2025/monaco','Formula 1 circuit profile'))+
+    paceProfile('monaco')+
+    '<h2>Two stops, two different problems</h2><p>At Sainte Dévote, the driver has to slow down and turn uphill in a very short space. Brembo’s 2026 simulation puts the peak deceleration at 4 g. The car loses 144 km/h before it starts the climb towards the casino.</p>'+
+    stats(['276 → 132','Turn 1 · km/h'],['1.67 s','Braking time'],['91 m','Braking distance'])+
+    '<p>At the Nouvelle Chicane, the challenge changed significantly between car generations. In Brembo’s comparison, the driver needed another 45 metres to shed roughly the same speed after the tunnel. Peak deceleration fell by a third.</p>'+
+    table('Tunnel exit|2025|2026',['Braking distance|91 m|136 m','Braking time|2.06 s|2.87 s','Peak deceleration|4.5 g|3.0 g','Pedal load|145 kg-force|86 kg-force'])+
+    caption('Brembo’s 2026 model includes nine braking events and about 16.3 seconds on the brakes per lap. '+external('https://www.brembo.com/en/motorsport/formula1/2026/facts-monaco-2026','Technical analysis'))+
+    '<h2>The leader who still had to pit</h2><p>Monaco required two stops in 2025. The three eventual podium finishers had completed both by lap 50. Charles Leclerc stayed out three laps longer than Norris on the opening stint, then made his second stop one lap earlier. Neither move changed their order.</p>'+
+    podiumStints('monaco',78,[['Norris',19,50],['Leclerc',22,49],['Piastri',20,48]])+
+    '<p>Verstappen took a different route. He stopped on lap 28 and stayed out until lap 77. A late interruption might have reduced the cost of his remaining stop. Instead, he had to give up the lead under green flags. Norris took the win by 3.131 seconds. Only 0.527 seconds separated Leclerc and Oscar Piastri.</p>'+
+    caption(external('https://www.formula1.com/en/latest/article/norris-takes-victory-over-leclerc-and-piastri-in-gripping-monaco-grand-prix.4B7frXOoDY8UvKMu25Daoa','2025 race report'))+
+    '<h2>Engineering the race</h2>'+
+    rows(['Steering lock','At the Grand Hotel hairpin, watch the driver’s hands. The steering has to turn the front wheels far enough to trace a tight arc without forcing the car into the outside barrier.'],['Suspension','A car that rides the Swimming Pool kerbs cleanly can take a shorter route. If it bounces sideways on landing, the wall leaves almost no space to correct the slide.'],['Finding a gap','An early stop for fresh tyres only helps if the driver can use them. A slower car ahead can erase the entire advantage before the rival makes a stop.'])+
+    '<h2>2027 race weekend</h2><p>The Sprint format leaves just one practice session. Drivers have 60 minutes to work up to the barriers before the first competitive laps on Friday afternoon.</p>'+
+    table('Date|Session|Local start',['4 Jun|Practice 1|12:30','4 Jun|Sprint qualifying|16:30','5 Jun|Sprint|12:00','5 Jun|Grand Prix qualifying|16:00','6 Jun|Grand Prix|15:00'])+
+    caption('Central European Summer Time · UTC+2. '+external(calendar+'/monaco','Official 2027 schedule'))+
+    '<h2>Milestones</h2>'+rows(['1929','Antony Noghès organised the first Monaco Grand Prix. The last corner now bears his name.'],['1950','Monaco featured in the inaugural Formula 1 World Championship.'],['2025','Norris took pole with a 1:09.954, beating Leclerc by 0.109 seconds.'])+
+    note('When the leader pits, look at the first car behind the gap they are aiming for. In Monaco, that car can decide how much of the new tyres’ pace the leader gets to use.'),
+  ref:'Updated 26 December 2026 · Artin Zomorodian'
+}
+
+export const portugal = {
+  title:'Portuguese Grand Prix',category:'Circuit guide',
+  body:lead('At Portimão, a driver can be looking at the sky just when they need to choose a line. The hills hide the exits, change how much grip the tyres have and turn the final corner into a long downhill run towards the pits.')+
+    '<h2>One lap of the Algarve</h2><p>Start at Turn 15, Galp. The road drops as the car accelerates through the right. Watch the driver unwind the steering, then follow the run down to Turn 1, where Lewis Hamilton took the lead in 2021.</p>'+
+    portugalGuide()+
+    caption('The interactive map follows the 2021 Formula 1 layout. The white stripe marks the control line. '+external('https://www.fia.com/sites/default/files/doc_7_-_2021_portuguese_grand_prix_-_race_directors_event_notes_version_2.pdf#page=7','FIA circuit map'))+
+    stats(['4.653 km','Lap length'],['15','Corners'],['1:18.750','Race lap record · Lewis Hamilton, 2020'])+
+    '<h2>Technical profile</h2>'+
+    table('Autódromo Internacional do Algarve|Grand Prix configuration',['Location|Near Portimão, Portugal','Opened|2008','First Grand Prix at Portimão|2020','2021 race distance|306.826 km · 66 laps','First split|270 m before Turn 5','Second split|80 m after Turn 11','Speed trap|210 m before Turn 1'])+
+    caption('The race analysis uses the 2021 event. '+external('https://www.formula1.com/en/racing/2021/portugal','Formula 1 circuit profile'))+
+    paceProfile('portugal')+
+    '<h2>Why Turn 5 takes longer</h2><p>Turn 1 has the faster approach, but the driver can carry considerable speed through it. The hairpin at Turn 5 requires a much larger speed reduction. In Brembo’s reference data, the driver sheds 234 km/h before turning left.</p>'+
+    stats(['318 → 84','Turn 5 · km/h'],['2.72 s','Braking time'],['5.1 g','Peak deceleration'])+
+    table('Turn|Speed · km/h|Distance|Time',['1|343 → 205|91 m|1.22 s','3|277 → 89|108 m|2.47 s','5|318 → 84|122 m|2.72 s','8|273 → 116|100 m|1.95 s'])+
+    caption('Historical braking figures for the Algarve circuit. The 2027 cars may use different braking points. '+external('https://www.mediakit.brembo.com/component/phocadownload/category/359-english?download=1603%3Agp-portugal-autodromo-internacional-do-algarve','Brembo circuit data'))+
+    '<h2>Seven thousandths on Saturday</h2><p>Hamilton’s 1:17.968 in the second part of qualifying was quicker than any lap in the final session. Times reset between sessions. In the one that decided pole, Valtteri Bottas edged his teammate by 0.007 seconds.</p>'+
+    table('Driver|Q2|Q3',['Valtteri Bottas|1:18.458|1:18.348','Lewis Hamilton|1:17.968|1:18.355','Max Verstappen|1:18.650|1:18.746'])+
+    caption(external(raceResults('portugal')+'qualifying','Official qualifying classification'))+
+    '<h2>Three stops in three laps</h2><p>Hamilton passed Bottas at Turn 1 on lap 20. The next contest came behind him. Max Verstappen stopped first for hard tyres, giving him a lap to warm them before Bottas came out of the pits. Bottas initially stayed ahead, but Verstappen got the better exit from Turn 4 and passed him on the run to the hairpin.</p>'+
+    podiumStints('portugal',66,[['Hamilton',37],['Verstappen',35,64],['Bottas',36,63]])+
+    '<p>The short final stints tell a second story. Bottas and Verstappen both took fresh tyres to chase the fastest-lap bonus point available in 2021. Verstappen went quicker but lost the time for exceeding track limits. Bottas kept the point with a 1:19.865.</p>'+
+    caption('The chart groups the early Safety Car passages through the pit lane into the opening stint. '+external('https://www.formula1.com/en/latest/article/hamilton-takes-victory-in-portugal-after-crucial-overtakes-on-verstappen-and.5jxpjolcJnFSJ38iarOgg6','2021 race report'))+
+    '<h2>Engineering the race</h2>'+
+    rows(['Crests','As the car goes over a rise, the tyres briefly carry less vertical load. A throttle input that worked at the bottom of the hill can start wheelspin at the top.'],['Compressions','At the bottom of a dip, the suspension compresses. Engineers need enough clearance to keep the floor from striking the track, especially through the fast section before Turn 10.'],['Blind exits','When the driver cannot see the apex, a fixed reference beside the road helps set the turning point. Watch how early the steering moves at Turn 8.'])+
+    '<h2>2027 race weekend</h2><p>Portimão returns with three practice sessions. Friday’s second session starts an hour later in the afternoon than Saturday qualifying.</p>'+
+    table('Date|Session|Local start',['18 Jun|Practice 1|13:30','18 Jun|Practice 2|17:00','19 Jun|Practice 3|12:30','19 Jun|Qualifying|16:00','20 Jun|Grand Prix|15:00'])+
+    caption('Western European Summer Time · UTC+1. '+external(calendar+'/portugal','Official 2027 schedule'))+
+    '<h2>Milestones</h2>'+rows(['2008','The Algarve circuit opened after seven months of construction.'],['2020','Portimão hosted its first Formula 1 Grand Prix. Hamilton set the race lap record.'],['2021','Hamilton won over 66 laps. Verstappen and Bottas completed the podium.'])+
+    note('Watch the first few seconds after Turn 4. A driver who can commit to the throttle before the crest has the whole straight to turn that advantage into a move at Turn 5.'),
+  ref:'Updated 26 December 2026 · Artin Zomorodian'
+}
+
 export const miami = {
   title:'Miami Grand Prix',category:'Circuit guide',
   body:lead('George Russell spent 1.756 seconds longer in the pit lane than Max Verstappen in Miami in 2025. He still came out ahead. The explanation lies in what the cars on the track were doing during those stops.')+

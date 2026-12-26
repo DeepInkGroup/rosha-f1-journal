@@ -1,4 +1,4 @@
-import { pages, chapters, url, pad, bahrain, saudi, australia, japan, china, miami, canada } from './issue.mjs'
+import { pages, chapters, url, pad, bahrain, saudi, australia, japan, china, miami, canada, monaco, portugal } from './issue.mjs'
 import { poster } from './covers.mjs'
 
 const paths = {
@@ -134,8 +134,16 @@ export function renderLibrary() {
         ${poster('canada')}
         <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${canada.title}</h2><p>Two very different braking challenges between the hairpin and the Wall of Champions.</p></div>${icon('arrow')}</div>
       </a>
+      <a class="article-card monaco-card" href="/articles/monaco-gp">
+        ${poster('monaco')}
+        <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${monaco.title}</h2><p>Why the driver leading with two laps to go still had to give up first place.</p></div>${icon('arrow')}</div>
+      </a>
+      <a class="article-card portugal-card" href="/articles/portuguese-gp">
+        ${poster('portugal')}
+        <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${portugal.title}</h2><p>Follow Portimão’s blind crests and the fight for pole decided by 0.007 seconds.</p></div>${icon('arrow')}</div>
+      </a>
     </div>
-  </section>`,'',`<footer class="library-footer"><span>Rosha F1 Journal</span><span>Updated 25 December 2026 · Artin Zomorodian</span></footer>`)
+  </section>`,'',`<footer class="library-footer"><span>Rosha F1 Journal</span><span>Updated 26 December 2026 · Artin Zomorodian</span></footer>`)
 }
 
 export const renderBahrain = () => renderCircuit(bahrain,'bahrain','2027 &nbsp;/&nbsp; Sakhir')
@@ -145,6 +153,8 @@ export const renderJapan = () => renderCircuit(japan,'japan','Japan · Suzuka')
 export const renderChina = () => renderCircuit(china,'china','China · Shanghai')
 export const renderMiami = () => renderCircuit(miami,'miami','USA · Miami Gardens')
 export const renderCanada = () => renderCircuit(canada,'canada','Canada · Montréal')
+export const renderMonaco = () => renderCircuit(monaco,'monaco','Monaco · Monte Carlo')
+export const renderPortugal = () => renderCircuit(portugal,'portugal','Portugal · Portimão')
 function renderCircuit(guide,slug,location) {
   const content = `<article class="night bahrain-article"><div class="sheet">
     <div class="folio"><span>${guide.category}</span><span>${location}</span></div>

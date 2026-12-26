@@ -3,8 +3,11 @@ import { paths } from './jeddah.mjs'
 import { melbournePaths } from './melbourne.mjs'
 import { suzuka, shanghai } from './asia.mjs'
 import { miamiPaths, canadaPaths } from './americas.mjs'
+import { monacoPaths, portugalPaths } from './europe.mjs'
 
 const covers = {
+  monaco:['08','Monaco','Monte Carlo','3.337',19,'#dbb6ff','#55387b',monacoPaths,'translate(470 160) rotate(10) scale(.49) translate(-310 -480)'],
+  portugal:['09','Portimão','Portugal','4.653',15,'#c3e889','#395d32',portugalPaths,'translate(474 160) rotate(-19) scale(.48) translate(-355 -460)'],
   miami:['06','Miami','Miami Gardens','5.412',19,'#56e3fa','#156289',miamiPaths,'translate(466 155) rotate(8) scale(.53) translate(-277 -451)'],
   canada:['07','Montréal','Canada','4.361',14,'#ff746f','#90222a',canadaPaths,'translate(470 157) rotate(-35) scale(.54) translate(-307 -400)'],
   suzuka:['04','Suzuka','Japan','5.807',18,'#ffacc4','#8e2846',suzuka,'translate(470 159) rotate(-13) scale(.71) translate(-292 -418)'],
