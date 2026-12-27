@@ -5,8 +5,11 @@ import { suzuka, shanghai } from './asia.mjs'
 import { miamiPaths, canadaPaths } from './americas.mjs'
 import { monacoPaths, portugalPaths } from './europe.mjs'
 import { silverstone, spielberg, spa, hungaroring } from './summer.mjs'
+import { monza,madrid } from './september.mjs'
 
 const covers = {
+  italian:['14','Monza','Italy','5.793',11,'#ff735b','#98231d',monza,'translate(470 160) rotate(18) scale(.51) translate(-300 -475)'],
+  spanish:['15','Madrid','Spain','5.414',22,'#ffc650','#a34020',madrid,'translate(480 160) rotate(-7) scale(.45) translate(-300 -449)'],
   british:['10','British GP','Silverstone','5.891',18,'#aab7ff','#39488a',silverstone,'translate(480 159) rotate(18) scale(.72) translate(-240 -332)'],
   austrian:['11','Austria','Spielberg','4.326',10,'#ff9988','#8b3942',spielberg,'translate(480 159) rotate(-9) scale(.68) translate(-240 -282)'],
   belgian:['12','Belgium','Spa-Francorchamps','7.004',19,'#f5ce78','#785424',spa,'translate(478 158) rotate(-16) scale(.51) translate(-274 -382)'],

@@ -1,5 +1,7 @@
 import { pages, chapters, url, pad, bahrain, saudi, australia, japan, china, miami, canada, monaco, portugal, british, austrian, belgian, hungarian } from './issue.mjs'
 import { poster } from './covers.mjs'
+import { italian,spanish } from './issue.mjs'
+import { flags,flagCover } from './flags.mjs'
 
 const paths = {
   list:'M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4',
@@ -60,7 +62,7 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${preloadCover?'<link rel="preload" href="/cover.jpg" as="image">':''}
-  <link rel="stylesheet" href="/style.css?v=8">
+  <link rel="stylesheet" href="/style.css?v=9">
   <script defer src="/reader.js?v=6"></script>
 </head>
 <body>
@@ -105,6 +107,10 @@ export function renderLibrary() {
       <a class="article-card regulation-card" href="${url(1)}">
         <div class="card-art"><span>Formula 1<br><em>2027</em></span></div>
         <div class="card-info"><div><small>Regulations · 32 pages</small><h2>Formula 1 2027</h2><p>New rules, race mechanics and the full season explored in detail.</p></div>${icon('arrow')}</div>
+      </a>
+      <a class="article-card" href="/articles/f1-flags">
+        ${flagCover}
+        <div class="card-info"><div><small>Race control · 5 min read</small><h2>F1 flags explained</h2><p>Read the flags, follow two real race calls and try four trackside scenarios.</p></div>${icon('arrow')}</div>
       </a>
       <a class="article-card bahrain-card" href="/articles/bahrain">
         ${poster('bahrain')}
@@ -154,9 +160,12 @@ const summerArticles = [
   ['british',british,'Great Britain · Silverstone','Three pit stops in three laps set up a home win and a first podium at Silverstone.'],
   ['austrian',austrian,'Austria · Spielberg','How Norris lost the lead at Turn 3 and took it back before Turn 4.'],
   ['belgian',belgian,'Belgium · Spa','One extra lap on intermediates meant seven more kilometres on a drying track.'],
-  ['hungarian',hungarian,'Hungary · Hungaroring','One stop against two. Just 0.698 seconds separated the McLarens at the flag.']
+  ['hungarian',hungarian,'Hungary · Hungaroring','One stop against two. Just 0.698 seconds separated the McLarens at the flag.'],
+  ['italian',italian,'Italy · Monza','How a slow pit stop switched the McLarens and why exit speed matters at Monza.'],
+  ['spanish',spanish,'Spain · Madrid','Explore La Monumental and the Virtual Safety Car that changed Madrid’s first race.']
 ]
 export const summerPages = summerArticles.map(([slug,guide,location])=>['/articles/'+slug+'-gp',()=>renderCircuit(guide,slug,location)])
+summerPages.push(['/articles/f1-flags',()=>renderCircuit(flags,'flags','Trackside guide')])
 
 export const renderBahrain = () => renderCircuit(bahrain,'bahrain','2027 &nbsp;/&nbsp; Sakhir')
 export const renderSaudi = () => renderCircuit(saudi,'saudi','Jeddah Corniche Circuit')

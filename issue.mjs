@@ -5,6 +5,7 @@ import { japanGuide, chinaGuide } from './asia.mjs'
 import { miamiGuide, canadaGuide } from './americas.mjs'
 import { monacoGuide, portugalGuide } from './europe.mjs'
 import { britishGuide, austrianGuide, belgianGuide, hungarianGuide } from './summer.mjs'
+import { monzaGuide,madridGuide } from './september.mjs'
 
 export const pad = n => String(n).padStart(2,'0')
 export const url = n => n===1 ? '/articles/2027-regulations' : '/page/'+n
@@ -302,6 +303,8 @@ const compounds = [['Soft',295,'#ff584a'],['Medium',517,'#f8cd52'],['Hard',316,'
 const totalLaps = compounds.reduce((sum,[,laps])=>sum+laps,0)
 
 const paceData = {
+  italy:[1268,5.793,'Verstappen',78.792,'Norris',80.901,53,'Norris set the race lap record on the very last lap. Even that lap was 2.109 seconds slower than the pole time Verstappen set on Saturday.'],
+  spain:[1294,5.414,'Norris',91.824,'Russell',95.587,49,'Norris edged Antonelli by 0.011 seconds in qualifying. On race day George Russell set the benchmark eight laps from the finish.',2026],
   'great-britain':[1277,5.891,'Verstappen',84.892,'Piastri',89.337,51,'Verstappen and Piastri both set 1:25.316 in Q2. In the final session Verstappen found another 0.424 seconds and beat Piastri by 0.103.'],
   austria:[1264,4.326,'Norris',63.971,'Piastri',67.924,59,'Norris was the only driver under 64 seconds in Q3. Charles Leclerc was second, 0.521 seconds behind on one of the shortest laps of the year.'],
   belgium:[1265,7.004,'Norris',100.562,'Antonelli',104.861,32,'Norris beat Piastri to pole by 0.085 seconds over seven kilometres. In the race, Antonelli’s fastest lap came within 0.160 seconds of the circuit record.'],
@@ -564,20 +567,51 @@ function podiumStints(slug,laps,drivers){
 function summerGuide({slug,title,venue,map,source,opening,lap,record,turns,first,distance,timing,braking,race,stints,laps,engineering,dates,watch}){
   const uk=slug==='great-britain'
   const [fri,sat,sun]=dates
-  const sessions=uk?['Practice 1|12:30','Sprint qualifying|16:30','Sprint|12:00','Grand Prix qualifying|16:00','Grand Prix|15:00']:
+  const year=paceData[slug][8]??2025
+  const sessions=(uk||slug==='italy')?['Practice 1|12:30','Sprint qualifying|16:30','Sprint|12:00','Grand Prix qualifying|16:00','Grand Prix|15:00']:
     ['Practice 1|13:30','Practice 2|17:00','Practice 3|12:30','Qualifying|16:00','Grand Prix|15:00']
   return {title,category:'Circuit guide',ref:'Updated 27 December 2026 · Artin Zomorodian',
     body:lead(opening)+'<h2>One lap of '+venue+'</h2><p>'+lap+'</p>'+map()+
     caption('Select a numbered turn for driving notes. The white stripe marks the control line on this schematic. '+external(source,'FIA circuit map'))+
     stats([paceData[slug][1].toFixed(3)+' km','Lap length'],[String(turns),'Corners'],[record[0],'Race lap record · '+record[1]])+
     '<h2>Technical profile</h2>'+
-    table(venue+'|Grand Prix configuration',['First championship Grand Prix|'+first,'2025 scheduled distance|'+distance,'First split|'+timing[0],'Second split|'+timing[1],'Speed trap|'+timing[2]])+
-    caption(external('https://www.formula1.com/en/racing/2025/'+slug,'Formula 1 circuit profile'))+paceProfile(slug)+braking+
-    '<h2>'+race[0]+'</h2><p>'+race[1]+'</p>'+podiumStints(slug,laps,stints)+'<p>'+race[2]+'</p>'+caption(external(race[3],'2025 race analysis'))+
+    table(venue+'|Grand Prix configuration',['First championship race here|'+first,year+' scheduled distance|'+distance,'First split|'+timing[0],'Second split|'+timing[1],'Speed trap|'+timing[2]])+
+    caption(external('https://www.formula1.com/en/racing/'+year+'/'+slug,'Formula 1 circuit profile'))+paceProfile(slug)+braking+
+    '<h2>'+race[0]+'</h2><p>'+race[1]+'</p>'+podiumStints(slug,laps,stints)+'<p>'+race[2]+'</p>'+caption(external(race[3],year+' race analysis'))+
     '<h2>Engineering the race</h2>'+rows(...engineering)+
     '<h2>2027 race weekend</h2>'+table('Date|Session|Local start',sessions.map((s,i)=>[fri,fri,sat,sat,sun][i]+'|'+s))+
     caption((uk?'British Summer Time · UTC+1. ':'Central European Summer Time · UTC+2. ')+external(calendar+'/'+slug,'Official 2027 schedule'))+note(watch)}
 }
+export const italian=summerGuide({
+  slug:'italy',title:'Italian Grand Prix',venue:'Monza',map:monzaGuide,source:'https://www.fia.com/system/files/decision-document/2025_monza_event_-_circuit_map_-_monza_2025_0.pdf#page=2',
+  opening:'Max Verstappen covered a lap of Monza in 78.792 seconds to take pole in 2025. That works out to almost 265 km/h, even with two tight chicanes. The quickest way to understand that number is to watch where the driver first gets back on the throttle.',
+  lap:'Start at the second Lesmo and follow the descent towards Ascari. The car runs straight for long enough that a small advantage at the exit of the right-hander can become an overtaking opportunity at the next left.',
+  record:['1:20.901','Lando Norris, 2025'],turns:11,first:1950,distance:'306.720 km · 53 laps',timing:['233 m before Turn 4','215 m before Turn 8','212 m before Turn 1'],
+  braking:'<h2>The first 135 metres</h2><p>In Brembo’s 2021 reference lap, a driver arriving at the first chicane lost 265 km/h in less than three seconds. By the second chicane the car was almost as fast again. This time the driver had to turn left first.</p>'+
+    stats(['353 → 88','Rettifilo · km/h'],['2.66 s','Braking time'],['5.5 g','Peak deceleration'])+
+    table('2021 reference|Rettifilo|Roggia',['Approach speed|353 km/h|338 km/h','Exit speed|88 km/h|119 km/h','Braking distance|135 m|120 m','Pedal load|195 kg-force|135 kg-force'])+
+    caption('These figures describe an earlier generation of cars. '+external('https://www.mediakit.brembo.com/component/phocadownload/category/359-english?download=1666%3Agp-italy-autodromo-nazionale-monza','Brembo Monza data')),
+  race:['The stop that switched the McLarens','Verstappen stopped on lap 37. McLaren waited until lap 45 for Oscar Piastri and brought Norris in a lap later. Piastri spent 23.602 seconds in the pit lane. Norris took 27.498 seconds. The difference of 3.896 seconds was enough to reverse their order.','McLaren asked Piastri to give second place back to Norris after the delayed stop. Norris finished 19.207 seconds behind Verstappen, with Piastri another 2.144 seconds back. The pit lane figures include the drive through the lane as well as the tyre change.','https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-italy-2025.2lj5NmrwbAdbZekiI39SLL'],
+  stints:[['Verstappen',37],['Norris',46],['Piastri',45]],laps:53,
+  engineering:[['The tow','A car ahead can reduce drag along the main straight. It also changes the airflow over the front wing. The driver arrives faster and may need to start braking earlier.'],['Wing angle','Trimming the rear wing helps on the straights. Watch the price through Ascari, where the driver needs the rear to stay planted through three quick changes of direction.'],['Kerb height','A compliant car can ride the chicanes without bouncing sideways. If the rear tyres leave the surface, the driver has to wait before applying power.']],
+  dates:['3 Sep','4 Sep','5 Sep'],watch:'During Sprint qualifying, compare two laps at the speed trap and again at the first split. A driver can set the higher top speed and still lose the sector through the first chicane.'
+})
+export const spanish=summerGuide({
+  slug:'spain',title:'Spanish Grand Prix',venue:'Madring',map:madridGuide,source:'https://www.fia.com/system/files/decision-document/2026_madrid_event_-_circuit_map_-_madrid_2026.pdf#page=2',
+  opening:'The winning move in Madrid’s first Grand Prix at Madring came while the field was slowing down. Kimi Antonelli reached the pits on lap 14. Lando Norris came in a lap later and emerged behind two cars.',
+  lap:'Follow the climb from Turn 8 towards La Monumental. The long right at Turn 12 wraps around the inside of the circuit. As the banking falls away, the driver has to reset the car for a much tighter left.',
+  record:['1:35.587','George Russell, 2026'],turns:22,first:2026,distance:'308.399 km · 57 laps',timing:['85 m before Turn 7','40 m before Turn 16','160 m before Turn 5'],
+  braking:'<h2>What 24% banking means</h2><p>La Monumental stretches for roughly half a kilometre. A 24% bank means that for every metre measured horizontally across the slope the road rises 24 centimetres. That is an angle of about 13.5 degrees. The inward tilt helps the tyres hold a long, fast arc.</p>'+
+    caption(external('https://www.formula1.com/en/latest/article/why-madrids-la-monumental-corner-lives-up-to-its-name.2tbqkIagDDXxFRR48YH4Ih','Inside La Monumental'))+
+    '<h2>Braking into Turn 1</h2><p>Brembo identified eight braking zones in its 2026 simulation. Five qualified as heavy stops. The first corner alone takes 157 km/h out of the car in just 99 metres.</p>'+
+    stats(['294 → 137','Turn 1 · km/h'],['1.80 s','Braking time'],['4.3 g','Peak deceleration'])+
+    table('Measure|Brembo reference',['Circuit difficulty|4 out of 5','Time on brakes|14.2 seconds per lap','Turn 1 pedal load|135 kg-force','Braking power|1,782 kW'])+
+    caption('The lap calculations use the FIA timing map length of 5.414 km. '+external('https://www.brembo.com/en/motorsport/formula1/2026/facts-madrid-2026','Brembo Madrid simulations')),
+  race:['The opening at Turn 20','Lance Stroll stopped at Turn 20 and Race Control called a Virtual Safety Car. Antonelli and Max Verstappen pitted on lap 14 while the field was running slowly. Norris missed that opportunity and lost more time during his stop.','The official pit lane times were 31.843 seconds for Antonelli, 31.067 for Verstappen and 35.134 for Norris. Those numbers capture only part of the loss. The cars on track could cover more ground once racing resumed. Antonelli won by 4.351 seconds, with Norris just 0.738 seconds behind Verstappen.','https://www.formula1.com/en/latest/article/antonelli-clinches-victory-over-verstappen-and-norris-in-spanish-gp.644ZZfPzRPEaUh2JBHcB9'],
+  stints:[['Antonelli',14],['Verstappen',14],['Norris',15]],laps:57,
+  engineering:[['Sector one','The speed trap sits before Turn 5. Look at the exit of Turn 3 to see how much of a speed advantage came from traction.'],['Banking','The road supports the car through Turn 12. As it flattens, the tyres have to provide more of the turning force themselves. A late correction can compromise Turn 13.'],['The last complex','The short changes of direction near the finish reward a stable rear. A driver who avoids bouncing over the first kerb can accelerate earlier out of Turn 22.']],
+  dates:['10 Sep','11 Sep','12 Sep'],watch:'The FIA splits the lap into 1.839 km, 2.049 km and 1.526 km. The middle sector is the longest. Compare its time with the speed trap to see who gains through the bends.'
+})
 export const british=summerGuide({
   slug:'great-britain',title:'British Grand Prix',venue:'Silverstone',map:britishGuide,source:'https://www.fia.com/system/files/decision-document/2025_british_grand_prix_-_event_notes_-_circuit_map_pit_lane_emergency_exits_quarantine_zone_and_red_zones_.pdf#page=2',
   opening:'Nico Hülkenberg made his last stop at Silverstone a lap before Oscar Piastri and two before Lando Norris. In a race that kept switching between rain and sunshine, those three stops set up a home win and a first podium 239 Grands Prix in the making.',

@@ -7,7 +7,8 @@ export const sectors = [
 ]
 
 // The first coordinate pair marks the bend, the second places its number off the racing line.
-const turns = [
+import { placeLabels } from './labels.mjs'
+const turns = placeLabels([
   [51,455,46,512,'Right','Heavy braking','The 1,090 m pit straight ends at a tight right-hander. A late move down the inside can win the apex but leave the other car better placed for Turn 2.'],
   [82,416,141,415,'Left','Switchback','Watch how quickly the driver changes direction. A wide exit from Turn 1 leaves less room to open up this left and get back on the throttle.'],
   [66,355,20,332,'Right','Building speed','This gentle kink takes the car onto the climb towards Turn 4. A small slide here costs speed all the way up the straight.'],
@@ -23,7 +24,7 @@ const turns = [
   [485,98,493,40,'Right','Exit speed','The final sector begins just before this right-hander. Getting the car straight early pays off on the long run to the last braking zone.'],
   [697,462,740,420,'Right','Final braking zone','Drivers arrive after a long straight. Braking too late can carry the car past the ideal turning point and compromise both corners of the final pair.'],
   [655,487,631,534,'Right','Onto the straight','The last bend blends into the pit straight. Compare the gap here with the gap at Turn 1 to see how much a clean exit can be worth.']
-]
+],sectors,'',[-14,-14,790,590],[[263,370,451,459],[224,470,490,558]])
 
 export function circuitOutline() {
   return `<svg aria-hidden="true" viewBox="-14 -14 790 590" class="sakhir-outline">

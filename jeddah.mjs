@@ -43,7 +43,11 @@ export function jeddahGuide(){
       <path d="M555 781l-11 0 4 11M117 331l5 11-11 1M550 930l12-2-3-11" fill="none" stroke="#111" stroke-width="4"/>`)
 }
 
+import { placeLabels } from './labels.mjs'
 export function lapGuide(corners,paths,splits,name,details,transform=''){
+  const avoid=name==='Jeddah Corniche Circuit'?[[565,670,765,772],[490,795,755,898]]:
+    name==='Albert Park Circuit'?[[110,810,370,911],[320,700,503,801]]:[]
+  corners=placeLabels(corners,paths,transform,undefined,avoid)
   const buttons = [], notes = [], pins = [], dots = []
   corners.forEach(([x,y,lx,ly,side,title,body],i)=>{
     const n=i+1, sector=n<=splits[0]?1:n<=splits[1]?2:3
