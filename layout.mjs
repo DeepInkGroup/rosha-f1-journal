@@ -1,4 +1,4 @@
-import { pages, chapters, url, pad, bahrain, saudi, australia, japan, china, miami, canada, monaco, portugal } from './issue.mjs'
+import { pages, chapters, url, pad, bahrain, saudi, australia, japan, china, miami, canada, monaco, portugal, british, austrian, belgian, hungarian } from './issue.mjs'
 import { poster } from './covers.mjs'
 
 const paths = {
@@ -142,9 +142,21 @@ export function renderLibrary() {
         ${poster('portugal')}
         <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${portugal.title}</h2><p>Follow Portimão’s blind crests and the fight for pole decided by 0.007 seconds.</p></div>${icon('arrow')}</div>
       </a>
+      ${summerArticles.map(([slug,guide,,intro])=>`<a class="article-card ${slug}-card" href="/articles/${slug}-gp">
+        ${poster(slug)}
+        <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${guide.title}</h2><p>${intro}</p></div>${icon('arrow')}</div>
+      </a>`).join('')}
     </div>
-  </section>`,'',`<footer class="library-footer"><span>Rosha F1 Journal</span><span>Updated 26 December 2026 · Artin Zomorodian</span></footer>`)
+  </section>`,'',`<footer class="library-footer"><span>Rosha F1 Journal</span><span>Updated 27 December 2026 · Artin Zomorodian</span></footer>`)
 }
+
+const summerArticles = [
+  ['british',british,'Great Britain · Silverstone','Three pit stops in three laps set up a home win and a first podium at Silverstone.'],
+  ['austrian',austrian,'Austria · Spielberg','How Norris lost the lead at Turn 3 and took it back before Turn 4.'],
+  ['belgian',belgian,'Belgium · Spa','One extra lap on intermediates meant seven more kilometres on a drying track.'],
+  ['hungarian',hungarian,'Hungary · Hungaroring','One stop against two. Just 0.698 seconds separated the McLarens at the flag.']
+]
+export const summerPages = summerArticles.map(([slug,guide,location])=>['/articles/'+slug+'-gp',()=>renderCircuit(guide,slug,location)])
 
 export const renderBahrain = () => renderCircuit(bahrain,'bahrain','2027 &nbsp;/&nbsp; Sakhir')
 export const renderSaudi = () => renderCircuit(saudi,'saudi','Jeddah Corniche Circuit')

@@ -4,8 +4,13 @@ import { melbournePaths } from './melbourne.mjs'
 import { suzuka, shanghai } from './asia.mjs'
 import { miamiPaths, canadaPaths } from './americas.mjs'
 import { monacoPaths, portugalPaths } from './europe.mjs'
+import { silverstone, spielberg, spa, hungaroring } from './summer.mjs'
 
 const covers = {
+  british:['10','British GP','Silverstone','5.891',18,'#aab7ff','#39488a',silverstone,'translate(480 159) rotate(18) scale(.72) translate(-240 -332)'],
+  austrian:['11','Austria','Spielberg','4.326',10,'#ff9988','#8b3942',spielberg,'translate(480 159) rotate(-9) scale(.68) translate(-240 -282)'],
+  belgian:['12','Belgium','Spa-Francorchamps','7.004',19,'#f5ce78','#785424',spa,'translate(478 158) rotate(-16) scale(.51) translate(-274 -382)'],
+  hungarian:['13','Hungary','Hungaroring','4.381',14,'#78e6ca','#206459',hungaroring,'translate(480 157) rotate(-8) scale(.58) translate(-257 -355)'],
   monaco:['08','Monaco','Monte Carlo','3.337',19,'#dbb6ff','#55387b',monacoPaths,'translate(470 160) rotate(10) scale(.49) translate(-310 -480)'],
   portugal:['09','Portimão','Portugal','4.653',15,'#c3e889','#395d32',portugalPaths,'translate(474 160) rotate(-19) scale(.48) translate(-355 -460)'],
   miami:['06','Miami','Miami Gardens','5.412',19,'#56e3fa','#156289',miamiPaths,'translate(466 155) rotate(8) scale(.53) translate(-277 -451)'],

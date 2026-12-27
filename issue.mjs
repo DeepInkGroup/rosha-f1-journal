@@ -4,6 +4,7 @@ import { melbourneGuide } from './melbourne.mjs'
 import { japanGuide, chinaGuide } from './asia.mjs'
 import { miamiGuide, canadaGuide } from './americas.mjs'
 import { monacoGuide, portugalGuide } from './europe.mjs'
+import { britishGuide, austrianGuide, belgianGuide, hungarianGuide } from './summer.mjs'
 
 export const pad = n => String(n).padStart(2,'0')
 export const url = n => n===1 ? '/articles/2027-regulations' : '/page/'+n
@@ -301,6 +302,10 @@ const compounds = [['Soft',295,'#ff584a'],['Medium',517,'#f8cd52'],['Hard',316,'
 const totalLaps = compounds.reduce((sum,[,laps])=>sum+laps,0)
 
 const paceData = {
+  'great-britain':[1277,5.891,'Verstappen',84.892,'Piastri',89.337,51,'Verstappen and Piastri both set 1:25.316 in Q2. In the final session Verstappen found another 0.424 seconds and beat Piastri by 0.103.'],
+  austria:[1264,4.326,'Norris',63.971,'Piastri',67.924,59,'Norris was the only driver under 64 seconds in Q3. Charles Leclerc was second, 0.521 seconds behind on one of the shortest laps of the year.'],
+  belgium:[1265,7.004,'Norris',100.562,'Antonelli',104.861,32,'Norris beat Piastri to pole by 0.085 seconds over seven kilometres. In the race, Antonelli’s fastest lap came within 0.160 seconds of the circuit record.'],
+  hungary:[1266,4.381,'Leclerc',75.372,'Russell',79.409,45,'Leclerc, Piastri, Norris and Russell qualified within 0.053 seconds of one another. Russell beat Piastri to the fastest race lap by just 0.003 seconds.'],
   monaco:[1261,3.337,'Norris',69.954,'Norris',73.221,78,'Norris broke the 70-second barrier in qualifying. With clear road ahead on the last lap of the race, he also set the fastest lap of the afternoon.'],
   portugal:[1066,4.653,'Bottas',78.348,'Bottas',79.865,65,'Bottas won pole by seven thousandths of a second. His fastest race lap came on fresh tyres with only one lap left.',2021],
   miami:[1259,5.412,'Verstappen',86.204,'Norris',89.746,36,'Norris set his fastest lap seven laps after his stop. He was just 0.038 seconds outside Max Verstappen’s 2023 race lap record.'],
@@ -556,6 +561,81 @@ function podiumStints(slug,laps,drivers){
     }).join('')}
   </figure>`+caption('Drivers appear in finishing order. Each bar covers the full '+laps+' laps. '+external(base+'pit-stop-summary','Pit stops')+' · '+external(base+'race-result','Race results'))
 }
+function summerGuide({slug,title,venue,map,source,opening,lap,record,turns,first,distance,timing,braking,race,stints,laps,engineering,dates,watch}){
+  const uk=slug==='great-britain'
+  const [fri,sat,sun]=dates
+  const sessions=uk?['Practice 1|12:30','Sprint qualifying|16:30','Sprint|12:00','Grand Prix qualifying|16:00','Grand Prix|15:00']:
+    ['Practice 1|13:30','Practice 2|17:00','Practice 3|12:30','Qualifying|16:00','Grand Prix|15:00']
+  return {title,category:'Circuit guide',ref:'Updated 27 December 2026 · Artin Zomorodian',
+    body:lead(opening)+'<h2>One lap of '+venue+'</h2><p>'+lap+'</p>'+map()+
+    caption('Select a numbered turn for driving notes. The white stripe marks the control line on this schematic. '+external(source,'FIA circuit map'))+
+    stats([paceData[slug][1].toFixed(3)+' km','Lap length'],[String(turns),'Corners'],[record[0],'Race lap record · '+record[1]])+
+    '<h2>Technical profile</h2>'+
+    table(venue+'|Grand Prix configuration',['First championship Grand Prix|'+first,'2025 scheduled distance|'+distance,'First split|'+timing[0],'Second split|'+timing[1],'Speed trap|'+timing[2]])+
+    caption(external('https://www.formula1.com/en/racing/2025/'+slug,'Formula 1 circuit profile'))+paceProfile(slug)+braking+
+    '<h2>'+race[0]+'</h2><p>'+race[1]+'</p>'+podiumStints(slug,laps,stints)+'<p>'+race[2]+'</p>'+caption(external(race[3],'2025 race analysis'))+
+    '<h2>Engineering the race</h2>'+rows(...engineering)+
+    '<h2>2027 race weekend</h2>'+table('Date|Session|Local start',sessions.map((s,i)=>[fri,fri,sat,sat,sun][i]+'|'+s))+
+    caption((uk?'British Summer Time · UTC+1. ':'Central European Summer Time · UTC+2. ')+external(calendar+'/'+slug,'Official 2027 schedule'))+note(watch)}
+}
+export const british=summerGuide({
+  slug:'great-britain',title:'British Grand Prix',venue:'Silverstone',map:britishGuide,source:'https://www.fia.com/system/files/decision-document/2025_british_grand_prix_-_event_notes_-_circuit_map_pit_lane_emergency_exits_quarantine_zone_and_red_zones_.pdf#page=2',
+  opening:'Nico Hülkenberg made his last stop at Silverstone a lap before Oscar Piastri and two before Lando Norris. In a race that kept switching between rain and sunshine, those three stops set up a home win and a first podium 239 Grands Prix in the making.',
+  lap:'Start at Copse and follow the line through Maggotts, Becketts and Chapel. At the first change of direction the driver is already deciding how much road will be left for the last one.',
+  record:['1:27.097','Max Verstappen, 2020'],turns:18,first:1950,distance:'306.198 km · 52 laps',timing:['110 m before Turn 6','50 m after Turn 14','140 m before Turn 15'],
+  braking:'<h2>When brakes get too cold</h2><p>Silverstone gives the brakes a long rest between some of its biggest stops. In cold rain, carbon discs and pads can fall below their best operating temperature. The first push on the pedal after a long straight can then deliver less bite than the driver expects.</p>'+
+    stats(['320 → 125','Village · km/h'],['2.37 s','Braking time'],['4.8 g','Peak deceleration'])+
+    table('2020 reference|Speed · km/h|Distance|Time',['Village|320 → 125|130 m|2.37 s','The Loop|174 → 90|56 m|1.66 s','Brooklands|328 → 167|149 m|2.36 s'])+
+    caption('Brembo’s 2020 figures illustrate how different the three stops are. Current cars and wet conditions change the braking points. '+external('https://www.mediakit.brembo.com/component/phocadownload/category/340-english?download=1469%3Agp-great-britain-silverstone-round-1','Brembo Silverstone data')),
+  race:['Three stops in three laps','Hülkenberg stopped on lap 42, Piastri on 43 and Norris on 44. Piastri had a ten-second penalty to serve. His second passage through the pit lane took 40.280 seconds against 28.214 for Norris. The McLarens emerged with Norris in front.','Piastri set the fastest lap on lap 51, but Norris won by 6.812 seconds. Hülkenberg held third for his first Formula 1 podium. His opening stop on lap nine had also come two laps before either McLaren.','https://press.pirelli.com/mclaren-back-on-top-in-silverstone/'],
+  stints:[['Norris',11,44],['Piastri',11,43],['Hülkenberg',9,42]],laps:52,
+  engineering:[['Wind at Copse','A headwind adds aerodynamic load at a given road speed. A sudden tailwind takes some away, so a line that worked on the previous lap can carry the car wide.'],['The front tyres','A slide through Maggotts heats the front tyres before they have to change direction again. Look for a second steering input as the car turns into Becketts.'],['Choosing slicks','A dry line on the straight can be misleading. At the faster corners a driver needs enough dry width to turn in, clip the kerb and open the steering again.']],
+  dates:['2 Jul','3 Jul','4 Jul'],watch:'On the Sprint weekend, compare the gap between two cars at the Chapel timing split and again at the Stowe speed trap. The first tells you about the exit. The second includes the benefit of the tow.'
+})
+export const austrian=summerGuide({
+  slug:'austria',title:'Austrian Grand Prix',venue:'the Red Bull Ring',map:austrianGuide,source:'https://www.fia.com/system/files/decision-document/2025_spielberg_event_-_circuit_map_-_spielberg_2025.pdf#page=2',
+  opening:'Oscar Piastri passed Lando Norris at the top of the hill on lap 11 in 2025. By the next corner Norris was back in front. At Spielberg, the best place to watch an overtake is often the exit of the corner where it started.',
+  lap:'The short climb from Turn 1 takes in a kink before the hairpin. That kink is officially Turn 2, which is why the second big braking point on the lap is called Turn 3.',
+  record:['1:07.924','Oscar Piastri, 2025'],turns:10,first:1970,distance:'307.018 km · 71 laps',timing:['170 m before Turn 3','60 m before Turn 7','170 m before Turn 4'],
+  braking:'<h2>The braking point moved uphill</h2><p>Brembo’s comparison shows a curious change at Turn 3. The 2026 car sheds 12 km/h less speed, yet the driver needs another 23 metres to do it. The lower peak deceleration helps explain the longer stop.</p>'+
+    table('Turn 3|2025|2026',['Speed reduction|228 km/h|216 km/h','Braking distance|112 m|135 m','Braking time|2.58 s|3.00 s','Peak deceleration|4.6 g|3.8 g','Pedal load|142 kg-force|110 kg-force'])+
+    '<p>Turn 1 is shorter but especially demanding. The driver has less than two seconds to shed 157 km/h and point the car up the hill.</p>'+
+    stats(['306 → 149','Turn 1 · km/h'],['1.93 s','Braking time'],['109 m','Distance'])+
+    caption('Simulated braking figures from '+external('https://www.brembo.com/en/motorsport/formula1/2026/facts-austria-2026','Brembo’s Austrian GP analysis')+'.'),
+  race:['The switchback at Turn 3','Piastri locked a front tyre as he moved into the lead at the hairpin. Norris turned underneath and accelerated past on the descent. Nine laps later Piastri locked up again at Turn 4. Norris pitted that lap. Piastri stayed out for four more.','The extra formation lap after an aborted start reduced the race to 70 laps. Piastri started his final stint one lap later than Norris and set a lap record on lap 59. Norris held on by 2.695 seconds.','https://www.formula1.com/en/latest/article/norris-fends-off-piastri-for-austrian-gp-victory-in-thrilling-race-long.2CH71wVvRP1FaU8s04Tj7f'],
+  stints:[['Norris',20,52],['Piastri',24,53],['Leclerc',25,49]],laps:70,
+  engineering:[['Braking on a slope','Gravity helps the car slow on the climb to Turn 3. The run to Turn 4 goes downhill. The same pedal pressure produces a different result.'],['Traction','At the crest the rear tyres briefly carry less load. Applying power too soon can spin them just when a rival is lining up a pass.'],['The last two rights','The outside kerb gives the driver room to straighten the exit. A car that skips across it can lose time on the whole start straight.']],
+  dates:['9 Jul','10 Jul','11 Jul'],watch:'Watch a replay of the Turn 3 battle from the car behind. The first sign of a possible switchback is the leading car running past the apex with its front wheels still turned.'
+})
+export const belgian=summerGuide({
+  slug:'belgium',title:'Belgian Grand Prix',venue:'Spa-Francorchamps',map:belgianGuide,source:'https://www.fia.com/system/files/decision-document/2025_belgian_grand_prix_-_event_notes_-_circuit_map_pit_lane_emergency_exits_quarantine_zone_and_red_zones.pdf#page=2',
+  opening:'When Oscar Piastri took the lead at Spa in 2025, the pass was complete before either McLaren reached the braking zone. The decisive part of the move had already happened at the bottom of the hill.',
+  lap:'Follow the downhill run from La Source to the left at Eau Rouge. The steep right and blind left above it form Raidillon. The exit speed at the crest carries onto the Kemmel Straight.',
+  record:['1:44.701','Sergio Pérez, 2024'],turns:19,first:1950,distance:'308.052 km · 44 laps',timing:['145 m before Turn 5','48 m before Turn 15','30 m after Turn 4'],
+  braking:'<h2>Two ends of a seven-kilometre lap</h2><p>The Bus Stop chicane takes more speed out of the car, but Brembo ranks La Source as the toughest stop for the brakes. The opening hairpin demands a heavier push on the pedal and higher peak deceleration.</p>'+
+    stats(['285 → 86','La Source · km/h'],['3.32 s','Braking time'],['145 m','Distance'])+
+    table('2026 simulation|La Source|Bus Stop',['Speed reduction|199 km/h|212 km/h','Pedal load|111 kg-force|96 kg-force','Peak deceleration|3.6 g|3.3 g'])+
+    caption(external('https://www.brembo.com/en/motorsport/formula1/2026/facts-belgium-2026','Brembo Spa analysis')),
+  race:['A lap too long on intermediates','Piastri followed Norris closely up Raidillon and passed him on Kemmel. That gave him first choice of pit stop as the track dried. He switched to medium slicks on lap 12. Norris drove one more 7.004 km lap on intermediates before taking hard tyres.','A delay fitting the left front added to the cost for Norris. Once up to speed he was 9.1 seconds behind. He closed to 3.415 seconds by the flag, but Piastri made his medium tyres last all 32 remaining laps.','https://www.formula1.com/en/latest/article/piastri-wins-wet-dry-belgian-gp-after-late-pressure-from-title-rival-and.7QmPcUP90MvR5iX0w3j91'],
+  stints:[['Piastri',12],['Norris',13],['Leclerc',12]],laps:44,
+  engineering:[['The compression','At Eau Rouge the suspension compresses as the road turns uphill. At the crest the car gets lighter. The driver has to make the final left just as the tyres lose some of that support.'],['Wing level','Extra wing helps in the long double left at Pouhon. It also adds drag along Kemmel and on the run to Blanchimont. Compare the middle sector with the two outer sectors to see the compromise.'],['Local rain','One end of the lap can be wet while the other is drying. A driver who stays out has a long way to travel before getting another chance to change tyres.']],
+  dates:['23 Jul','24 Jul','25 Jul'],watch:'The speed trap sits just 30 metres beyond Turn 4. Use it to judge the climb through Raidillon. The tow has much more time to work after that point.'
+})
+export const hungarian=summerGuide({
+  slug:'hungary',title:'Hungarian Grand Prix',venue:'the Hungaroring',map:hungarianGuide,source:'https://www.fia.com/system/files/decision-document/2025_hungarian_grand_prix_-_event_notes_-_circuit_map_pit_lane_emergency_exits_map_quarantine_zone_and_red_zones.pdf#page=2',
+  opening:'Lando Norris had to make one set of tyres last 39 laps to win in Hungary in 2025. Oscar Piastri had fresher rubber, the fastest car through much of the closing stint and one stubborn problem. He needed a place to pass.',
+  lap:'Start at Turn 4. From the blind left on the hill to the second timing split after Turn 11, there is barely time to straighten the wheel. A poor line through one bend can compromise the next three.',
+  record:['1:16.627','Lewis Hamilton, 2020'],turns:14,first:1986,distance:'306.630 km · 70 laps',timing:['85 m before Turn 4','100 m after Turn 11','310 m before Turn 1'],
+  braking:'<h2>The best chance to pass</h2><p>The pit straight ends with the biggest braking event on the circuit. In Brembo’s 2026 simulation the car loses 233 km/h on the approach to Turn 1. A chasing driver has to get close through the long final right before that braking zone becomes useful.</p>'+
+    stats(['332 → 99','Turn 1 · km/h'],['3.58 s','Braking time'],['172 m','Distance'])+
+    table('Braking measure|2026 reference',['Difficulty|4 out of 5','Applications per lap|8, including 3 heavy stops','Time on brakes|16.7 seconds per lap','Turn 1 pedal load|119 kg-force','Turn 1 peak deceleration|4 g'])+
+    caption(external('https://www.brembo.com/en/motorsport/formula1/2026/facts-hungary-2026','Brembo Hungaroring analysis')),
+  race:['Fourteen laps of tyre life','Norris stayed out until lap 31. Piastri had already stopped on lap 18 and returned to the pits on lap 45. At that point the tyres on Norris’s car were 14 laps older, but he had track position and no more scheduled stops.','Piastri covered his final 25 laps quickly enough to finish just 0.698 seconds behind. George Russell also stopped twice and took third. Across the field, Pirelli counted ten drivers who stopped once and nine who stopped twice.','https://press.pirelli.com/200-up-for-mclaren-in-budapest/'],
+  stints:[['Norris',31],['Piastri',18,45],['Russell',19,43]],laps:70,
+  engineering:[['Cooling','Short gaps between braking zones leave little time to cool the discs. A car running close behind another gets less clean air through its ducts.'],['Kerb control','The raised kerbs at Turns 6 and 7 can throw the rear off line. A driver who takes less kerb may get back to full throttle sooner.'],['Following closely','A chasing car can lose front grip in turbulent air through the final bend. Even with fresher tyres it can reach the straight too far behind to attack.']],
+  dates:['30 Jul','31 Jul','1 Aug'],watch:'Watch the gap through the final right before looking at the speed trap. The car with the higher top speed may still have lost ground on corner exit.'
+})
+
 export const monaco = {
   title:'Monaco Grand Prix',category:'Circuit guide',
   body:lead('Max Verstappen led the 2025 Monaco Grand Prix with two laps to go. Lando Norris was close behind, with no obvious way past. The decisive number was on the pit wall. Norris had stopped twice. Verstappen had stopped once.')+
