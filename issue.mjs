@@ -6,6 +6,7 @@ import { miamiGuide, canadaGuide } from './americas.mjs'
 import { monacoGuide, portugalGuide } from './europe.mjs'
 import { britishGuide, austrianGuide, belgianGuide, hungarianGuide } from './summer.mjs'
 import { monzaGuide,madridGuide } from './september.mjs'
+import { technicalProfile } from './technical.mjs'
 
 export const pad = n => String(n).padStart(2,'0')
 export const url = n => n===1 ? '/articles/2027-regulations' : '/page/'+n
@@ -328,7 +329,7 @@ function paceProfile(slug){
   const base=raceResults(slug)
   const time=s=>'1:'+(s-60).toFixed(3).padStart(6,'0')
   const speed=s=>(km*3600/s).toFixed(2)+' km/h'
-  return '<h3>Qualifying and race pace · '+year+'</h3>'+
+  return technicalProfile(slug,km,{table,caption,external})+'<h3>Qualifying and race pace · '+year+'</h3>'+
     table('Session|Driver|Lap time|Mean speed',[
       'Pole position|'+pole+'|'+time(q)+'|'+speed(q),
       'Race lap '+lap+'|'+fastest+'|'+time(r)+'|'+speed(r)
@@ -435,7 +436,7 @@ export const bahrain = {
     )+
     caption(external('https://www.bahraingp.com/blog/events/bahrain-gp-history/','Circuit history')+' · '+external('https://www.formula1.com/en/results/2004/races/755/bahrain/race-result','2004 race results')+' · '+external('https://www.formula1.com/en/results/2025/races/1257/bahrain/race-result','2025 race results')+' · '+external('https://www.formula1.com/en/results/2026/races/1308/bahrain/race-result','2026 race results'))+
     note('Watch Turn 1 overtaking, front-wheel locking into Turn 10 and the pace difference between early and late stints. Together, these reveal how well a car balances braking, traction and tyre life at Bahrain.'),
-  ref: 'Updated 25 December 2026 · Artin Zomorodian'
+  ref: 'Updated 28 December 2026 · Artin Zomorodian'
 }
 
 const ausResults = 'https://www.formula1.com/en/results/2025/races/1254/australia/'
@@ -490,7 +491,7 @@ export const australia = {
     '<h2>Milestones</h2>'+
     rows(['1996','Melbourne took over from Adelaide, bringing Formula 1 to the roads around Albert Park Lake.'],['2022','A revised lap removed the old chicane on Lakeside Drive. Turn 1 was widened by 2.5 metres, giving drivers more room to race side by side.'],['2024','Charles Leclerc set the race lap record in a Ferrari.'],['2025','Norris won a rain-affected season opener ahead of Verstappen and Russell.'])+
     note('During the Sprint, follow a pair of cars from Turn 9 through Turn 11. Watch the gap at the exit of Turn 10, then see how much of it the chasing driver can recover under braking.'),
-  ref:'Updated 25 December 2026 · Artin Zomorodian'
+  ref:'Updated 28 December 2026 · Artin Zomorodian'
 }
 
 const results = 'https://www.formula1.com/en/results/2025/races/1258/saudi-arabia/'
@@ -552,7 +553,7 @@ export const saudi = {
     rows(['2021','The inaugural Grand Prix gave Jeddah its race lap benchmark. Lewis Hamilton set a time of 1:30.734.'],['2024','Eighteen of the 20 starters chose the medium. An early neutralisation prompted 14 of them to switch to hards and run to the flag.'],['2025','Piastri beat Verstappen by 2.843 seconds and left Jeddah leading the championship.'])+
     caption(external('https://www.formula1.com/en/racing/2025/saudi-arabia','Circuit history')+' · '+external('https://press.pirelli.com/2025-compounds-something-new-for-jeddah/','2024 tyre strategy')+' · '+external(results+'race-result','2025 results'))+
     note('On the next onboard lap, watch where the driver first straightens the wheel out of Turn 27. Then follow the gap to the car ahead all the way to the braking boards at Turn 1.'),
-  ref:'Updated 25 December 2026 · Artin Zomorodian'
+  ref:'Updated 28 December 2026 · Artin Zomorodian'
 }
 
 function podiumStints(slug,laps,drivers){
@@ -570,7 +571,7 @@ function summerGuide({slug,title,venue,map,source,opening,lap,record,turns,first
   const year=paceData[slug][8]??2025
   const sessions=(uk||slug==='italy')?['Practice 1|12:30','Sprint qualifying|16:30','Sprint|12:00','Grand Prix qualifying|16:00','Grand Prix|15:00']:
     ['Practice 1|13:30','Practice 2|17:00','Practice 3|12:30','Qualifying|16:00','Grand Prix|15:00']
-  return {title,category:'Circuit guide',ref:'Updated 27 December 2026 · Artin Zomorodian',
+  return {title,category:'Circuit guide',ref:'Updated 28 December 2026 · Artin Zomorodian',
     body:lead(opening)+'<h2>One lap of '+venue+'</h2><p>'+lap+'</p>'+map()+
     caption('Select a numbered turn for driving notes. The white stripe marks the control line on this schematic. '+external(source,'FIA circuit map'))+
     stats([paceData[slug][1].toFixed(3)+' km','Lap length'],[String(turns),'Corners'],[record[0],'Race lap record · '+record[1]])+
@@ -697,7 +698,7 @@ export const monaco = {
     caption('Central European Summer Time · UTC+2. '+external(calendar+'/monaco','Official 2027 schedule'))+
     '<h2>Milestones</h2>'+rows(['1929','Antony Noghès organised the first Monaco Grand Prix. The last corner now bears his name.'],['1950','Monaco featured in the inaugural Formula 1 World Championship.'],['2025','Norris took pole with a 1:09.954, beating Leclerc by 0.109 seconds.'])+
     note('When the leader pits, look at the first car behind the gap they are aiming for. In Monaco, that car can decide how much of the new tyres’ pace the leader gets to use.'),
-  ref:'Updated 26 December 2026 · Artin Zomorodian'
+  ref:'Updated 28 December 2026 · Artin Zomorodian'
 }
 
 export const portugal = {
@@ -729,7 +730,7 @@ export const portugal = {
     caption('Western European Summer Time · UTC+1. '+external(calendar+'/portugal','Official 2027 schedule'))+
     '<h2>Milestones</h2>'+rows(['2008','The Algarve circuit opened after seven months of construction.'],['2020','Portimão hosted its first Formula 1 Grand Prix. Hamilton set the race lap record.'],['2021','Hamilton won over 66 laps. Verstappen and Bottas completed the podium.'])+
     note('Watch the first few seconds after Turn 4. A driver who can commit to the throttle before the crest has the whole straight to turn that advantage into a move at Turn 5.'),
-  ref:'Updated 26 December 2026 · Artin Zomorodian'
+  ref:'Updated 28 December 2026 · Artin Zomorodian'
 }
 
 export const miami = {
@@ -760,7 +761,7 @@ export const miami = {
     caption('Eastern Daylight Time · UTC−4. '+external(calendar+'/miami','Official 2027 schedule'))+
     '<h2>Milestones</h2>'+rows(['2022','Formula 1 arrived at the stadium circuit in Miami Gardens.'],['2023','Verstappen set the race lap record that Norris came within four hundredths of matching in 2025.'],['2025','Piastri beat Norris by 4.630 seconds. Russell finished 37.644 seconds behind the winner.'])+
     note('During the next Virtual Safety Car, watch the gap between a driver leaving the pits and the nearest car on track. The pit lane clock alone tells only half the story.'),
-  ref:'Updated 25 December 2026 · Artin Zomorodian'
+  ref:'Updated 28 December 2026 · Artin Zomorodian'
 }
 
 export const canada = {
@@ -790,7 +791,7 @@ export const canada = {
     caption('Eastern Daylight Time · UTC−4. '+external(calendar+'/canada','Official 2027 schedule'))+
     '<h2>Milestones</h2>'+rows(['1978','Montréal hosted its first Canadian Grand Prix. Gilles Villeneuve won on home soil.'],['1999','Damon Hill, Michael Schumacher and Jacques Villeneuve all hit the wall at the final chicane. The name Wall of Champions stuck.'],['2019','Bottas set the race lap record at 1:13.078.'])+
     note('Watch the car as it lands after Turn 14. The driver needs the rear tyres to settle almost immediately, with the wall on one side and the entire pit straight ahead.'),
-  ref:'Updated 25 December 2026 · Artin Zomorodian'
+  ref:'Updated 28 December 2026 · Artin Zomorodian'
 }
 
 export const japan = {
@@ -819,7 +820,7 @@ export const japan = {
     caption('Japan Standard Time · UTC+9. '+external(calendar+'/japan','Official 2027 schedule'))+
     '<h2>Milestones</h2>'+rows(['1962','Suzuka opened as a Honda test track. The bridge allowed the designers to fit two intersecting loops into the site.'],['1987','Suzuka hosted the Japanese Grand Prix for the first time.'],['2025','Verstappen took pole in 1:26.983. Norris and Piastri were both within 0.044 seconds.'])+
     note('Watch Turn 14 on a qualifying lap. The driver who gets back to full throttle first can carry that advantage over the bridge, through 130R and all the way to the final chicane.'),
-  ref:'Updated 25 December 2026 · Artin Zomorodian'
+  ref:'Updated 28 December 2026 · Artin Zomorodian'
 }
 
 export const china = {
@@ -857,6 +858,6 @@ export const china = {
     caption('China Standard Time · UTC+8. '+external(calendar+'/china','Official 2027 schedule'))+
     '<h2>Milestones</h2>'+rows(['2004','Rubens Barrichello won the inaugural race. His Ferrari teammate Michael Schumacher set the race lap record.'],['2024','The Chinese Grand Prix returned for the first time since 2019.'],['2025','Piastri took pole by 0.082 seconds over Russell and led McLaren to a one-two finish.'])+
     note('Compare the gap at the exit of Turn 13 with the gap at the speed trap. That tells you how much ground the chasing car gained before either driver touched the brakes.'),
-  ref:'Updated 25 December 2026 · Artin Zomorodian'
+  ref:'Updated 28 December 2026 · Artin Zomorodian'
 }
 
