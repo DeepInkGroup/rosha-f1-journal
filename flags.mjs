@@ -31,12 +31,12 @@ const calls={
   'Chequered flag':'Chequered flag. The session is complete for your car.'
 }
 function signal(type,title,action,example,board=''){
-  return `<section class="flag-entry"><div class="signals">${type==='double'?flag('yellow').repeat(2):flag(type)}${board?`<b class="${board==='27'?'driver-number':'control-board'}">${board}</b>`:''}</div>
+  return `<section class="flag-entry"><div class="signals">${flag(type==='double'?'yellow':type)}${board?`<b class="${board==='27'?'driver-number':'control-board'}">${board}</b>`:''}</div>
     <div><h3>${title}</h3><p>${action}</p><p class="flag-example"><strong>On track</strong> ${example}</p><div class="flag-call"><span>Example radio call</span><p>“${calls[title]}”</p></div></div></section>`
 }
 const reveal=(question,answer)=>`<details class="flag-question"><summary>${question}</summary><p>${answer}</p></details>`
 export const flags={
-  title:'F1 flags explained',category:'Race control',ref:'Updated 28 December 2026 · Artin Zomorodian',
+  title:'F1 flags explained',category:'Race control',ref:'Updated 29 December 2026 · Artin Zomorodian',
   body:`<p class="lead">A white flag means a slow vehicle ahead. A black flag means a driver is out. Put the two colours together and the pattern decides whether a driver has received a warning or the whole field has finished.</p>
   <p>Look at three things as a car passes a marshal post. Which colours are showing? Is there a second flag? Is a car number displayed? Light panels carry many of the same messages around the circuit.</p>
   <div class="flag-intro"><div><strong>16</strong><span>signals explained</span></div><div><strong>01</strong><span>sample call for each</span></div><div><strong>27</strong><span>example car number</span></div></div>
@@ -57,9 +57,13 @@ export const flags={
   ${signal('warning','Diagonal black and white','A formal warning about driving conduct. Repeating the behaviour can bring a penalty.','A driver repeatedly exceeds track limits. The diagonal pattern warns that another infringement could cost time.','27')}
   ${signal('repair','Black with an orange disc','The car has a potentially dangerous mechanical problem. Pit at the next opportunity. The driver can return once officials are satisfied with the repair.','A loose front wing endplate could break off in traffic. The FIA specifies a 40 cm orange disc.','27')}
   ${signal('black','Black','The stewards have disqualified the named driver. Return to the pits as directed.','Unlike the orange disc, a plain black flag ends the driver’s participation.','27')}
-  <h2>Two real calls</h2>
+  <h2>Real calls from race control</h2>
+  <p>These examples describe actual decisions. Follow the links for the original reports.</p>
   <div class="rows"><section><h3>Singapore 2022</h3><p>Kevin Magnussen received the orange-disc flag after contact damaged his front wing. He pitted and eventually finished 12th. <a href="https://www.formula1.com/en/latest/article/magnussen-bemoans-over-the-top-black-and-orange-flag-after-p12-finish-at.3XXZCrpgfspGqNyIPFlQBo">Race account ↗</a></p></section>
-  <section><h3>São Paulo 2024</h3><p>Nico Hülkenberg spun at the Senna Esses on lap 27. Marshals helped him rejoin, and the outside assistance led to a black flag. <a href="https://www.formula1.com/en/latest/article/hulkenberg-rues-small-mistake-with-huge-consequence-after-being-black.2gn7X4tpeSKZ2JaxQRlTmD">Driver reaction ↗</a></p></section></div>
+  <section><h3>São Paulo 2024 · black flag</h3><p>Nico Hülkenberg spun at the Senna Esses on lap 27. Marshals helped him rejoin, and the outside assistance led to a black flag. <a href="https://www.formula1.com/en/latest/article/hulkenberg-rues-small-mistake-with-huge-consequence-after-being-black.2gn7X4tpeSKZ2JaxQRlTmD">Driver reaction ↗</a></p></section>
+  <section><h3>São Paulo 2024 · red flag</h3><p>Franco Colapinto crashed in heavy rain on lap 32 while the field was behind the Safety Car. Officials suspended the race while debris was cleared. <a href="https://www.formula1.com/en/latest/article/watch-colapinto-slams-into-the-wall-to-bring-out-the-red-flags-during-the.5TlzqIRggHJhO6N2qxM9F7">Race report ↗</a></p></section>
+  <section><h3>São Paulo 2024 · Safety Car</h3><p>After the restart, Carlos Sainz crashed out and the Safety Car returned on lap 40 to neutralise the race during the recovery. <a href="https://www.formula1.com/en/latest/article/verstappen-wins-chaotic-sao-paulo-grand-prix-after-stunning-recovery-from.1DIc8pzRmGbC3jHJmvtBi1">Race report ↗</a></p></section>
+  <section><h3>Singapore 2023 · Virtual Safety Car</h3><p>Esteban Ocon stopped on track with a gearbox issue, prompting a Virtual Safety Car. Mercedes used the slower period to fit fresh tyres to both cars. <a href="https://www.formula1.com/en/latest/article/sainz-holds-off-norris-and-fast-charging-mercedes-pair-to-take-sensational.16sNsRUz2MAFyXxSE3RdwX">Race report ↗</a></p></section></div>
   <h2 id="control">When a board accompanies yellow</h2>
   ${signal('yellow','Safety Car','Slow down, obey the required time delta and join the queue when instructed. Passing is restricted.','The physical Safety Car gathers the field while marshals recover a stopped car.','SC')}
   ${signal('yellow','Virtual Safety Car','Stay above the minimum time set by the FIA for each monitored section. The dashboard shows the time difference.','Cars slow individually. There is no physical car at the front collecting a queue.','VSC')}

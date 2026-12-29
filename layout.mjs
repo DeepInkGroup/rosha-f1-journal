@@ -29,7 +29,7 @@ function cover() {
 }
 function article(p,n) {
   const next = n === pages.length ? 1 : n+1
-  return `<article class="${p.dark?'night':'paper'}"><div class="sheet">
+  return `<article class="regulations ${p.dark?'night':'paper'}"><div class="sheet">
     <div class="folio"><span>${p.category}</span><span>Formula 1 &nbsp;/&nbsp; 2027</span></div>
     <h1>${p.title}</h1>
     ${p.body}
