@@ -12,6 +12,10 @@ const engineeringSources = {
 // Tyre nominations are tied to an event year. Setup notes describe the
 // engineering trade-offs, rather than a prescribed setting for every car.
 export const technicalData = {
+ turkey:[2021,[2,3,4],14,58,'2021-turkish-grand-prix---preview/',
+ 'Permanent circuit with blind crests and a downhill opening corner.','Keep the front planted through Turn 8 without giving up speed on the back straight.','Sustained load on the right front through four left apexes.','The approach to Turn 12 rewards stability after the fast kink.','Balance slow corner traction with support through the long left.','Turn 12 and a possible switchback at Turn 13.'],
+ singapore:[2025,[3,4,5],19,62,'changes-and-status-quo-when-it-comes-to-compound-choices-for-the-rest-of-the-season0/',
+ 'Street circuit around Marina Bay with short straights and close barriers.','High downforce for repeated changes of direction.','Rear temperature rises with repeated low-speed acceleration.','Little cooling time between the stops in the middle sector.','Absorb the kerbs at Turns 1–3 while keeping the rear stable.','Braking into Turns 7 and 14.'],
   azerbaijan:[2025,[4,5,6],20,51,'changes-and-status-quo-when-it-comes-to-compound-choices-for-the-rest-of-the-season0/',
     'Street circuit with a narrow climb and an exposed waterfront.',
     'Minimise drag while retaining rear stability on the descent.',

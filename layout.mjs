@@ -1,6 +1,6 @@
 import { pages, chapters, url, pad, bahrain, saudi, australia, japan, china, miami, canada, monaco, portugal, british, austrian, belgian, hungarian } from './issue.mjs'
 import { poster } from './covers.mjs'
-import { italian,spanish,azerbaijan } from './issue.mjs'
+import { italian,spanish,azerbaijan,turkish,singapore } from './issue.mjs'
 import { flags,flagCover } from './flags.mjs'
 
 const paths = {
@@ -62,8 +62,8 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${preloadCover?'<link rel="preload" href="/cover.jpg" as="image">':''}
-  <link rel="stylesheet" href="/style.css?v=10">
-  <script defer src="/profile.js"></script>
+  <link rel="stylesheet" href="/style.css?v=11">
+  <script defer src="/profile.js?v=2"></script>
   <script defer src="/reader.js?v=6"></script>
 </head>
 <body>
@@ -104,7 +104,13 @@ export function render(n) {
 export function renderLibrary() {
   return document('Articles',`<section class="library">
     <div class="library-heading"><h1>The journal</h1><p>Formula 1 regulations, circuits and race strategy.</p></div>
-    <section id="nextRace" hidden></section><div class="article-grid">
+    <section id="nextRace" hidden></section><a hidden id="favoriteLink"></a>
+    <div id="browse" hidden>
+      <input type="search" aria-label="Search articles" placeholder="Search articles or circuits">
+      <select aria-label="Category"><option>All categories</option><option>Circuit guide</option><option>Regulations</option><option>Race control</option><option>Bookmarked</option></select>
+      <select aria-label="Sort articles"><option>Journal order</option><option>Newest first</option><option>Title A–Z</option><option>Title Z–A</option><option>Most turns</option><option>Longest lap</option></select>
+      <button type="button">Reset</button><span role="status"></span>
+    </div><div class="article-grid">
       <a class="article-card regulation-card" href="${url(1)}">
         <div class="card-art"><span>Formula 1<br><em>2027</em></span></div>
         <div class="card-info"><div><small>Regulations · 32 pages</small><h2>Formula 1 2027</h2><p>New rules, race mechanics and the full season explored in detail.</p></div>${icon('arrow')}</div>
@@ -164,7 +170,9 @@ const summerArticles = [
   ['hungarian',hungarian,'Hungary · Hungaroring','One stop against two. Just 0.698 seconds separated the McLarens at the flag.'],
   ['italian',italian,'Italy · Monza','How a slow pit stop switched the McLarens and why exit speed matters at Monza.'],
   ['spanish',spanish,'Spain · Madrid','Explore La Monumental and the Virtual Safety Car that changed Madrid’s first race.'],
-  ['azerbaijan',azerbaijan,'Azerbaijan · Baku','From the castle walls to the waterfront, follow the 20 turns that shaped a Grand Slam.']
+  ['azerbaijan',azerbaijan,'Azerbaijan · Baku','From the castle walls to the waterfront, follow the 20 turns that shaped a Grand Slam.'],
+  ['turkish',turkish,'Turkey · Istanbul Park','Four apexes at Turn 8 and the tyre decision that shaped a damp race.'],
+  ['singapore',singapore,'Singapore · Marina Bay','Seven laps of tyre age and a fight for second under the lights.']
 ]
 export const summerPages = summerArticles.map(([slug,guide,location])=>['/articles/'+slug+'-gp',()=>renderCircuit(guide,slug,location)])
 summerPages.push(['/articles/f1-flags',()=>renderCircuit(flags,'flags','Trackside guide')])

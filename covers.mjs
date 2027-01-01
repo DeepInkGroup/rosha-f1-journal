@@ -8,7 +8,10 @@ import { silverstone, spielberg, spa, hungaroring } from './summer.mjs'
 import { monza,madrid } from './september.mjs'
 
 import {baku} from './baku.mjs'
+import {istanbul,marina} from './october.mjs'
 const covers = {
+  turkish:['17','Istanbul','Turkey','5.338',14,'#ff8368','#9c2538',istanbul,'translate(475 158) scale(.4) translate(-400 -640)'],
+  singapore:['18','Singapore','Marina Bay','4.927',19,'#d7adff','#572d9c',marina,'translate(475 158) scale(.4) translate(-400 -640)'],
   azerbaijan:['16','Baku','Azerbaijan','6.003',20,'#69dfed','#115c86',baku,'translate(475 157) rotate(-35) scale(.31) translate(-370 -648)'],
   italian:['14','Monza','Italy','5.793',11,'#ff735b','#98231d',monza,'translate(470 160) rotate(18) scale(.51) translate(-300 -475)'],
   spanish:['15','Madrid','Spain','5.414',22,'#ffc650','#a34020',madrid,'translate(480 160) rotate(-7) scale(.45) translate(-300 -449)'],

@@ -49,14 +49,16 @@ async function request(action,data){
    const hash=btoa(String.fromCharCode(...new Uint8Array(bytes)))
    if(action==='signup'){
      if(user)throw Error('Username already taken.')
-     user={id:data.id,name:data.id,salt,hash}
+     if(list.some(u=>u.email===data.email))throw Error('Email already in use.')
+     user={email:data.email,id:data.id,name:data.id,salt,hash}
      list.push(user);localStorage.setItem(db,JSON.stringify(list))
    }else if(!user||hash!==user.hash)throw Error('Incorrect username or password.')
    sessionStorage.setItem(session,user.id)
  }
  if(action==='save'){
    if(!user||!data.name)throw Error('Enter a display name.')
-   user.name=data.name;user.prefs=data.prefs
+   if(list.some(u=>u!==user&&u.email===data.email))throw Error('Email already in use.')
+   user.email=data.email;user.name=data.name;user.prefs=data.prefs
    localStorage.setItem(db,JSON.stringify(list))
  }
  return user
@@ -68,19 +70,72 @@ const panel=document.createElement('dialog')
 panel.id='profilePanel'
 panel.setAttribute('aria-label','Reader profile')
 document.body.append(panel)
+const emailField='<label>Email<input type="email" name="email" maxlength="254" required autocomplete="email" placeholder="you@example.com"></label>'
+const circuits=[...document.querySelectorAll('.article-card')].slice(2)
+function pin(){
+ const link=document.querySelector('#favoriteLink')
+ if(!link)return
+ const card=circuits.find(c=>c.querySelector('h2').textContent===me?.prefs?.favorite)
+ link.hidden=!card
+ if(card){link.href=card.href;link.textContent='★  '+me.prefs.favorite+'  ↗'}
+}
+pin()
+const browse=document.querySelector('#browse')
+if(browse){
+ const grid=document.querySelector('.article-grid'), search=browse.querySelector('input')
+ const [category,order]=browse.querySelectorAll('select')
+ const clean=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
+ const items=[...grid.children].map((el,i)=>{
+   const label=el.querySelector('svg.circuit-poster')?.getAttribute('aria-label')||''
+   const parts=label.match(/([\d.]+) kilometres, (\d+) turns/)
+   const key=el.pathname.split('/').pop().replace(/\.html$/,'').replace(/-gp$/,'')
+   const published=key==='f1-flags'?16.5:i
+   return {el,i,published,title:el.querySelector('h2').textContent,category:el.querySelector('small').textContent.split(' ·')[0],text:clean(el.textContent+' '+label+' '+key),key:({'f1-flags':'flags','saudi-arabian':'saudi',australian:'australia',japanese:'japan',chinese:'china',canadian:'canada',portuguese:'portugal'})[key]||key,km:+parts?.[1]||0,turns:+parts?.[2]||0}
+ })
+ const saved=x=>{
+   try{return x.i===0?JSON.parse(localStorage.getItem('rosha-2027-bookmarks')||'[]').length>0:localStorage.getItem('rosha-'+x.key+'-bookmarked')==='true'}catch{return false}
+ }
+ function filter(){
+   let count=0
+   const sorted=[...items].sort((a,b)=>[a.i-b.i,b.published-a.published,a.title.localeCompare(b.title),b.title.localeCompare(a.title),b.turns-a.turns,b.km-a.km][order.selectedIndex])
+   for(const x of sorted){
+     const match=!category.selectedIndex||(category.value==='Bookmarked'?saved(x):x.category===category.value)
+     x.el.hidden=!match||!x.text.includes(clean(search.value.trim()))
+     if(!x.el.hidden)count++
+     grid.append(x.el)
+   }
+   browse.querySelector('[role=status]').textContent=count?count+' of '+items.length+' articles':'No matches. Try another search or reset.'
+ }
+ browse.oninput=filter
+ browse.querySelector('button').onclick=()=>{category.selectedIndex=order.selectedIndex=0;search.value='';filter()}
+ window.addEventListener('pageshow',filter)
+ browse.hidden=false;filter()
+}
 function draw(signup=false){
+ pin()
  button.textContent=me?'My profile':'Log in'
  panel.innerHTML='<button class="dismiss" aria-label="Close">×</button><small>Rosha / Reader</small><h2>'+(me?'My profile':signup?'Sign up':'Log in')+'</h2>'+
  (device?'<p>Profiles stay in this browser. Clearing site data removes them. Use a unique password for this device.</p>':'')+
  '<form>'+(me?
- '<label>Display name<input name="display" maxlength="40" required></label><label>Typeface<select name="font"><option value="original">Journal default</option><option value="sans">Barlow</option><option value="serif">Georgia</option><option value="system">System</option></select></label><label>Text size<select name="size">'+[90,100,110,120,135].map(n=>'<option value="'+n+'">'+n+'%</option>').join('')+'</select></label><label>Line spacing<select name="spacing"><option value="1.45">Compact</option><option value="1.65">Regular</option><option value="1.9">Airy</option></select></label><div class="sample">At Baku, every exit matters. Turn 16 sets up the run to the line.</div>':
- '<label>Username<input name="id" autocomplete="username" pattern="[a-zA-Z0-9_\\-]{3,30}" required maxlength="30" placeholder="3–30 letters, numbers, _ or -"></label><label>Password<input type="password" name="pass" autocomplete="'+(signup?'new':'current')+'-password" minlength="12" maxlength="128" required placeholder="At least 12 characters"></label>')+
+ '<label>Display name<input name="display" maxlength="40" required></label>'+emailField+'<label>Favourite circuit guide<select name="favorite"><option value="">No favourite</option></select></label><div class="presets"><button type="button" data-mode="0">Default</button><button type="button" data-mode="1">Book</button><button type="button" data-mode="2">Easy read</button></div><label>Typeface<select name="font"><option value="original">Journal default</option><option value="sans">Barlow</option><option value="serif">Georgia</option><option value="system">System</option><option value="inter">Inter</option><option value="lora">Lora</option><option value="accessible">Atkinson Hyperlegible</option><option value="mono">IBM Plex Mono</option></select></label><label>Text size<select name="size">'+[90,100,110,120,135].map(n=>'<option value="'+n+'">'+n+'%</option>').join('')+'</select></label><label>Line spacing<select name="spacing"><option value="1.45">Compact</option><option value="1.65">Regular</option><option value="1.9">Airy</option></select></label><div class="sample">At Baku, every exit matters. Turn 16 sets up the run to the line.</div>':
+ '<label>Username<input name="id" autocomplete="username" pattern="[a-zA-Z0-9_\\-]{3,30}" required maxlength="30" placeholder="3–30 letters, numbers, _ or -"></label>'+(signup?emailField:'')+'<label>Password<input type="password" name="pass" autocomplete="'+(signup?'new':'current')+'-password" minlength="9" maxlength="128" required></label>'+(signup?'<small>9+ characters · Include a letter or symbol</small>':'')+'')+
  '<p role="status"></p><button class="primary">'+(me?'Save settings':signup?'Create profile':'Log in')+'</button></form><button class="switch">'+(me?'Log out':signup?'Already registered? Log in':'New reader? Sign up')+'</button>'
  panel.querySelector('.dismiss').onclick=()=>panel.close()
  const form=panel.querySelector('form'),fields=form.elements,status=form.querySelector('p')
- const prefs=()=>({font:fields.font.value,size:+fields.size.value,spacing:+fields.spacing.value})
+ const prefs=()=>({favorite:fields.favorite.value,font:fields.font.value,size:+fields.size.value,spacing:+fields.spacing.value})
  if(me){
    fields.display.value=me.name
+   fields.email.value=me.email||''
+   for(const c of circuits){
+     const option=document.createElement('option')
+     option.textContent=c.querySelector('h2').textContent
+     fields.favorite.append(option)
+   }
+   for(const preset of form.querySelectorAll('[data-mode]'))preset.onclick=()=>{
+     const mode=[defaults,{font:'lora',size:110,spacing:1.65},{font:'accessible',size:120,spacing:1.9}][preset.dataset.mode]
+     for(const [k,v] of Object.entries(mode))fields[k].value=v
+     apply(prefs())
+   }
    panel.querySelector('small').textContent='Reader / @'+me.id
    for(const [k,v] of Object.entries(me.prefs||defaults))fields[k].value=v
    form.oninput=()=>apply(prefs());apply(prefs())
@@ -91,13 +146,15 @@ function draw(signup=false){
  }
  form.onsubmit=async e=>{
    e.preventDefault()
-   const submit=form.querySelector('button')
+   const submit=form.querySelector('.primary')
    submit.disabled=true
    try{
-     const saving=!!me
-     me=await request(saving?'save':signup?'signup':'login',saving?{name:fields.display.value.trim(),prefs:prefs()}:{id:fields.namedItem('id').value.toLowerCase(),pass:fields.pass.value})
+     const saving=!!me,email=fields.email?.value.trim().toLowerCase()
+     if((saving||signup)&&!/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email))throw Error('Enter a valid email address.')
+     if(signup&&([...fields.pass.value].length<9||!/[^\p{N}\s]/u.test(fields.pass.value)))throw Error('Use at least 9 characters including a letter or symbol.')
+     me=await request(saving?'save':signup?'signup':'login',saving?{email,name:fields.display.value.trim(),prefs:prefs()}:{email,id:fields.namedItem('id').value.toLowerCase(),pass:fields.pass.value})
      apply(me.prefs);draw()
-     if(saving)panel.close()
+     if(saving){panel.close();button.textContent='Profile saved';setTimeout(()=>button.textContent=me?'My profile':'Log in',1600)}
    }catch(err){status.textContent=err.message}finally{submit.disabled=false}
  }
 }

@@ -304,6 +304,8 @@ const compounds = [['Soft',295,'#ff584a'],['Medium',517,'#f8cd52'],['Hard',316,'
 const totalLaps = compounds.reduce((sum,[,laps])=>sum+laps,0)
 
 const paceData = {
+  turkey:[1078,5.338,'Bottas',82.998,'Bottas',90.432,58,'Lewis Hamilton qualified fastest in 1:22.868. A ten-place grid penalty put Bottas on pole. The table uses Bottas’s Q3 time. His fastest race lap came on intermediates at the flag.',2021],
+  singapore:[1270,4.927,'Russell',89.158,'Hamilton',93.808,48,'Russell beat Verstappen by 0.182 seconds in Q3. Lewis Hamilton set the fastest race lap with 14 laps left.'],
   azerbaijan:[1269,6.003,'Verstappen',101.117,'Verstappen',103.388,50,'Verstappen set his fastest race lap with one lap remaining. Russell came closest, 0.366 seconds behind on his best lap.'],
   italy:[1268,5.793,'Verstappen',78.792,'Norris',80.901,53,'Norris set the race lap record on the very last lap. Even that lap was 2.109 seconds slower than the pole time Verstappen set on Saturday.'],
   spain:[1294,5.414,'Norris',91.824,'Russell',95.587,49,'Norris edged Antonelli by 0.011 seconds in qualifying. On race day George Russell set the benchmark eight laps from the finish.',2026],
@@ -323,7 +325,7 @@ const paceData = {
 }
 function raceResults(slug){
   const [id,,,,,,,,year=2025]=paceData[slug]
-  return 'https://www.formula1.com/en/results/'+year+'/races/'+id+'/'+slug+'/'
+  return 'https://www.formula1.com/en/results/'+year+'/races/'+id+'/'+(slug==='turkey'?'tbc':slug)+'/'
 }
 function paceProfile(slug){
   const [id,km,pole,q,fastest,r,lap,story,year=2025]=paceData[slug]
@@ -585,6 +587,38 @@ function summerGuide({slug,title,venue,map,source,opening,lap,record,turns,first
     caption((uk?'British Summer Time · UTC+1. ':'Central European Summer Time · UTC+2. ')+external(calendar+'/'+slug,'Official 2027 schedule'))+note(watch)}
 }
 import {bakuGuide} from './baku.mjs'
+import {istanbulGuide,marinaGuide} from './october.mjs'
+function octoberGuide(slug,title,opening,venue,map,source,turns,laps,distance,story,drivers,analysis,dates){
+ const year=paceData[slug][8]||2025
+ return {title,category:'Circuit guide',ref:'Updated 1 January 2027 · Artin Zomorodian',body:
+ lead(opening)+'<h2>One lap of '+venue+'</h2><p>Select a turn to follow the lap and see where a driver can gain time.</p>'+map()+
+ caption(external(source,'FIA circuit map')+' · '+external('https://github.com/bacinger/f1-circuits','Track data by Tomislav Bacinger'))+
+ stats([paceData[slug][1]+' km','Lap length'],[String(turns),'Corners'],[String(laps),year+' race laps'])+
+ '<h2>Technical profile</h2>'+table('Circuit data|'+year+' Grand Prix',['Direction|Anticlockwise','Race distance|'+distance+' km','Race winner|'+drivers[0][0]])+
+ caption(external('https://www.formula1.com/en/racing/'+year+'/'+slug,'Formula 1 circuit profile'))+paceProfile(slug)+story+
+ podiumStints(slug,laps,drivers)+analysis+
+ '<h2>2027 race weekend</h2>'+table('Local date|Session|Start',dates)+caption('Circuit local time · '+external(calendar+'/'+slug,'Official schedule'))}
+}
+export const turkish=octoberGuide('turkey','Turkish Grand Prix',
+ 'At Istanbul Park, a driver can reach the first apex of Turn 8 with plenty of grip and still run out of road at the fourth. The problem starts several seconds before the exit.','Istanbul Park',istanbulGuide,
+ 'https://www.fia.com/sites/default/files/decision-document/2021%20Turkish%20Grand%20Prix%20-%20Race%20Directors%27%20Event%20Notes%20Version%202.pdf#page=10',14,58,'309.396',
+ '<h2>One corner, four apexes</h2><p>Pirelli measures Turn 8 at 640 metres. That puts roughly one eighth of a lap inside a single left turn. In the dry, peak loads can exceed 5 g. The right front carries much of the work as the car follows the curve.</p>'+
+ caption(external('https://press.pirelli.com/2021-turkish-grand-prix---preview/','Pirelli circuit analysis'))+
+ '<p>Watch the gap at the first apex and again at the braking point for Turn 9. A driver who asks too much of the front tyres at the start has to wait longer to accelerate at the end.</p>'+
+ '<h2>When the track stayed damp</h2><p>The 2021 podium finishers faced a different question. Would the racing line dry enough to justify waiting for slicks? Verstappen stopped for fresh intermediates first. Bottas and Pérez followed one lap later.</p>',
+ [['Bottas',37],['Verstappen',36],['Pérez',37]],
+ '<p>Bottas finished 14.584 seconds ahead of Verstappen. His last set had already covered 20 laps when he began the fastest lap of the race. A worn intermediate could still be quick on the drying line, while leaving that line to pass carried a risk.</p>'+
+ caption(external('https://www.formula1.com/en/latest/article/bottas-holds-off-verstappen-and-perez-to-claim-first-win-of-2021-in-damp.1tbLAnjh7AKP9ZGslpC7gT','Race report')),
+ ['2 Oct|Qualifying|16:00','3 Oct|Grand Prix|15:00'])
+export const singapore=octoberGuide('singapore','Singapore Grand Prix',
+ 'Seven laps separated Max Verstappen’s pit stop from Lando Norris’s in 2025. At the finish, just 0.636 seconds separated their cars. The streets of Marina Bay explain why the last few metres proved so difficult to find.','Marina Bay',marinaGuide,
+ 'https://www.fia.com/system/files/decision-document/2025_singapore_grand_prix_-_event_notes_-_circuit_map_pit_lane_emergency_exits_map_and_quarantine_zone.pdf#page=3',19,62,'305.337',
+ '<h2>Where a pass begins</h2>'+rows(['Turn 5 to Turn 7','Watch the leading car’s rear wheels as the road opens. Wheelspin at Turn 5 lets the following driver close through the fast kink at Turn 6. The braking zone at Turn 7 is where that advantage becomes visible.'],['Turn 13 to Turn 14','At the hairpin the following car can take a wider entry, straighten earlier and accelerate towards the next right. A driver who simply follows the leader to the apex has less room to try a different exit.'],['Cooling in traffic','The car behind gets disturbed air through its cooling ducts. Dropping back briefly can help control temperatures, but it also means having to close the gap all over again.'])+
+ '<h2>Seven laps of tyre age</h2><p>Verstappen stopped on lap 19. Russell waited until lap 25 and Norris came in on lap 26. The difference left Norris with the shorter final stint and a chance to attack for second.</p>',
+ [['Russell',25],['Verstappen',19],['Norris',26]],
+ '<p>Russell won by 5.430 seconds. Norris finished 6.066 seconds behind the winner. Subtract those gaps and you get the margin Verstappen held over Norris after 62 laps.</p>'+
+ caption(external('https://www.formula1.com/en/results/2025/races/1270/singapore/race-result','Official classification')),
+ ['9 Oct|Qualifying|21:00','10 Oct|Grand Prix|20:00'])
 export const azerbaijan={
  title:'Azerbaijan Grand Prix',category:'Circuit guide',ref:'Updated 1 January 2027 · Artin Zomorodian',
  body:lead('At Turn 8, the quickest way through Baku is to leave a few centimetres between the wheel and the castle wall. Eight corners later, the challenge is to keep a rival out of the slipstream for more than two kilometres.')+
