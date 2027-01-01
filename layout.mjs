@@ -63,7 +63,7 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${preloadCover?'<link rel="preload" href="/cover.jpg" as="image">':''}
-  <link rel="stylesheet" href="/style.css?v=14">
+  <link rel="stylesheet" href="/style.css?v=15">
   <script defer src="/profile.js?v=5"></script>
   <script defer src="/reader.js?v=7"></script>
 </head>
