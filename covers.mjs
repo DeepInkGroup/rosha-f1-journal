@@ -7,7 +7,9 @@ import { monacoPaths, portugalPaths } from './europe.mjs'
 import { silverstone, spielberg, spa, hungaroring } from './summer.mjs'
 import { monza,madrid } from './september.mjs'
 
+import {baku} from './baku.mjs'
 const covers = {
+  azerbaijan:['16','Baku','Azerbaijan','6.003',20,'#69dfed','#115c86',baku,'translate(475 157) rotate(-35) scale(.31) translate(-370 -648)'],
   italian:['14','Monza','Italy','5.793',11,'#ff735b','#98231d',monza,'translate(470 160) rotate(18) scale(.51) translate(-300 -475)'],
   spanish:['15','Madrid','Spain','5.414',22,'#ffc650','#a34020',madrid,'translate(480 160) rotate(-7) scale(.45) translate(-300 -449)'],
   british:['10','British GP','Silverstone','5.891',18,'#aab7ff','#39488a',silverstone,'translate(480 159) rotate(18) scale(.72) translate(-240 -332)'],

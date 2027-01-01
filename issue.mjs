@@ -304,6 +304,7 @@ const compounds = [['Soft',295,'#ff584a'],['Medium',517,'#f8cd52'],['Hard',316,'
 const totalLaps = compounds.reduce((sum,[,laps])=>sum+laps,0)
 
 const paceData = {
+  azerbaijan:[1269,6.003,'Verstappen',101.117,'Verstappen',103.388,50,'Verstappen set his fastest race lap with one lap remaining. Russell came closest, 0.366 seconds behind on his best lap.'],
   italy:[1268,5.793,'Verstappen',78.792,'Norris',80.901,53,'Norris set the race lap record on the very last lap. Even that lap was 2.109 seconds slower than the pole time Verstappen set on Saturday.'],
   spain:[1294,5.414,'Norris',91.824,'Russell',95.587,49,'Norris edged Antonelli by 0.011 seconds in qualifying. On race day George Russell set the benchmark eight laps from the finish.',2026],
   'great-britain':[1277,5.891,'Verstappen',84.892,'Piastri',89.337,51,'Verstappen and Piastri both set 1:25.316 in Q2. In the final session Verstappen found another 0.424 seconds and beat Piastri by 0.103.'],
@@ -582,6 +583,22 @@ function summerGuide({slug,title,venue,map,source,opening,lap,record,turns,first
     '<h2>Engineering the race</h2>'+rows(...engineering)+
     '<h2>2027 race weekend</h2>'+table('Date|Session|Local start',sessions.map((s,i)=>[fri,fri,sat,sat,sun][i]+'|'+s))+
     caption((uk?'British Summer Time · UTC+1. ':'Central European Summer Time · UTC+2. ')+external(calendar+'/'+slug,'Official 2027 schedule'))+note(watch)}
+}
+import {bakuGuide} from './baku.mjs'
+export const azerbaijan={
+ title:'Azerbaijan Grand Prix',category:'Circuit guide',ref:'Updated 1 January 2027 · Artin Zomorodian',
+ body:lead('At Turn 8, the quickest way through Baku is to leave a few centimetres between the wheel and the castle wall. Eight corners later, the challenge is to keep a rival out of the slipstream for more than two kilometres.')+
+ '<h2>One lap of Baku</h2><p>Follow the numbered turns from the seafront into the old city and back. The circuit runs anticlockwise. It first hosted Formula 1 in 2016 under the European Grand Prix name.</p>'+bakuGuide()+
+ caption(external('https://www.fia.com/system/files/decision-document/2025_baku_event_-_circuit_map_-_baku_2025.pdf#page=2','FIA circuit map')+' · '+external('https://github.com/bacinger/f1-circuits/blob/master/circuits/az-2016.geojson','Track data by Tomislav Bacinger'))+
+ stats(['6.003 km','Lap length'],['20','Numbered turns'],['1:43.009','Race lap record · Charles Leclerc, 2019'])+
+ '<h2>Technical profile</h2>'+table('Baku City Circuit|Grand Prix configuration',['2025 distance|306.049 km · 51 laps','First split|46 m before Turn 5','Second split|56 m before Turn 16','Speed trap|210 m after Turn 20'])+
+ caption(external('https://www.formula1.com/en/information/azerbaijan-baku-city-circuit-baku.5KEzWNQG1x2nLSpfg5xBZh','Formula 1 circuit profile'))+paceProfile('azerbaijan')+
+ '<h2>Why the stopwatch can mislead</h2><p>The second split comes just before Turn 16. A car that brakes late may look quick at that split, then run wide and lose time through every kink on the waterfront. Compare the gap there with the gap at the finish line. The final sector tells you how well the driver converted braking into acceleration.</p>'+
+ rows(['Front brakes','The long run to Turn 1 gives the brakes time to cool. A driver arriving in a tow needs to account for both the extra speed and the initial bite of the brakes.'],['Rear wing','Less drag helps a car defend down the straight. The cost can appear at the downhill Turn 15, where confidence in the rear matters as the driver releases the brake.'])+
+ '<h2>Two approaches to one stop</h2><p>In 2025, Carlos Sainz stopped on lap 27. Max Verstappen waited another 13 laps. That left Sainz with more than twice as many laps to cover on his final set as the race winner.</p>'+
+ podiumStints('azerbaijan',51,[['Verstappen',40],['Russell',39],['Sainz',27]])+
+ '<p>Verstappen led all 51 laps from pole and set the fastest lap. Together with the win, that gave him his sixth Grand Slam. Sainz finished third for Williams.</p>'+caption(external('https://press.pirelli.com/a-grand-slam-for-verstappen-in-baku/','Pirelli race analysis'))+
+ '<h2>2027 race weekend</h2>'+table('Date|Session|Baku time',['25 Sep|Qualifying|16:00','26 Sep|Grand Prix|15:00'])+caption('AZT · UTC+4 · '+external(calendar+'/azerbaijan','Official schedule'))
 }
 export const italian=summerGuide({
   slug:'italy',title:'Italian Grand Prix',venue:'Monza',map:monzaGuide,source:'https://www.fia.com/system/files/decision-document/2025_monza_event_-_circuit_map_-_monza_2025_0.pdf#page=2',

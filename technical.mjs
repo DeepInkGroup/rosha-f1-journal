@@ -12,6 +12,13 @@ const engineeringSources = {
 // Tyre nominations are tied to an event year. Setup notes describe the
 // engineering trade-offs, rather than a prescribed setting for every car.
 export const technicalData = {
+  azerbaijan:[2025,[4,5,6],20,51,'changes-and-status-quo-when-it-comes-to-compound-choices-for-the-rest-of-the-season0/',
+    'Street circuit with a narrow climb and an exposed waterfront.',
+    'Minimise drag while retaining rear stability on the descent.',
+    'Long straights let the front tyres cool before heavy braking.',
+    'Turns 1 and 3 follow long acceleration zones.',
+    'Low-speed rotation at Turn 8 and rear traction at Turn 16.',
+    'Turns 1 and 3 offer consecutive chances to attack.'],
   bahrain: [2025,[1,2,3],15,57,early,
     'Permanent circuit; abrasive asphalt and sand can alter grip.',
     'Balance straight-line drag against rear stability in the middle sector.',

@@ -1,3 +1,4 @@
+import {account} from './accounts.mjs'
 import { createServer } from 'node:http'
 import { readFileSync, readdirSync } from 'node:fs'
 import { extname } from 'node:path'
@@ -29,6 +30,7 @@ export function serve(req, res) {
   res.setHeader('Permissions-Policy','display-capture=()')
   res.setHeader('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'")
   res.setHeader('Cache-Control','private, no-store')
+  if(req.url.startsWith('/api/')) return account(req,res)
   if (!['GET','HEAD'].includes(req.method)) return res.writeHead(405).end()
   const path = req.url.split('?')[0]
   const asset = assets.get(path)

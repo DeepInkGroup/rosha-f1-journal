@@ -1,6 +1,6 @@
 import { pages, chapters, url, pad, bahrain, saudi, australia, japan, china, miami, canada, monaco, portugal, british, austrian, belgian, hungarian } from './issue.mjs'
 import { poster } from './covers.mjs'
-import { italian,spanish } from './issue.mjs'
+import { italian,spanish,azerbaijan } from './issue.mjs'
 import { flags,flagCover } from './flags.mjs'
 
 const paths = {
@@ -62,14 +62,15 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${preloadCover?'<link rel="preload" href="/cover.jpg" as="image">':''}
-  <link rel="stylesheet" href="/style.css?v=9">
+  <link rel="stylesheet" href="/style.css?v=10">
+  <script defer src="/profile.js"></script>
   <script defer src="/reader.js?v=6"></script>
 </head>
 <body>
   <div class="cover-backdrop" aria-hidden="true"><div class="photo"></div></div>
   <header>
     <a href="/" class="brand" aria-label="Rosha F1 Journal home"><img src="/mark.svg" alt="">Rosha<span>F1 Journal</span></a>
-    <div class="tools">${controls}</div>
+    <div class="tools">${controls}${title==='Articles'?'<button id="account">Profile</button>':''}</div>
   </header>
   <main tabindex="-1" ${number!==''?`data-number="${number}"`:'class="journal-scroll"'}>${content}${number===''?footer:''}</main>
   ${number!==''?footer:''}
@@ -103,14 +104,14 @@ export function render(n) {
 export function renderLibrary() {
   return document('Articles',`<section class="library">
     <div class="library-heading"><h1>The journal</h1><p>Formula 1 regulations, circuits and race strategy.</p></div>
-    <div class="article-grid">
+    <section id="nextRace" hidden></section><div class="article-grid">
       <a class="article-card regulation-card" href="${url(1)}">
         <div class="card-art"><span>Formula 1<br><em>2027</em></span></div>
         <div class="card-info"><div><small>Regulations · 32 pages</small><h2>Formula 1 2027</h2><p>New rules, race mechanics and the full season explored in detail.</p></div>${icon('arrow')}</div>
       </a>
       <a class="article-card" href="/articles/f1-flags">
         ${flagCover}
-        <div class="card-info"><div><small>Race control · 5 min read</small><h2>F1 flags explained</h2><p>Read the flags, follow two real race calls and try four trackside scenarios.</p></div>${icon('arrow')}</div>
+        <div class="card-info"><div><small>Race control · 5 min read</small><h2>F1 flags explained</h2><p>Read the flags, follow five real race calls and try eight trackside scenarios.</p></div>${icon('arrow')}</div>
       </a>
       <a class="article-card bahrain-card" href="/articles/bahrain">
         ${poster('bahrain')}
@@ -153,7 +154,7 @@ export function renderLibrary() {
         <div class="card-info"><div><small>Circuit guide · 5 min read</small><h2>${guide.title}</h2><p>${intro}</p></div>${icon('arrow')}</div>
       </a>`).join('')}
     </div>
-  </section>`,'',`<footer class="library-footer"><span>Rosha F1 Journal</span><span>Updated 27 December 2026 · Artin Zomorodian</span></footer>`)
+  </section>`,'',`<footer class="library-footer"><span>Rosha F1 Journal</span><span>Updated 1 January 2027 · Artin Zomorodian</span></footer>`)
 }
 
 const summerArticles = [
@@ -162,7 +163,8 @@ const summerArticles = [
   ['belgian',belgian,'Belgium · Spa','One extra lap on intermediates meant seven more kilometres on a drying track.'],
   ['hungarian',hungarian,'Hungary · Hungaroring','One stop against two. Just 0.698 seconds separated the McLarens at the flag.'],
   ['italian',italian,'Italy · Monza','How a slow pit stop switched the McLarens and why exit speed matters at Monza.'],
-  ['spanish',spanish,'Spain · Madrid','Explore La Monumental and the Virtual Safety Car that changed Madrid’s first race.']
+  ['spanish',spanish,'Spain · Madrid','Explore La Monumental and the Virtual Safety Car that changed Madrid’s first race.'],
+  ['azerbaijan',azerbaijan,'Azerbaijan · Baku','From the castle walls to the waterfront, follow the 20 turns that shaped a Grand Slam.']
 ]
 export const summerPages = summerArticles.map(([slug,guide,location])=>['/articles/'+slug+'-gp',()=>renderCircuit(guide,slug,location)])
 summerPages.push(['/articles/f1-flags',()=>renderCircuit(flags,'flags','Trackside guide')])

@@ -19,7 +19,7 @@ function writeDocument(path, content) {
   const target = path === '/' ? 'index.html' : path.slice(1) + '.html'
   const destination = join(output, target)
   mkdirSync(dirname(destination), { recursive: true })
-  const html = content.replace(/(href|src)="(\/[^"]*)"/g, (_, attribute, value) =>
+  const html = content.replace('<html lang="en">','<html lang="en" data-device>').replace(/(href|src)="(\/[^"]*)"/g, (_, attribute, value) =>
     attribute + '="' + publishedPath(value) + '"')
   writeFileSync(destination, html)
 }

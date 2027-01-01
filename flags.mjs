@@ -9,7 +9,7 @@ function flag(type){
   }
   return `<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="${colours[type]||colours.black}"/>${symbols[type]||''}</svg>`
 }
-export const flagCover=`<div class="flag-cover" aria-hidden="true"><div>Race control<strong>F1 flags</strong>Trackside guide</div><div>${['yellow','blue','surface','warning','repair','finish'].map(flag).join('')}</div></div>`
+export const flagCover=`<div class="flag-cover" aria-hidden="true"><div>Race control<strong>F1 flags</strong>Trackside guide</div></div>`
 
 // Illustrative radio calls, written for this guide rather than transcriptions.
 const calls={
@@ -37,7 +37,7 @@ function signal(type,title,action,example,board=''){
 const reveal=(question,answer)=>`<details class="flag-question"><summary>${question}</summary><p>${answer}</p></details>`
 export const flags={
   title:'F1 flags explained',category:'Race control',ref:'Updated 29 December 2026 · Artin Zomorodian',
-  body:`<p class="lead">A white flag means a slow vehicle ahead. A black flag means a driver is out. Put the two colours together and the pattern decides whether a driver has received a warning or the whole field has finished.</p>
+  body:`<img class="flag-photo" src="/flags.jpg" alt="Chequered, yellow and red flags above the circuit at sunset"><p class="lead">A white flag means a slow vehicle ahead. A black flag means a driver is out. Put the two colours together and the pattern decides whether a driver has received a warning or the whole field has finished.</p>
   <p>Look at three things as a car passes a marshal post. Which colours are showing? Is there a second flag? Is a car number displayed? Light panels carry many of the same messages around the circuit.</p>
   <div class="flag-intro"><div><strong>16</strong><span>signals explained</span></div><div><strong>01</strong><span>sample call for each</span></div><div><strong>27</strong><span>example car number</span></div></div>
   <p class="caption">Radio calls throughout are illustrative examples, not official transcripts. Follow the actual signals and race director’s instructions.</p>
