@@ -9,7 +9,10 @@ import { monza,madrid } from './september.mjs'
 
 import {baku} from './baku.mjs'
 import {istanbul,marina} from './october.mjs'
+import {austin,mexicoCity} from './north-america.mjs'
 const covers = {
+  'united-states':['19','Austin','United States','5.513',20,'#82b9ff','#284c8b',austin,'translate(475 158) scale(.4) translate(-400 -640)'],
+  mexico:['20','Mexico','Mexico City','4.304',17,'#5eebaf','#14614b',mexicoCity,'translate(475 158) scale(.4) translate(-400 -640)'],
   turkish:['17','Istanbul','Turkey','5.338',14,'#ff8368','#9c2538',istanbul,'translate(475 158) scale(.4) translate(-400 -640)'],
   singapore:['18','Singapore','Marina Bay','4.927',19,'#d7adff','#572d9c',marina,'translate(475 158) scale(.4) translate(-400 -640)'],
   azerbaijan:['16','Baku','Azerbaijan','6.003',20,'#69dfed','#115c86',baku,'translate(475 157) rotate(-35) scale(.31) translate(-370 -648)'],

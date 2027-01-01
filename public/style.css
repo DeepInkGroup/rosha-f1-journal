@@ -1,3 +1,6 @@
+@font-face{font-family:Rosha;font-weight:400;src:url(/fonts/rosha-400.woff2);font-display:swap}
+@font-face{font-family:Rosha;font-weight:500;src:url(/fonts/rosha-500.woff2);font-display:swap}
+@font-face{font-family:Rosha;font-weight:700;src:url(/fonts/rosha-700.woff2);font-display:swap}
 @font-face{font-family:Anton;src:url(/fonts/anton-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:Barlow;src:url(/fonts/barlow-latin-400-normal.woff2);font-display:swap}
 @font-face{font-family:Barlow;font-weight:500;src:url(/fonts/barlow-latin-500-normal.woff2);font-display:swap}
@@ -7,7 +10,7 @@
 :root{--red:#ff3729;--base:#0c0d0e;--line:#ffffff26;--edge:clamp(24px,4.45vw,110px);--mono:Plex,monospace;--big:Anton,Impact,sans-serif}
 *{box-sizing:border-box}
 html{background:var(--base);color:#fafafa;-webkit-tap-highlight-color:transparent}
-body{margin:0;font:500 16px Barlow,Arial,sans-serif;height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+body{margin:0;font:500 16px Rosha,Barlow,Arial,sans-serif;height:100vh;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 a,button{color:inherit;text-decoration:none;cursor:pointer;transition:color .18s,background .18s,border-color .18s}
 button{background:none;border:0;padding:0;font:inherit;display:inline-flex;gap:11px;align-items:center;justify-content:center;min-height:44px}
 [hidden]{display:none!important}
@@ -191,8 +194,8 @@ body:has(main article.paper) .turn button{border-color:#15161a38}
 body:has(main article.paper) .track:focus-within:has(:focus-visible){outline-color:#151619}
 body:has(main article.paper) .turn button:enabled:hover{background:#151619;color:white}
 body:has(main article.paper) main{scrollbar-color:#999 #f6f4ee}
-article{min-height:100%;font:400 clamp(17px,1.3vw,20px)/1.55 Barlow,Arial,sans-serif}
-.regulations .sheet p,.regulations .sheet aside,.regulations .sheet td{font-family:Georgia,'Times New Roman',serif;letter-spacing:.005em;line-height:1.65}
+article{min-height:100%;font:400 clamp(17px,1.3vw,20px)/1.55 Rosha,Barlow,Arial,sans-serif}
+.regulations .sheet p,.regulations .sheet aside,.regulations .sheet td{font-family:Rosha,Barlow,sans-serif;letter-spacing:.005em;line-height:1.65}
 .regulations .sheet .lead{line-height:1.5;letter-spacing:-.015em}
 .regulations .sheet h1,.regulations .sheet h2,.regulations .sheet h3{font-family:Barlow,Arial,sans-serif}
 .regulations .sheet .caption,.regulations .sources{font-family:Barlow,Arial,sans-serif;line-height:1.55}
@@ -444,6 +447,14 @@ body:has(main article.paper) .reader-credit{color:#54565a}
 .apex[aria-pressed=true],.apex:enabled:hover {color:white;background:#cf2e21;border-color:#ff7667}
 .apex[aria-pressed=true] {box-shadow:0 0 0 min(4px,1cqw) #ff594829}
 .flag-photo{width:100%;display:block}
+.stint-model{padding:clamp(16px,3vw,32px);background:#1e2125;border-top:2px solid var(--accent)}
+.stint-model small,.stint-model button,.stint-result{font:14px/1.6 var(--mono)}
+.stint-model small,.stint-model b{color:#ff877c}
+.sheet .stint-model h3{margin:12px 0}
+.stint-model label,.stint-model input{display:block;width:100%;margin:16px 0}
+.stint-model input{accent-color:var(--accent);height:28px;cursor:pointer}
+.stint-model button{color:#ff877c}
+.stint-model button:disabled{color:#aaa;cursor:default}
 #nextRace{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:22px clamp(16px,3vw,40px);margin-bottom:36px;border-left:4px solid var(--red);background:linear-gradient(110deg,#26191a,#18191b 65%)}
 #nextRace small,#profilePanel small{display:block;color:#ff766a;font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 #nextRace h2,#profilePanel h2{font:clamp(32px,4vw,48px)/1.2 var(--big);margin:7px 0}
@@ -461,7 +472,7 @@ html[data-face=mono]{--reading-font:var(--mono)}
 #browse :is(input,select),.presets button{background:#18191c;color:white;border:1px solid #ffffff38;font:16px Barlow,sans-serif;padding:12px;min-width:0;flex:1}
 #browse input{flex:2;user-select:text}
 #browse span,#favoriteLink{font:13px var(--mono);color:#ccc}
-#browse button,#favoriteLink,.presets button:hover{color:#ff7767;padding:10px}
+#favoriteLink,.presets button:hover{color:#ff7767;padding:10px}
 #favoriteLink{display:inline-block;margin-bottom:16px;border:1px solid #ff776766}
 #profilePanel .presets{margin:8px 0 0}
 #profilePanel form small{line-height:1.55}
@@ -480,7 +491,7 @@ html[data-face=sans]{--reading-font:Barlow,Arial,sans-serif}
 html[data-face=system]{--reading-font:system-ui,sans-serif}
 html.personal body article .sheet :is(p,aside,td,li),html.personal .sample{font-family:var(--reading-font,inherit);line-height:var(--reading-leading)}
 html.personal body article .sheet,.sample{font-size:var(--reading-size)}
-html.personal[data-face=original] body article.regulations .sheet :is(p,aside,td){font-family:Georgia,serif}
+html.personal[data-face=original] body article.regulations .sheet :is(p,aside,td){font-family:Rosha,Barlow,sans-serif}
 .flag-cover{container-type:inline-size;aspect-ratio:2;display:flex;align-items:center;padding-left:6%;overflow:hidden;background:url(/flags.jpg) center/cover}
 .flag-cover>div:first-child{font:2.6cqw var(--mono);letter-spacing:.24cqw;text-transform:uppercase;color:#d5d6db}
 .flag-cover strong{display:block;font:13cqw/1.1 var(--big);margin:5cqw 0;color:white}

@@ -304,6 +304,8 @@ const compounds = [['Soft',295,'#ff584a'],['Medium',517,'#f8cd52'],['Hard',316,'
 const totalLaps = compounds.reduce((sum,[,laps])=>sum+laps,0)
 
 const paceData = {
+ 'united-states':[1271,5.513,'Verstappen',92.510,'Antonelli',97.577,33,'Verstappen beat Norris by 0.291 seconds in Q3. Antonelli set the fastest race lap two laps before Norris came within 0.043 seconds of it.'],
+ mexico:[1272,4.304,'Norris',75.586,'Russell',80.052,50,'Norris qualified 0.262 seconds ahead of Leclerc. Russell took the fastest race lap by just 0.046 seconds from Carlos Sainz.'],
   turkey:[1078,5.338,'Bottas',82.998,'Bottas',90.432,58,'Lewis Hamilton qualified fastest in 1:22.868. A ten-place grid penalty put Bottas on pole. The table uses Bottas’s Q3 time. His fastest race lap came on intermediates at the flag.',2021],
   singapore:[1270,4.927,'Russell',89.158,'Hamilton',93.808,48,'Russell beat Verstappen by 0.182 seconds in Q3. Lewis Hamilton set the fastest race lap with 14 laps left.'],
   azerbaijan:[1269,6.003,'Verstappen',101.117,'Verstappen',103.388,50,'Verstappen set his fastest race lap with one lap remaining. Russell came closest, 0.366 seconds behind on his best lap.'],
@@ -327,12 +329,46 @@ function raceResults(slug){
   const [id,,,,,,,,year=2025]=paceData[slug]
   return 'https://www.formula1.com/en/results/'+year+'/races/'+id+'/'+(slug==='turkey'?'tbc':slug)+'/'
 }
+// Winner, classified laps, last stop, and a circuit-specific comparison.
+const finishes={
+ bahrain:['Piastri',57,32,'Russell and Norris also stopped on lap 32. With equal distances left, compare how quickly each driver found grip after the stop.'],
+ 'saudi-arabia':['Piastri',50,19,'Move the stop to lap 29, when Leclerc pitted. That ten-lap difference is more than 60 km on the Jeddah layout.'],
+ australia:['Norris',57,44,'Verstappen stayed out until lap 46 as rain returned. In those two laps the choice of tread mattered more than the age of the tyres.'],
+ japan:['Verstappen',53,21,'Norris stopped on the same lap. With both cars on the same timetable, the pit exit became part of the fight for the lead.'],
+ china:['Piastri',56,14,'Three quarters of the race remained. Move the stop to lap 15 to compare the distance Norris faced on his final set.'],
+ miami:['Piastri',57,29,'All three podium finishers stopped on lap 29. Moving the stop by one lap changes the distance by the same amount as in Bahrain.'],
+ canada:['Russell',70,42,'Antonelli made his last stop on lap 38. Compare how much farther his set had to travel before the flag.'],
+ monaco:['Norris',78,50,'The short lap makes tyre age in laps look deceptive. Compare the distance of this run with 28 laps at Spa.'],
+ portugal:['Hamilton',66,37,'Bottas stopped again on lap 64. Set the slider there to see how little running remained for a fastest-lap attempt.'],
+ 'great-britain':['Norris',52,44,'Hülkenberg switched two laps earlier. On a drying track those extra kilometres can either warm a slick tyre or cost time on wet patches.'],
+ austria:['Norris',70,52,'An extra formation lap cut the race to 70 laps. Piastri stopped one lap later and had one fewer trip through the hairpin on his final set.'],
+ belgium:['Piastri',44,12,'Norris waited one lap longer. At Spa the price of waiting was another seven kilometres on intermediates.'],
+ hungary:['Norris',70,31,'Move the slider to lap 45 for Piastri. The distance between the two stops shows the tyre advantage he carried into the closing laps.'],
+ italy:['Verstappen',53,37,'Norris waited until lap 46. Compare the length of his last sprint with the distance the leader had to defend.'],
+ spain:['Antonelli',57,14,'A stop on lap 14 left more than 230 km to cover. Move the stop forward five laps to see how much distance that would save on the last set.'],
+ azerbaijan:['Verstappen',51,40,'Try lap 27 for Sainz. Each extra lap adds another run through the castle and a full acceleration out of Turn 16.'],
+ turkey:['Bottas',58,37,'Verstappen stopped one lap earlier. The winner still found his quickest time at the very end of this run on intermediates.'],
+ singapore:['Russell',62,25,'Compare lap 19 for Verstappen with lap 26 for Norris. Seven extra laps meant another 133 numbered corners.'],
+ 'united-states':['Verstappen',56,33,'Try lap 22 for Leclerc. His tyres had to negotiate the long right around the tower eleven more times.'],
+ mexico:['Norris',71,34,'The winner stopped exactly halfway between Leclerc on lap 31 and Verstappen on lap 37. Compare the distances on either side.']
+}
+function stintModel(slug,km,year){
+ const [driver,laps,stop,idea]=finishes[slug]
+ return `<section class="stint-model" data-km="${km}" data-laps="${laps}">
+ <small>${year} · ${driver} · ${laps} race laps</small>
+ <h3>When would you make the final stop?</h3>
+ <p>${idea}</p>
+ <label>Stop at the end of lap <b>${stop}</b><input type="range" min="1" max="${laps-1}" value="${stop}"></label>
+ <div class="stint-result" aria-live="polite"></div>
+ <button type="button">Use race stop · Lap ${stop}</button>
+ </section>`+caption('Estimated distance uses full laps at the published circuit length. Pit lane routing, tyre wear and time lost in traffic are excluded. '+external(raceResults(slug)+'pit-stop-summary','Pit stop data'))
+}
 function paceProfile(slug){
   const [id,km,pole,q,fastest,r,lap,story,year=2025]=paceData[slug]
   const base=raceResults(slug)
   const time=s=>'1:'+(s-60).toFixed(3).padStart(6,'0')
   const speed=s=>(km*3600/s).toFixed(2)+' km/h'
-  return technicalProfile(slug,km,{table,caption,external})+'<h3>Qualifying and race pace · '+year+'</h3>'+
+  return technicalProfile(slug,km,{table,caption,external})+stintModel(slug,km,year)+'<h3>Qualifying and race pace · '+year+'</h3>'+
     table('Session|Driver|Lap time|Mean speed',[
       'Pole position|'+pole+'|'+time(q)+'|'+speed(q),
       'Race lap '+lap+'|'+fastest+'|'+time(r)+'|'+speed(r)
@@ -439,7 +475,7 @@ export const bahrain = {
     )+
     caption(external('https://www.bahraingp.com/blog/events/bahrain-gp-history/','Circuit history')+' · '+external('https://www.formula1.com/en/results/2004/races/755/bahrain/race-result','2004 race results')+' · '+external('https://www.formula1.com/en/results/2025/races/1257/bahrain/race-result','2025 race results')+' · '+external('https://www.formula1.com/en/results/2026/races/1308/bahrain/race-result','2026 race results'))+
     note('Watch Turn 1 overtaking, front-wheel locking into Turn 10 and the pace difference between early and late stints. Together, these reveal how well a car balances braking, traction and tyre life at Bahrain.'),
-  ref: 'Updated 28 December 2026 · Artin Zomorodian'
+  ref: 'Updated 1 January 2027 · Artin Zomorodian'
 }
 
 const ausResults = 'https://www.formula1.com/en/results/2025/races/1254/australia/'
@@ -494,7 +530,7 @@ export const australia = {
     '<h2>Milestones</h2>'+
     rows(['1996','Melbourne took over from Adelaide, bringing Formula 1 to the roads around Albert Park Lake.'],['2022','A revised lap removed the old chicane on Lakeside Drive. Turn 1 was widened by 2.5 metres, giving drivers more room to race side by side.'],['2024','Charles Leclerc set the race lap record in a Ferrari.'],['2025','Norris won a rain-affected season opener ahead of Verstappen and Russell.'])+
     note('During the Sprint, follow a pair of cars from Turn 9 through Turn 11. Watch the gap at the exit of Turn 10, then see how much of it the chasing driver can recover under braking.'),
-  ref:'Updated 28 December 2026 · Artin Zomorodian'
+  ref:'Updated 1 January 2027 · Artin Zomorodian'
 }
 
 const results = 'https://www.formula1.com/en/results/2025/races/1258/saudi-arabia/'
@@ -556,7 +592,7 @@ export const saudi = {
     rows(['2021','The inaugural Grand Prix gave Jeddah its race lap benchmark. Lewis Hamilton set a time of 1:30.734.'],['2024','Eighteen of the 20 starters chose the medium. An early neutralisation prompted 14 of them to switch to hards and run to the flag.'],['2025','Piastri beat Verstappen by 2.843 seconds and left Jeddah leading the championship.'])+
     caption(external('https://www.formula1.com/en/racing/2025/saudi-arabia','Circuit history')+' · '+external('https://press.pirelli.com/2025-compounds-something-new-for-jeddah/','2024 tyre strategy')+' · '+external(results+'race-result','2025 results'))+
     note('On the next onboard lap, watch where the driver first straightens the wheel out of Turn 27. Then follow the gap to the car ahead all the way to the braking boards at Turn 1.'),
-  ref:'Updated 28 December 2026 · Artin Zomorodian'
+  ref:'Updated 1 January 2027 · Artin Zomorodian'
 }
 
 function podiumStints(slug,laps,drivers){
@@ -574,7 +610,7 @@ function summerGuide({slug,title,venue,map,source,opening,lap,record,turns,first
   const year=paceData[slug][8]??2025
   const sessions=(uk||slug==='italy')?['Practice 1|12:30','Sprint qualifying|16:30','Sprint|12:00','Grand Prix qualifying|16:00','Grand Prix|15:00']:
     ['Practice 1|13:30','Practice 2|17:00','Practice 3|12:30','Qualifying|16:00','Grand Prix|15:00']
-  return {title,category:'Circuit guide',ref:'Updated 28 December 2026 · Artin Zomorodian',
+  return {title,category:'Circuit guide',ref:'Updated 1 January 2027 · Artin Zomorodian',
     body:lead(opening)+'<h2>One lap of '+venue+'</h2><p>'+lap+'</p>'+map()+
     caption('Select a numbered turn for driving notes. The white stripe marks the control line on this schematic. '+external(source,'FIA circuit map'))+
     stats([paceData[slug][1].toFixed(3)+' km','Lap length'],[String(turns),'Corners'],[record[0],'Race lap record · '+record[1]])+
@@ -594,11 +630,29 @@ function octoberGuide(slug,title,opening,venue,map,source,turns,laps,distance,st
  lead(opening)+'<h2>One lap of '+venue+'</h2><p>Select a turn to follow the lap and see where a driver can gain time.</p>'+map()+
  caption(external(source,'FIA circuit map')+' · '+external('https://github.com/bacinger/f1-circuits','Track data by Tomislav Bacinger'))+
  stats([paceData[slug][1]+' km','Lap length'],[String(turns),'Corners'],[String(laps),year+' race laps'])+
- '<h2>Technical profile</h2>'+table('Circuit data|'+year+' Grand Prix',['Direction|Anticlockwise','Race distance|'+distance+' km','Race winner|'+drivers[0][0]])+
+ '<h2>Technical profile</h2>'+table('Circuit data|'+year+' Grand Prix',['Direction|'+(slug==='mexico'?'Clockwise':'Anticlockwise'),'Race distance|'+distance+' km','Race winner|'+drivers[0][0]])+
  caption(external('https://www.formula1.com/en/racing/'+year+'/'+slug,'Formula 1 circuit profile'))+paceProfile(slug)+story+
  podiumStints(slug,laps,drivers)+analysis+
  '<h2>2027 race weekend</h2>'+table('Local date|Session|Start',dates)+caption('Circuit local time · '+external(calendar+'/'+slug,'Official schedule'))}
 }
+import {austinGuide,mexicoCityGuide} from './north-america.mjs'
+export const usa=octoberGuide('united-states','United States Grand Prix',
+ 'The broad climb into Turn 1 gives Austin its most recognisable view. To see how a pass develops, watch the opposite end of the circuit. A driver can win the braking contest at Turn 12 by getting on the power first at Turn 11.','the Circuit of the Americas',austinGuide,
+ 'https://www.fia.com/system/files/decision-document/2025_united_states_grand_prix_-_event_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_quarantine_zone_map_red_zones_map.pdf#page=2',20,56,'308.405',
+ '<h2>A lap in three parts</h2>'+rows(['The first split','The clock stops 55 metres before Turn 7. A driver who clips the first kerb too hard can spend the next three corners correcting the line. Look at the hands on the wheel through Turns 3–6.'],['The back straight','Compare the gap at the hairpin with the speed trap before Turn 12. A high trap speed can come from the tow. A gap that opens straight out of Turn 11 points to traction.'],['The tower','The second split sits 65 metres before Turn 13. The long right at Turns 16–18 lies entirely in the final sector. Here the driver needs the cornering grip that a smaller rear wing can cost.'])+
+ '<h2>Ten laps apart</h2><p>Charles Leclerc stopped on lap 22 in 2025. Norris stayed out until lap 32 and Verstappen went one lap further. That gave each of the three podium finishers a different distance to cover on the final set.</p>',
+ [['Verstappen',33],['Norris',32],['Leclerc',22]],
+ '<p>Leclerc had 34 laps left, nearly 61 km more running than Verstappen on the final set. Norris finished second, 7.959 seconds behind the winner. The 2025 hard was the C1, two steps away from the C3 medium. That gap made the choice between durability and immediate grip especially interesting.</p>',
+ ['23 Oct|Qualifying|16:00','24 Oct|Grand Prix|15:00'])
+export const mexico=octoberGuide('mexico','Mexico City Grand Prix',
+ 'Lando Norris won by more than half a minute in 2025. Behind him, Charles Leclerc and Max Verstappen finished just 0.725 seconds apart. Their fight for second tells a different story about the same afternoon.','the Autódromo Hermanos Rodríguez',mexicoCityGuide,
+ 'https://www.fia.com/system/files/decision-document/2025_mexico_city_grand_prix_-_event_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_and_quarantine_zone_area.pdf#page=2',17,71,'305.354',
+ '<h2>What thin air changes</h2><p>A large rear wing and a high top speed can coexist in Mexico City. At altitude the air is less dense. At a given speed that reduces both aerodynamic drag and the force pushing the car into the road. It also leaves less air mass flowing through the cooling ducts.</p>'+
+ rows(['First split','The timing line is 136 metres before Turn 4. A driver who sacrifices the first apex for a cleaner Turn 3 exit can recover the time before this split.'],['Second split','The next line sits 242 metres before Turn 12. Look here for the effect of a strong front end through the Esses. The stadium demands a different skill, getting the rear tyres to grip at low speed.'])+
+ '<h2>A six-lap difference</h2><p>Leclerc changed tyres on lap 31. Verstappen waited until lap 37. By the time the Red Bull left the pits, the Ferrari had already covered about 26 km on its second set.</p>',
+ [['Norris',34],['Leclerc',31],['Verstappen',37]],
+ '<p>Leclerc held on. His gap to Norris was 30.324 seconds, compared with 31.049 for Verstappen. The timing sheet also shows how much the cars slowed in race conditions. Even the quickest race lap was more than four seconds off pole.</p>',
+ ['30 Oct|Qualifying|15:00','31 Oct|Grand Prix|14:00'])
 export const turkish=octoberGuide('turkey','Turkish Grand Prix',
  'At Istanbul Park, a driver can reach the first apex of Turn 8 with plenty of grip and still run out of road at the fourth. The problem starts several seconds before the exit.','Istanbul Park',istanbulGuide,
  'https://www.fia.com/sites/default/files/decision-document/2021%20Turkish%20Grand%20Prix%20-%20Race%20Directors%27%20Event%20Notes%20Version%202.pdf#page=10',14,58,'309.396',
@@ -749,7 +803,7 @@ export const monaco = {
     caption('Central European Summer Time · UTC+2. '+external(calendar+'/monaco','Official 2027 schedule'))+
     '<h2>Milestones</h2>'+rows(['1929','Antony Noghès organised the first Monaco Grand Prix. The last corner now bears his name.'],['1950','Monaco featured in the inaugural Formula 1 World Championship.'],['2025','Norris took pole with a 1:09.954, beating Leclerc by 0.109 seconds.'])+
     note('When the leader pits, look at the first car behind the gap they are aiming for. In Monaco, that car can decide how much of the new tyres’ pace the leader gets to use.'),
-  ref:'Updated 28 December 2026 · Artin Zomorodian'
+  ref:'Updated 1 January 2027 · Artin Zomorodian'
 }
 
 export const portugal = {
@@ -781,7 +835,7 @@ export const portugal = {
     caption('Western European Summer Time · UTC+1. '+external(calendar+'/portugal','Official 2027 schedule'))+
     '<h2>Milestones</h2>'+rows(['2008','The Algarve circuit opened after seven months of construction.'],['2020','Portimão hosted its first Formula 1 Grand Prix. Hamilton set the race lap record.'],['2021','Hamilton won over 66 laps. Verstappen and Bottas completed the podium.'])+
     note('Watch the first few seconds after Turn 4. A driver who can commit to the throttle before the crest has the whole straight to turn that advantage into a move at Turn 5.'),
-  ref:'Updated 28 December 2026 · Artin Zomorodian'
+  ref:'Updated 1 January 2027 · Artin Zomorodian'
 }
 
 export const miami = {
@@ -812,7 +866,7 @@ export const miami = {
     caption('Eastern Daylight Time · UTC−4. '+external(calendar+'/miami','Official 2027 schedule'))+
     '<h2>Milestones</h2>'+rows(['2022','Formula 1 arrived at the stadium circuit in Miami Gardens.'],['2023','Verstappen set the race lap record that Norris came within four hundredths of matching in 2025.'],['2025','Piastri beat Norris by 4.630 seconds. Russell finished 37.644 seconds behind the winner.'])+
     note('During the next Virtual Safety Car, watch the gap between a driver leaving the pits and the nearest car on track. The pit lane clock alone tells only half the story.'),
-  ref:'Updated 28 December 2026 · Artin Zomorodian'
+  ref:'Updated 1 January 2027 · Artin Zomorodian'
 }
 
 export const canada = {
@@ -842,7 +896,7 @@ export const canada = {
     caption('Eastern Daylight Time · UTC−4. '+external(calendar+'/canada','Official 2027 schedule'))+
     '<h2>Milestones</h2>'+rows(['1978','Montréal hosted its first Canadian Grand Prix. Gilles Villeneuve won on home soil.'],['1999','Damon Hill, Michael Schumacher and Jacques Villeneuve all hit the wall at the final chicane. The name Wall of Champions stuck.'],['2019','Bottas set the race lap record at 1:13.078.'])+
     note('Watch the car as it lands after Turn 14. The driver needs the rear tyres to settle almost immediately, with the wall on one side and the entire pit straight ahead.'),
-  ref:'Updated 28 December 2026 · Artin Zomorodian'
+  ref:'Updated 1 January 2027 · Artin Zomorodian'
 }
 
 export const japan = {
@@ -871,7 +925,7 @@ export const japan = {
     caption('Japan Standard Time · UTC+9. '+external(calendar+'/japan','Official 2027 schedule'))+
     '<h2>Milestones</h2>'+rows(['1962','Suzuka opened as a Honda test track. The bridge allowed the designers to fit two intersecting loops into the site.'],['1987','Suzuka hosted the Japanese Grand Prix for the first time.'],['2025','Verstappen took pole in 1:26.983. Norris and Piastri were both within 0.044 seconds.'])+
     note('Watch Turn 14 on a qualifying lap. The driver who gets back to full throttle first can carry that advantage over the bridge, through 130R and all the way to the final chicane.'),
-  ref:'Updated 28 December 2026 · Artin Zomorodian'
+  ref:'Updated 1 January 2027 · Artin Zomorodian'
 }
 
 export const china = {
@@ -909,6 +963,6 @@ export const china = {
     caption('China Standard Time · UTC+8. '+external(calendar+'/china','Official 2027 schedule'))+
     '<h2>Milestones</h2>'+rows(['2004','Rubens Barrichello won the inaugural race. His Ferrari teammate Michael Schumacher set the race lap record.'],['2024','The Chinese Grand Prix returned for the first time since 2019.'],['2025','Piastri took pole by 0.082 seconds over Russell and led McLaren to a one-two finish.'])+
     note('Compare the gap at the exit of Turn 13 with the gap at the speed trap. That tells you how much ground the chasing car gained before either driver touched the brakes.'),
-  ref:'Updated 28 December 2026 · Artin Zomorodian'
+  ref:'Updated 1 January 2027 · Artin Zomorodian'
 }
 

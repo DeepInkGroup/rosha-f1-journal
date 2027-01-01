@@ -1,4 +1,4 @@
-Bahrain, Jeddah, Baku, Istanbul and Singapore circuit centrelines adapted from https://github.com/bacinger/f1-circuits
+Bahrain, Jeddah, Baku, Istanbul, Singapore, Austin and Mexico City circuit centrelines adapted from https://github.com/bacinger/f1-circuits
 MIT License
 Copyright (c) 2019-2025 Tomislav Bacinger
 

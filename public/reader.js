@@ -176,6 +176,20 @@ if (lapGuide) {
 
 const full = $('#full')
 const articleMark = $('#articleMark')
+for(const model of all('.stint-model')){
+  const slider=model.querySelector('input'), original=Number(slider.value)
+  const km=Number(model.dataset.km), laps=Number(model.dataset.laps)
+  function showStint(){
+    const stop=Number(slider.value), remaining=laps-stop, change=original-stop
+    model.querySelector('b').textContent=stop
+    model.querySelector('.stint-result').textContent=remaining+(remaining===1?' lap':' laps')+' · '+(remaining*km).toFixed(1)+' km · '+
+      (change?Math.abs(change*km).toFixed(1)+' km '+(change>0?'longer':'shorter'):'Actual final stint')
+    model.querySelector('button').disabled=!change
+  }
+  slider.oninput=showStint
+  model.querySelector('button').onclick=()=>{slider.value=original;showStint()}
+  showStint()
+}
 if (articleMark) {
   const key = 'rosha-'+articleMark.dataset.guide+'-bookmarked'
   let saved = false

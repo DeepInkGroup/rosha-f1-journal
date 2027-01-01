@@ -12,6 +12,10 @@ const engineeringSources = {
 // Tyre nominations are tied to an event year. Setup notes describe the
 // engineering trade-offs, rather than a prescribed setting for every car.
 export const technicalData = {
+ 'united-states':[2025,[1,3,4],20,56,'changes-and-status-quo-when-it-comes-to-compound-choices-for-the-rest-of-the-season0/',
+ 'Permanent circuit with an uphill first corner and a flowing first sector.','Keep enough wing for Turns 3–6 without giving up speed on the back straight.','The long right at Turns 16–18 loads the left tyres.','The speed trap is 180 m before Turn 12.','A stable front end in the Esses helps the driver place the car for each change of direction.','The climb to Turn 1 and the approach to Turn 12.'],
+ mexico:[2025,[2,4,5],17,71,'changes-and-status-quo-when-it-comes-to-compound-choices-for-the-rest-of-the-season0/',
+ 'High-altitude circuit with a stadium section and a long pit straight.','Thinner air reduces downforce at the same wing angle and speed.','Slow exits in the stadium demand careful throttle control.','The speed trap is 234 m before Turn 1. Less dense air makes cooling harder.','Balance traction out of Turn 6 against agility through Turns 7–11.','Turns 1 and 4 offer two chances in quick succession.'],
  turkey:[2021,[2,3,4],14,58,'2021-turkish-grand-prix---preview/',
  'Permanent circuit with blind crests and a downhill opening corner.','Keep the front planted through Turn 8 without giving up speed on the back straight.','Sustained load on the right front through four left apexes.','The approach to Turn 12 rewards stability after the fast kink.','Balance slow corner traction with support through the long left.','Turn 12 and a possible switchback at Turn 13.'],
  singapore:[2025,[3,4,5],19,62,'changes-and-status-quo-when-it-comes-to-compound-choices-for-the-rest-of-the-season0/',
