@@ -299,6 +299,19 @@ add('Sources / 2027','Sources and methodology',
   ['Credits','Original Persian edition by Artin Zomorodian. The cover and pit-stop illustrations were generated with AI for the original issue. English typography uses Anton, Barlow and IBM Plex Mono.'])+
   note('This independent guide summarises the regulations. For an official interpretation, consult the latest FIA text and event notices.'),'Formula 1 / 2027 · End of regulation guide',true)
 
+// Podium order, one letter per plotted stint. Safety car pit-lane transits are grouped.
+const tyres={
+ S:'Soft',M:'Medium',H:'Hard',I:'Intermediate',W:'Wet'
+}
+const raceTyres={
+ bahrain:'SMM SMS SMM','saudi-arabia':'MH MH MH',australia:'IHI IMI IHI',
+ japan:'MH MH MH',china:'MH MH MH',miami:'MH MH HM',canada:'MHH MHH MHH',
+ monaco:'MHH MHM MHH',portugal:'MH MHS MHS','great-britain':'IIM IIM IIM',
+ austria:'MHM MHM MHM',belgium:'IM IH IM',hungary:'MH MHH MHH',italy:'MH MS MS',
+ spain:'MH SH MH',azerbaijan:'HM HM MH',turkey:'II II II',singapore:'MH SH MH',
+ 'united-states':'MS MS SM',mexico:'SM SM MS',brazil:'MSM SMM HMMS',
+ 'las-vegas':'MH MH SH',qatar:'MMH MMH MMH','united-arab-emirates':'MH HM MHH'
+}
 const podium = [['Piastri',14],['Russell',13],['Norris',10]]
 const compounds = [['Soft',295,'#ff584a'],['Medium',517,'#f8cd52'],['Hard',316,'#eef1f5']]
 const totalLaps = compounds.reduce((sum,[,laps])=>sum+laps,0)
@@ -429,10 +442,7 @@ export const bahrain = {
     caption('Mean speed and straight-length share are calculated from the circuit specifications. Straight length does not determine full-throttle time. Timing locations follow the 2025 FIA map. '+external('https://www.fia.com/system/files/decision-document/2025_sakhir_event_-_circuit_map_v4_-_bahrain_2025_0.pdf#page=2','FIA timing reference'))+
     '<h2>The gamble on lap 32</h2>'+
     '<p>At the 2025 Bahrain Grand Prix, Lando Norris made his first stop four laps before Oscar Piastri. When the Safety Car came out, all three eventual podium finishers pitted on lap 32. Their different opening strategies had led to the same problem. How hard could they push for the remaining 25 laps?</p>'+
-    `<figure class="race-graphic"><figcaption>2025 podium · laps per stint</figcaption>
-      ${podium.map(([name,first])=>`<div class="pit-row"><span>${name}</span><div>${[first,32-first,25].map(n=>`<b style="flex:${n}">${n}</b>`).join('')}</div></div>`).join('')}
-    </figure>`+
-    caption('Each colour marks a stint in race order. The numbers include laps behind the Safety Car. '+external('https://www.formula1.com/en/results/2025/races/1257/bahrain/pit-stop-summary','F1 pit stop summary'))+
+    podiumStints('bahrain',57,podium.map(([name,stop])=>[name,stop,32]))+
     '<p>George Russell took soft tyres for the run to the flag. The gamble was whether he could keep enough grip to defend second place. As Norris closed in, Russell had to protect his exits while managing a brake system problem. He held on by just <strong>0.774 seconds</strong>. Piastri finished 15.499 seconds up the road.</p>'+
     caption(external('https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-bahrain-2025.6hmWOxPeTgdGYgSMFu7hSN.6hmWOxPeTgdGYgSMFu7hSN','Race day interviews')+' · '+external('https://www.formula1.com/en/results/2025/races/1257/bahrain/race-result','Official classification'))+
     '<h2>What the field ran</h2>'+
@@ -520,10 +530,7 @@ export const australia = {
     caption('Average speed uses the 5.278 km lap and the pole time of 75.096 seconds. '+external(ausResults+'qualifying','Official qualifying times'))+
     '<h2>Two laps in the rain</h2>'+
     '<p>When Fernando Alonso crashed on lap 34, the Safety Car gave the leaders a cheaper opportunity to switch from intermediates to slicks. All three eventual podium finishers took it. Ten laps later, rain returned and the same three drivers faced a harder choice.</p>'+
-    `<figure class="race-graphic melbourne-stints"><figcaption>2025 podium · laps on each tyre type</figcaption>
-      ${[['Norris',44],['Verstappen',46],['Russell',44]].map(([name,stop])=>`<div class="pit-row"><span>${name}</span><div><b style="flex:34">34</b><b style="flex:${stop-34}">${stop-34}</b><b style="flex:${57-stop}">${57-stop}</b></div></div>`).join('')}
-      <div class="tyre-key"><span>Intermediates</span><span>Slicks</span></div>
-    </figure>`+
+    podiumStints('australia',57,[['Norris',34,44],['Verstappen',34,46],['Russell',34,44]])+
     caption('Each row covers 57 laps, including Safety Car running. The colours track tyre type, so early passages through the pit lane are grouped together. '+external(ausResults+'pit-stop-summary','F1 pit stop summary'))+
     '<p>Norris and Russell came in on lap 44. Verstappen inherited the lead and had two laps to see whether the shower would pass. It grew heavier. By the time he switched back to intermediates, the advantage had gone.</p>'+
     '<p>Another Safety Car brought the field together for a final sprint. Verstappen finished just 0.895 seconds behind Norris. That margin tells us how close the restart was, but it cannot tell us how much time those extra laps on slicks cost.</p>'+
@@ -574,9 +581,7 @@ export const saudi = {
     caption('The pole lap took 87.294 seconds over 6,174 metres. At 70.73 metres per second, a hundredth of a second covers 0.707 metres. The drivers set their times on separate runs. '+external(results+'qualifying','Official qualifying times'))+
     '<h2>The lead changes in the pits</h2>'+
     '<p>Piastri drew alongside on the inside of Turn 1. Verstappen went off the track and came back ahead. The stewards gave him a five-second penalty for gaining an advantage. He served it at his stop on lap 21, two laps after Piastri had pitted. When Verstappen rejoined, the McLaren was ahead.</p>'+
-    `<figure class="race-graphic jeddah-stints"><figcaption>2025 podium · laps before and after each stop</figcaption>
-      ${[['Piastri',19],['Verstappen',21],['Leclerc',29]].map(([driver,lap])=>`<div class="pit-row"><span>${driver}</span><div><b style="flex:${lap}">${lap}</b><b style="flex:${50-lap}">${50-lap}</b></div></div>`).join('')}
-    </figure>`+
+    podiumStints('saudi-arabia',50,[['Piastri',19],['Verstappen',21],['Leclerc',29]])+
     '<p>Charles Leclerc stayed out until lap 29. That left him with just 21 laps to cover on his second set of tyres. George Russell, who had started one place ahead of him, had already spent nine laps on his. Leclerc caught and passed Russell to take third, then held off Lando Norris by 1.092 seconds.</p>'+
     '<p>Piastri won by 2.843 seconds. It is tempting to subtract the penalty and declare Verstappen the winner. That calculation misses what track position bought Piastri. He could choose his line in clean air while Verstappen had to close the gap and find a way past.</p>'+
     caption(external(results+'pit-stop-summary','Pit stops')+' · '+external(results+'race-result','Race classification')+' · '+external('https://www.formula1.com/en/latest/article/piastri-clinches-victory-in-saudi-arabia-from-verstappen-and-leclerc-as.1XBezBwUfLfjOayPSKNs41','F1 race report'))+
@@ -605,10 +610,13 @@ export const saudi = {
 
 function podiumStints(slug,laps,drivers){
   const base=raceResults(slug)
-  return `<figure class="race-graphic jeddah-stints"><figcaption>${paceData[slug][8]??2025} podium · laps per stint</figcaption>
-    ${drivers.map(([driver,...stops])=>{
+  return `<figure class="race-graphic compounds"><figcaption>${paceData[slug][8]??2025} podium · laps per stint</figcaption>
+    ${drivers.map(([driver,...stops],row)=>{
+      const codes=raceTyres[slug].split(' ')[row]
       const lengths=[...stops,laps].map((end,i)=>end-(stops[i-1]||0))
-      return `<div class="pit-row"><span>${driver}</span><div>${lengths.map(n=>`<b style="flex:${n}">${n}</b>`).join('')}</div></div>`
+      if(codes.length!==lengths.length) throw Error(slug+' '+driver)
+      return `<div class="pit-row"><span>${driver}</span><div>${lengths.map((n,i)=>`<b class="rubber-${codes[i]}" style="flex:${n}" title="${tyres[codes[i]]} · ${n} laps">${n>=7?n:''}</b>`).join('')}</div>
+      <small>${lengths.map((n,i)=>tyres[codes[i]]+' '+n).join(' → ')}</small></div>`
     }).join('')}
   </figure>`+caption('Drivers appear in finishing order. Each bar covers the full '+laps+' laps. '+external(base+'pit-stop-summary','Pit stops')+' · '+external(base+'race-result','Race results'))
 }

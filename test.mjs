@@ -50,7 +50,19 @@ test('32 regulation pages, 24 circuit calculations and 10 Sprints',async()=>{
 test('the library links to independent articles',async()=>{
   const library = await (await fetch(origin+'/')).text()
   const index = new window.DOMParser().parseFromString(library,'text/html')
-  assert.equal(index.querySelectorAll('.article-card').length,26)
+  assert.equal(index.querySelectorAll('.article-card').length,27)
+  const circuits=[...index.querySelectorAll('.article-card')].filter(a=>a.querySelector('.circuit-poster'))
+  assert.equal(circuits.length,24)
+  for(const a of circuits){
+    const html=await (await fetch(origin+a.getAttribute('href'))).text()
+    const rows=new window.DOMParser().parseFromString(html,'text/html').querySelectorAll('.compounds .pit-row')
+    assert.equal(rows.length,3)
+    for(const row of rows){
+      const bars=row.querySelectorAll('b')
+      assert.ok(bars.length>=2)
+      for(const b of bars)assert.match(b.className,/^rubber-[SMHIW]$/)
+    }
+  }
   const detail = await (await fetch(origin+'/articles/bahrain')).text()
   const d = new window.DOMParser().parseFromString(detail,'text/html')
   assert.equal(d.querySelector('main h1').textContent,'Bahrain after dark')

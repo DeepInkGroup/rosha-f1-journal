@@ -340,14 +340,6 @@ body:is(.shield,.inactive) #privacyNotice{display:grid}
 .jeddah-guide .apex[aria-pressed=true]{background:var(--s1);color:#101215}
 .jeddah-guide .corner-panel{justify-content:center;gap:32px}
 @media(max-width:900px){.jeddah-guide .corner-panel{gap:14px}}
-.jeddah-stints .pit-row{grid-template-columns:5.5em 1fr}
-.jeddah-stints .pit-row b:first-child{background:#69e0bf}
-.melbourne-stints .pit-row{grid-template-columns:5em 1fr}
-.melbourne-stints .pit-row b{background:#e8bc70}
-.melbourne-stints .pit-row b:is(:first-child,:last-child){background:#69d7ae}
-.tyre-key{display:flex;justify-content:center;gap:18px;font:12px var(--mono);margin-top:20px}
-.tyre-key span:before{content:"";display:inline-block;width:10px;height:10px;background:#69d7ae;margin-right:6px}
-.tyre-key span+span:before{background:#e8bc70}
 .card-art{min-height:clamp(200px,32vh,340px);display:flex;align-items:center;padding:25px;overflow:hidden;background:#17191c}
 .card-art span{font:400 clamp(38px,5vw,76px)/.99 var(--big);text-transform:uppercase}
 .regulation-card .card-art{aspect-ratio:2;min-height:0;background:linear-gradient(90deg,#0c0d0ee6 0%,#0c0d0e40 67%),url(/cover.jpg) right 62% / cover}
@@ -390,9 +382,7 @@ body:is(.shield,.inactive) #privacyNotice{display:grid}
 .tyre-grid small{display:block;color:#bbb;font:12px var(--mono)}
 .pit-row{display:grid;grid-template-columns:4em 1fr;gap:8px;align-items:center;margin:10px 0;font-size:15px}
 .pit-row div{display:flex;gap:2px}
-.pit-row b{background:#f1c084;color:#141619;text-align:center;padding:7px 0;font:13px var(--mono)}
-.pit-row b:first-child{background:#ff6754}
-.pit-row b:last-child{background:#e4e5e7}
+.pit-row b{color:#141619;text-align:center;padding:7px 0;font:13px var(--mono)}
 .byline{font:12px/1.6 var(--mono);color:var(--muted)}
 .reader-footer{padding-bottom:18px}
 .reader-credit{position:absolute;bottom:7px;left:0;width:100%;text-align:center;font:9px/1.3 var(--mono);color:#96989b}
@@ -564,7 +554,7 @@ html.personal[data-face=original] body article.regulations .sheet :is(p,aside,td
   .bahrain-article .bars>div {grid-template-columns:40% 1fr 3.6em}
 }
 @media(max-width:480px) {
-  .lap-guide {margin-inline:-3vw}
+  .lap-guide {margin-inline:0}
   .corner-panel {position:relative;padding:16px 14px}
   .corner-controls {position:absolute;top:13px;right:12px}
   .corner-controls span {display:none}
@@ -576,3 +566,71 @@ html.personal[data-face=original] body article.regulations .sheet :is(p,aside,td
 @media print{
   html,body,body>*,dialog[open],dialog::backdrop{display:none!important}
 }
+
+/* Race strategy */
+.compounds .pit-row{grid-template-columns:6em minmax(0,1fr);gap:4px 10px;margin:18px 0}
+.pit-row small{grid-column:2;font:12px/1.6 var(--mono);color:#c6c6cb}
+.compounds .pit-row b{min-width:0;white-space:nowrap;overflow:hidden;border-radius:2px;background:var(--tyre)}
+.rubber-S{--tyre:#ff4848}.rubber-M{--tyre:#ffdb27}.rubber-H{--tyre:#fff}.rubber-I{--tyre:#51da92}.rubber-W{--tyre:#52b1ff}
+
+/* Engineering */
+.car-cover{width:100%;height:auto;display:block}
+.workshop{border:1px solid var(--line);background:#121316}
+.studio{position:relative;background:radial-gradient(ellipse at 50% 45%,#454953,#1b1d22 74%);isolation:isolate}
+#viewport{height:clamp(310px,44vw,478px);cursor:grab;touch-action:none;overflow:hidden}
+#viewport.still{background:url(/car-cover.jpg) center/contain no-repeat;touch-action:auto;cursor:auto}
+#viewport:active{cursor:grabbing}
+#part-tag,.angles,.parts span,.readout small{font:12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+#part-tag{position:absolute;top:16px;left:18px;pointer-events:none;border-left:3px solid var(--red);padding-left:10px}
+.angles{position:absolute;bottom:10px;display:flex;justify-content:center;left:0;right:0}
+.angles button{min-width:54px;padding:0 12px;background:#111318dc;border:1px solid var(--line)}
+.angles button:hover,.parts button:hover{background:#32343a}
+.inspection{display:grid;grid-template-columns:1fr 1fr}
+.parts{display:grid;grid-template-columns:1fr 1fr;align-content:start}
+.parts button{font:500 15px Rosha,sans-serif;justify-content:start;padding:9px 12px;border:1px solid #ffffff10;text-align:left}
+.parts span{color:#aaa}
+.parts button[aria-pressed=true]{background:#ff4938;color:#110d0b;font-weight:700}
+.parts button[aria-pressed=true] span{color:inherit}
+.readout{padding:24px;align-self:start}
+.readout strong,.readout small{display:block}
+.sheet .readout h3{font:32px/1.15 var(--big);text-transform:uppercase;margin-bottom:16px}
+.readout strong{font-size:1em;color:#ff7468}
+.readout small{color:#bebec4;margin:3px 0 14px}
+.readout p{font-size:.94em;line-height:1.55}
+body{grid-template-columns:minmax(0,1fr);padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+main,.sheet,.library,.card-info>div,.corner-panel,.inspection>*{min-width:0}
+.sheet,.library,.article-footer{overflow-wrap:anywhere}
+.sheet img,.sheet svg{max-width:100%}
+.sheet input,.sheet select,dialog input,dialog select{min-width:0;max-width:100%}
+@media(max-width:980px){
+ .inspection{grid-template-columns:1fr}
+ .parts{grid-template-columns:repeat(3,1fr)}
+ .readout{padding:20px}
+ .brand span{display:none}
+}
+@media(max-width:680px){
+ .sheet,.library{width:calc(100% - 32px)}
+ .parts{position:relative;display:flex;overflow-x:auto;scrollbar-width:thin}
+ .parts button{flex:none;font-size:14px;padding:10px;gap:6px}
+ .parts span{font-size:10px}
+ .compounds .pit-row{grid-template-columns:1fr}
+ .pit-row small{grid-column:1}
+ .folio{gap:10px;flex-wrap:wrap}
+ .article-footer{gap:6px}
+ .card-info{gap:8px}
+ .sheet input,dialog input,dialog select,#browse input{font-size:16px}
+ .corner-panel .corner-controls{position:static;justify-content:space-between}
+ .corner-panel .corner-controls span{display:block}
+ .corner-panel .corner-note p{min-height:0}
+}
+@media(max-width:380px){
+ :root{--edge:10px}
+ .brand{font-size:20px}
+ .tools{gap:0;margin:0}
+ .parts span{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){
+ header,footer{height:46px}
+ #viewport{height:clamp(210px,68dvh,340px)}
+}
+

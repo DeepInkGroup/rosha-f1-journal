@@ -1,3 +1,4 @@
+import {car,carCover} from './car.mjs'
 import { pages, chapters, url, pad, bahrain, saudi, australia, japan, china, miami, canada, monaco, portugal, british, austrian, belgian, hungarian } from './issue.mjs'
 import { poster } from './covers.mjs'
 import { italian,spanish,azerbaijan,turkish,singapore,usa,mexico,brazil,lasVegas,qatar,abuDhabi } from './issue.mjs'
@@ -62,8 +63,8 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${preloadCover?'<link rel="preload" href="/cover.jpg" as="image">':''}
-  <link rel="stylesheet" href="/style.css?v=13">
-  <script defer src="/profile.js?v=4"></script>
+  <link rel="stylesheet" href="/style.css?v=14">
+  <script defer src="/profile.js?v=5"></script>
   <script defer src="/reader.js?v=7"></script>
 </head>
 <body>
@@ -107,12 +108,16 @@ export function renderLibrary() {
     <section id="nextRace" hidden></section><a hidden id="favoriteLink"></a>
     <div id="browse" hidden>
       <input type="search" aria-label="Search articles" placeholder="Search articles or circuits">
-      <select aria-label="Category"><option>All categories</option><option>Circuit guide</option><option>Regulations</option><option>Race control</option><option>Bookmarked</option></select>
+      <select aria-label="Category"><option>All categories</option><option>Circuit guide</option><option>Regulations</option><option>Race control</option><option>Bookmarked</option><option>Engineering</option></select>
       <span role="status"></span>
     </div><div class="article-grid">
       <a class="article-card regulation-card" href="${url(1)}">
         <div class="card-art"><span>Formula 1<br><em>2027</em></span></div>
         <div class="card-info"><div><small>Regulations · 32 pages</small><h2>Formula 1 2027</h2><p>New rules, race mechanics and the full season explored in detail.</p></div>${icon('arrow')}</div>
+      </a>
+      <a class="article-card" href="/articles/f1-car">
+        ${carCover}
+        <div class="card-info"><div><small>Engineering · Interactive 3D</small><h2>Inside an F1 car</h2><p>Rotate the car and explore how its parts work together, from front wing to diffuser.</p></div>${icon('arrow')}</div>
       </a>
       <a class="article-card" href="/articles/f1-flags">
         ${flagCover}
@@ -180,6 +185,7 @@ const summerArticles = [
   ['abu-dhabi',abuDhabi,'UAE · Yas Marina','Three different pit strategies and a title settled by two points.']
 ]
 export const summerPages = summerArticles.map(([slug,guide,location])=>['/articles/'+slug+'-gp',()=>renderCircuit(guide,slug,location)])
+summerPages.push(['/articles/f1-car',()=>renderCircuit(car,'f1-car','Interactive model')])
 summerPages.push(['/articles/f1-flags',()=>renderCircuit(flags,'flags','Trackside guide')])
 
 export const renderBahrain = () => renderCircuit(bahrain,'bahrain','2027 &nbsp;/&nbsp; Sakhir')

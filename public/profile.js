@@ -81,7 +81,7 @@ panel.id='profilePanel'
 panel.setAttribute('aria-label','Reader profile')
 document.body.append(panel)
 const emailField='<label>Email<input type="email" name="email" maxlength="254" required autocomplete="email" placeholder="you@example.com"></label>'
-const circuits=[...document.querySelectorAll('.article-card')].slice(2)
+const circuits=[...document.querySelectorAll('.article-card')].filter(card=>card.querySelector('.circuit-poster'))
 function pin(){
  const link=document.querySelector('#favoriteLink')
  if(!link)return

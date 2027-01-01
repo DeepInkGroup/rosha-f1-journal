@@ -13,6 +13,25 @@ mkdirSync('tmp',{recursive:true})
 try {
   const tab = await browser.newPage({reducedMotion:'reduce'})
   const errors = []
+  for(const [width,height] of [[320,568],[390,844],[768,1024],[844,390],[1024,768],[1366,768]]){
+    await tab.setViewportSize({width,height})
+    for(const path of ['/','/articles/bahrain','/articles/f1-car','/page/2']){
+      await tab.goto(address+path)
+      await tab.evaluate(()=>document.fonts.ready)
+      const wide=await tab.evaluate(()=>[...document.querySelectorAll('header,main,footer,.sheet,body')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.tagName,el.scrollWidth-el.clientWidth]))
+      assert.deepEqual(wide,[],width+' '+path+' overflow')
+      if(path.endsWith('f1-car')&&width===1366){
+        assert.equal(await tab.locator('#viewport canvas').count(),1)
+        await tab.getByRole('button',{name:/Rear wing/}).click()
+        assert.equal(await tab.locator('.readout h3:visible').innerText().then(x=>x.toLowerCase()),'rear wing')
+        await tab.locator('#viewport').click({position:{x:480,y:240}})
+        assert.equal(await tab.getByRole('button',{name:/Rear wing/}).getAttribute('aria-pressed'),'false')
+        await tab.getByRole('button',{name:/Front wing/}).click()
+        await tab.addStyleTag({content:'.studio{width:1200px;margin-left:-120px}#viewport{height:600px}.angles,#part-tag{display:none}'})
+        await tab.locator('.studio').screenshot({path:'tmp/car-cover.jpg',quality:94})
+      }
+    }
+  }
   tab.on('pageerror', e=>errors.push(e.message))
   for(const [width,height] of [[1440,900],[390,844],[1280,720],[768,1024],[360,740],[375,667],[1024,768],[844,390],[1920,1080]]) {
     await tab.setViewportSize({width,height})
