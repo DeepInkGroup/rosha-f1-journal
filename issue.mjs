@@ -304,6 +304,10 @@ const compounds = [['Soft',295,'#ff584a'],['Medium',517,'#f8cd52'],['Hard',316,'
 const totalLaps = compounds.reduce((sum,[,laps])=>sum+laps,0)
 
 const paceData = {
+ brazil:[1273,4.309,'Norris',69.511,'Albon',72.400,59,'Norris took pole by 0.174 seconds. Albon edged Verstappen by just 0.047 seconds for the fastest race lap.'],
+ 'las-vegas':[1274,6.201,'Norris',107.934,'Verstappen',93.365,50,'Rain made qualifying much slower than the dry race. Verstappen set the fastest lap as he took the chequered flag.'],
+ qatar:[1275,5.419,'Piastri',79.387,'Piastri',82.996,44,'Piastri beat Norris to pole by 0.108 seconds. He set the fastest race lap two laps after his last stop.'],
+ 'united-arab-emirates':[1276,5.281,'Verstappen',82.207,'Leclerc',86.725,45,'Leclerc set the fastest lap one lap after Piastri recorded his own best time. Only 0.040 seconds separated them.'],
  'united-states':[1271,5.513,'Verstappen',92.510,'Antonelli',97.577,33,'Verstappen beat Norris by 0.291 seconds in Q3. Antonelli set the fastest race lap two laps before Norris came within 0.043 seconds of it.'],
  mexico:[1272,4.304,'Norris',75.586,'Russell',80.052,50,'Norris qualified 0.262 seconds ahead of Leclerc. Russell took the fastest race lap by just 0.046 seconds from Carlos Sainz.'],
   turkey:[1078,5.338,'Bottas',82.998,'Bottas',90.432,58,'Lewis Hamilton qualified fastest in 1:22.868. A ten-place grid penalty put Bottas on pole. The table uses Bottas’s Q3 time. His fastest race lap came on intermediates at the flag.',2021],
@@ -327,10 +331,14 @@ const paceData = {
 }
 function raceResults(slug){
   const [id,,,,,,,,year=2025]=paceData[slug]
-  return 'https://www.formula1.com/en/results/'+year+'/races/'+id+'/'+(slug==='turkey'?'tbc':slug)+'/'
+  return 'https://www.formula1.com/en/results/'+year+'/races/'+id+'/'+(slug==='turkey'?'tbc':slug==='united-arab-emirates'?'abu-dhabi':slug)+'/'
 }
 // Winner, classified laps, last stop, and a circuit-specific comparison.
 const finishes={
+ brazil:['Norris',71,50,'Compare lap 47 for Antonelli with lap 54 for Verstappen. The seven extra laps on the Mercedes tyres amounted to more than 30 km.'],
+ 'las-vegas':['Verstappen',50,25,'Try lap 2 for Antonelli. His final set covered almost the entire race, while the winner split the distance evenly.'],
+ qatar:['Verstappen',57,32,'Each set could cover at most 25 laps in 2025. Lap 32 was the earliest possible final stop with a fresh set. Compare lap 42 for Piastri.'],
+ 'united-arab-emirates':['Verstappen',58,23,'Move the stop to lap 41 for Piastri. His final stint was less than half the length of the winning run.'],
  bahrain:['Piastri',57,32,'Russell and Norris also stopped on lap 32. With equal distances left, compare how quickly each driver found grip after the stop.'],
  'saudi-arabia':['Piastri',50,19,'Move the stop to lap 29, when Leclerc pitted. That ten-lap difference is more than 60 km on the Jeddah layout.'],
  australia:['Norris',57,44,'Verstappen stayed out until lap 46 as rain returned. In those two laps the choice of tread mattered more than the age of the tyres.'],
@@ -358,7 +366,7 @@ function stintModel(slug,km,year){
  <small>${year} · ${driver} · ${laps} race laps</small>
  <h3>When would you make the final stop?</h3>
  <p>${idea}</p>
- <label>Stop at the end of lap <b>${stop}</b><input type="range" min="1" max="${laps-1}" value="${stop}"></label>
+ <label>Stop at the end of lap <b>${stop}</b><input type="range" min="${slug==='qatar'?32:1}" max="${laps-1}" value="${stop}"></label>
  <div class="stint-result" aria-live="polite"></div>
  <button type="button">Use race stop · Lap ${stop}</button>
  </section>`+caption('Estimated distance uses full laps at the published circuit length. Pit lane routing, tyre wear and time lost in traffic are excluded. '+external(raceResults(slug)+'pit-stop-summary','Pit stop data'))
@@ -612,7 +620,7 @@ function summerGuide({slug,title,venue,map,source,opening,lap,record,turns,first
     ['Practice 1|13:30','Practice 2|17:00','Practice 3|12:30','Qualifying|16:00','Grand Prix|15:00']
   return {title,category:'Circuit guide',ref:'Updated 1 January 2027 · Artin Zomorodian',
     body:lead(opening)+'<h2>One lap of '+venue+'</h2><p>'+lap+'</p>'+map()+
-    caption('Select a numbered turn for driving notes. The white stripe marks the control line on this schematic. '+external(source,'FIA circuit map'))+
+    caption('Select a numbered turn for driving notes. The white stripe marks the control line on this schematic. '+external(source,source.includes('fia.com')?'FIA circuit map':'Formula 1 circuit map'))+
     stats([paceData[slug][1].toFixed(3)+' km','Lap length'],[String(turns),'Corners'],[record[0],'Race lap record · '+record[1]])+
     '<h2>Technical profile</h2>'+
     table(venue+'|Grand Prix configuration',['First championship race here|'+first,year+' scheduled distance|'+distance,'First split|'+timing[0],'Second split|'+timing[1],'Speed trap|'+timing[2]])+
@@ -628,14 +636,55 @@ function octoberGuide(slug,title,opening,venue,map,source,turns,laps,distance,st
  const year=paceData[slug][8]||2025
  return {title,category:'Circuit guide',ref:'Updated 1 January 2027 · Artin Zomorodian',body:
  lead(opening)+'<h2>One lap of '+venue+'</h2><p>Select a turn to follow the lap and see where a driver can gain time.</p>'+map()+
- caption(external(source,'FIA circuit map')+' · '+external('https://github.com/bacinger/f1-circuits','Track data by Tomislav Bacinger'))+
+ caption(external(source,source.includes('fia.com')?'FIA circuit map':'Formula 1 circuit map')+' · '+external('https://github.com/bacinger/f1-circuits','Track data by Tomislav Bacinger'))+
  stats([paceData[slug][1]+' km','Lap length'],[String(turns),'Corners'],[String(laps),year+' race laps'])+
- '<h2>Technical profile</h2>'+table('Circuit data|'+year+' Grand Prix',['Direction|'+(slug==='mexico'?'Clockwise':'Anticlockwise'),'Race distance|'+distance+' km','Race winner|'+drivers[0][0]])+
+ '<h2>Technical profile</h2>'+table('Circuit data|'+year+' Grand Prix',['Direction|'+(['mexico','qatar'].includes(slug)?'Clockwise':'Anticlockwise'),'Race distance|'+distance+' km','Race winner|'+drivers[0][0]])+
  caption(external('https://www.formula1.com/en/racing/'+year+'/'+slug,'Formula 1 circuit profile'))+paceProfile(slug)+story+
  podiumStints(slug,laps,drivers)+analysis+
  '<h2>2027 race weekend</h2>'+table('Local date|Session|Start',dates)+caption('Circuit local time · '+external(calendar+'/'+slug,'Official schedule'))}
 }
 import {austinGuide,mexicoCityGuide} from './north-america.mjs'
+import {interlagosGuide,vegasGuide,lusailGuide,yasGuide} from './final-rounds.mjs'
+export const brazil=octoberGuide('brazil','Brazilian Grand Prix',
+ 'Max Verstappen started the 2025 São Paulo Grand Prix from the pit lane. By the last lap, the only thing between him and second place was Kimi Antonelli’s Mercedes. The margin at the line was 0.362 seconds.',
+ 'Interlagos',interlagosGuide,'https://www.formula1.com/en/racing/2025/brazil',15,71,'305.879',
+ '<h2>Two chances in four corners</h2>'+rows(
+ ['Junção to the line','Watch how early the driver opens the steering at Turn 12. The road climbs for much of the run back to the pits, so a car that leaves Junção with more speed can keep gaining before the slipstream takes effect.'],
+ ['The Senna S','The inside line into Turn 1 becomes the outside line at Turn 2. A driver who gives up the first apex can still get a better run through Curva do Sol and attack again at Turn 4.'])+
+ '<h2>How the gap closed</h2><p>Norris waited until lap 30 for his first stop. By then Verstappen had already been in once and Antonelli had made his first change on lap 21. Their last stops put the two drivers chasing Norris on different tyre ages.</p>',
+ [['Norris',30,50],['Antonelli',21,47],['Verstappen',7,34,54]],
+ '<p>Antonelli had 24 laps to run after his last stop. Verstappen had 17. Even with the shorter final stint, the Red Bull finished 10.750 seconds behind Norris against 10.388 for Antonelli.</p>'+
+ caption(external('https://www.formula1.com/en/latest/article/official-grid-whos-where-in-brazil-as-verstappen-and-ocon-start-from-pit.4dXDGoZXY229RWs7XwUcVT','Starting grid')),
+ ['6 Nov|Sprint|11:00','6 Nov|Qualifying|15:00','7 Nov|Grand Prix|14:00'])
+export const lasVegas=octoberGuide('las-vegas','Las Vegas Grand Prix',
+ 'Max Verstappen divided his 2025 race into two equal parts. Kimi Antonelli made his only stop after just two laps. Both strategies ended on the podium.',
+ 'the Las Vegas Strip Circuit',vegasGuide,'https://www.formula1.com/en/racing/2025/las-vegas',17,50,'309.958',
+ '<h2>From the Strip to the chicane</h2><p>The most useful place to watch a pass into Turn 14 is the exit of Turn 12. If the car behind is already gaining before it reaches the bend on the Strip, the driver has more freedom to choose when to pull out of the tow.</p>'+
+ rows(['Brake temperature','The long straight gives the discs time to cool. The first squeeze on the pedal tells the driver how much bite is available for the chicane.'],['Tyre temperature','A front tyre that has cooled on the straight can slide under braking. The cost of the lock-up may appear several laps later as a vibration.'])+
+ '<h2>Nearly 300 km on one set</h2><p>Antonelli’s second stint lasted 48 laps. At the published lap length that is 297.648 km, excluding the difference between the pit lane and the racing line.</p>',
+ [['Verstappen',25],['Russell',17],['Antonelli',2]],
+ '<p>The final classification changed after inspection. Both McLarens were disqualified for excessive skid wear, promoting Russell to second and Antonelli to third.</p>'+
+ caption(external('https://www.formula1.com/en/latest/article/norris-and-piastri-disqualified-from-las-vegas-gp-as-mclarens-fail-post-race.10uHwsN6mLfCNoZ6nKQvPy','Post-race inspection')),
+ ['19 Nov|Qualifying|20:00','20 Nov|Saturday Grand Prix|20:00'])
+export const qatar=octoberGuide('qatar','Qatar Grand Prix',
+ 'Seven laps into the 2025 Qatar Grand Prix, the Safety Car gave teams a choice. Stop immediately and 50 laps would remain. At Lusail that number mattered because two fresh sets could cover exactly 50 laps.',
+ 'Lusail International Circuit',lusailGuide,'https://www.fia.com/system/files/decision-document/2025_qatar_grand_prix_-_event_notes_-_circuit_map._pit_lane_drawing_emergency_exits_map_ers_battery_containment_area_red_zones_map.pdf#page=2',16,57,'308.611',
+ '<h2>The left tyres through Turns 12–14</h2><p>The driver passes three right-hand apexes with little time to unload the left tyres. An early slide forces the driver to carry extra steering into the next part of the bend. Watch the front wheels as the car reaches the middle apex.</p>'+
+ '<h2>Why lap seven mattered</h2><p>Pirelli limited each set to 25 laps across the 2025 weekend. Previous running counted towards the allowance. With fresh tyres available, a stop on lap 7 followed by one on lap 32 left exactly 25 laps to the finish.</p>'+
+ caption(external('https://press.pirelli.com/a-maximum-of-25-laps-per-tyre-set-in-qatar/','Pirelli tyre limits')),
+ [['Verstappen',7,32],['Piastri',24,42],['Sainz',7,32]],
+ '<p>Verstappen and Sainz took that route. Piastri stayed out and split the race into runs of 24, 18 and 15 laps. He set the fastest lap of the race but finished 7.995 seconds behind Verstappen.</p>'+
+ caption(external('https://www.formula1.com/en/latest/article/what-the-teams-said-race-day-in-qatar-2025.5YOtPlFnoG66V0rN5oqXxj','Team reactions')),
+ ['4 Dec|Sprint|17:00','4 Dec|Qualifying|21:00','5 Dec|Grand Prix|19:00'])
+export const abuDhabi=octoberGuide('united-arab-emirates','Abu Dhabi Grand Prix',
+ 'Max Verstappen won the 2025 finale. Lando Norris finished third and took the championship by two points. Between them on the road was Oscar Piastri, who waited 41 laps before making his only stop.',
+ 'Yas Marina Circuit',yasGuide,'https://www.fia.com/system/files/decision-document/2025_yas_marina_event_-_circuit_map_-_yas_marina_2025.pdf#page=2',16,58,'306.183',
+ '<h2>Two straights, one decision</h2>'+rows(['Turn 5','A driver who gets the hairpin exit right can stay in the tow down the first straight. Watch the gap before either car reaches the braking boards.'],['Turns 6 and 7','The driver defending the inside can win the first apex and still lose the position. A narrow exit leaves the other car room to accelerate alongside on the second straight.'],['Turn 9','The banking supports the car through the long left. The second timing split sits 100 metres before the turn, so the exit shows up in the final sector.'])+
+ '<h2>Three routes to the podium</h2><p>Verstappen made one stop on lap 23. Piastri left his until lap 41. Norris had already made both of his stops by then.</p>',
+ [['Verstappen',23],['Piastri',41],['Norris',16,40]],
+ '<p>For all the differences in their opening stints, the McLarens began their final runs just one lap apart. Piastri finished 3.978 seconds ahead of Norris. Third place gave Norris enough points for his first title.</p>'+
+ caption(external('https://www.formula1.com/en/latest/article/norris-secures-maiden-f1-title-in-abu-dhabi-with-podium-finish-behind.EMJtmvRA0uzmzUC4MZgmw','Championship report')),
+ ['11 Dec|Sprint|14:00','11 Dec|Qualifying|18:00','12 Dec|Grand Prix|17:00'])
 export const usa=octoberGuide('united-states','United States Grand Prix',
  'The broad climb into Turn 1 gives Austin its most recognisable view. To see how a pass develops, watch the opposite end of the circuit. A driver can win the braking contest at Turn 12 by getting on the power first at Turn 11.','the Circuit of the Americas',austinGuide,
  'https://www.fia.com/system/files/decision-document/2025_united_states_grand_prix_-_event_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_quarantine_zone_map_red_zones_map.pdf#page=2',20,56,'308.405',

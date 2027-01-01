@@ -10,7 +10,12 @@ import { monza,madrid } from './september.mjs'
 import {baku} from './baku.mjs'
 import {istanbul,marina} from './october.mjs'
 import {austin,mexicoCity} from './north-america.mjs'
+import {interlagos,vegas,lusail,yas} from './final-rounds.mjs'
 const covers = {
+  brazil:['21','Brazil','Interlagos','4.309',15,'#fae26b','#126b4f',interlagos,'translate(475 158) scale(.34) translate(-400 -640)'],
+  'las-vegas':['22','Las Vegas','Nevada','6.201',17,'#ff93cb','#762a81',vegas,'translate(475 158) rotate(12) scale(.33) translate(-400 -640)'],
+  qatar:['23','Qatar','Lusail','5.419',16,'#ffb0ca','#8d214b',lusail,'translate(475 158) scale(.34) translate(-400 -640)'],
+  'abu-dhabi':['24','Abu Dhabi','Yas Marina','5.281',16,'#6be8f5','#18578a',yas,'translate(475 158) rotate(16) scale(.34) translate(-400 -640)'],
   'united-states':['19','Austin','United States','5.513',20,'#82b9ff','#284c8b',austin,'translate(475 158) scale(.4) translate(-400 -640)'],
   mexico:['20','Mexico','Mexico City','4.304',17,'#5eebaf','#14614b',mexicoCity,'translate(475 158) scale(.4) translate(-400 -640)'],
   turkish:['17','Istanbul','Turkey','5.338',14,'#ff8368','#9c2538',istanbul,'translate(475 158) scale(.4) translate(-400 -640)'],

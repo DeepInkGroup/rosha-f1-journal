@@ -1,6 +1,6 @@
 import { pages, chapters, url, pad, bahrain, saudi, australia, japan, china, miami, canada, monaco, portugal, british, austrian, belgian, hungarian } from './issue.mjs'
 import { poster } from './covers.mjs'
-import { italian,spanish,azerbaijan,turkish,singapore,usa,mexico } from './issue.mjs'
+import { italian,spanish,azerbaijan,turkish,singapore,usa,mexico,brazil,lasVegas,qatar,abuDhabi } from './issue.mjs'
 import { flags,flagCover } from './flags.mjs'
 
 const paths = {
@@ -62,8 +62,8 @@ function document(title,content,controls,footer,extra='',preloadCover=false,numb
   <link rel="icon" href="/mark.svg">
   <link rel="preload" href="/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${preloadCover?'<link rel="preload" href="/cover.jpg" as="image">':''}
-  <link rel="stylesheet" href="/style.css?v=12">
-  <script defer src="/profile.js?v=3"></script>
+  <link rel="stylesheet" href="/style.css?v=13">
+  <script defer src="/profile.js?v=4"></script>
   <script defer src="/reader.js?v=7"></script>
 </head>
 <body>
@@ -173,7 +173,11 @@ const summerArticles = [
   ['turkish',turkish,'Turkey · Istanbul Park','Four apexes at Turn 8 and the tyre decision that shaped a damp race.'],
   ['singapore',singapore,'Singapore · Marina Bay','Seven laps of tyre age and a fight for second under the lights.'],
   ['united-states',usa,'United States · Austin','Why the battle for Turn 12 begins at the hairpin on the other side of the circuit.'],
-  ['mexico',mexico,'Mexico · Mexico City','How a six-lap tyre advantage turned into a chase for second place.']
+  ['mexico',mexico,'Mexico · Mexico City','How a six-lap tyre advantage turned into a chase for second place.'],
+  ['brazil',brazil,'Brazil · Interlagos','From the pit lane to within 0.362 seconds of second place.'],
+  ['las-vegas',lasVegas,'USA · Nevada','The long run down the Strip and a 48-lap stint on the way to the podium.'],
+  ['qatar',qatar,'Qatar · Lusail','Why lap seven opened a window for two stints of exactly 25 laps.'],
+  ['abu-dhabi',abuDhabi,'UAE · Yas Marina','Three different pit strategies and a title settled by two points.']
 ]
 export const summerPages = summerArticles.map(([slug,guide,location])=>['/articles/'+slug+'-gp',()=>renderCircuit(guide,slug,location)])
 summerPages.push(['/articles/f1-flags',()=>renderCircuit(flags,'flags','Trackside guide')])

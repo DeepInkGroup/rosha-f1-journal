@@ -471,6 +471,22 @@ html[data-face=mono]{--reading-font:var(--mono)}
 #browse,.presets{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
 #browse :is(input,select),.presets button{background:#18191c;color:white;border:1px solid #ffffff38;font:16px Barlow,sans-serif;padding:12px;min-width:0;flex:1}
 #browse input{flex:2;user-select:text}
+.category-menu{position:relative;flex:1;min-width:212px;color:#fafafa;font:500 16px Rosha,sans-serif}
+.category-menu summary{cursor:pointer;display:flex;align-items:center;gap:12px;padding:0 16px;min-height:48px;list-style:none;border:1px solid #ffffff45;background:#191b1f;border-radius:6px}
+.category-menu summary::-webkit-details-marker{display:none}
+.category-menu summary:before{content:'';width:16px;height:12px;background:linear-gradient(#ff7165 0 0) top/100% 2px,linear-gradient(#ff7165 0 0) center/70% 2px,linear-gradient(#ff7165 0 0) bottom/35% 2px;background-repeat:no-repeat}
+.category-menu summary:after{content:'';margin-left:auto;border:solid currentColor;border-width:0 2px 2px 0;width:7px;height:7px;transform:rotate(45deg)}
+.category-menu[open] summary:after{transform:rotate(225deg)}
+.category-menu[open] summary,.category-menu summary:hover{border-color:#ff7165}
+.category-menu>div{position:absolute;inset:calc(100% + 6px) 0 auto;z-index:5;padding:6px;background:#1a1c20;border:1px solid #ffffff30;box-shadow:0 14px 36px #000b;border-radius:8px}
+#browse .category-menu span{font:500 16px Rosha,sans-serif;color:inherit}
+.category-menu button{display:flex;width:100%;padding:0 12px;justify-content:space-between;border-radius:4px}
+.category-menu button:hover{background:#ffffff0d}
+.category-menu button[aria-pressed=true]{color:#ff897f;background:#ff58451c}
+.category-menu b{font:12px var(--mono)}
+.password-box{margin:24px 0 4px;border-block:1px solid #fff3}
+.password-box summary{cursor:pointer;padding:18px 0}
+#profilePanel .password-box form{margin:0 0 16px}
 #browse span,#favoriteLink{font:13px var(--mono);color:#ccc}
 #favoriteLink,.presets button:hover{color:#ff7767;padding:10px}
 #favoriteLink{display:inline-block;margin-bottom:16px;border:1px solid #ff776766}

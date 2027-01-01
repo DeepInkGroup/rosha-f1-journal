@@ -11,7 +11,16 @@ const engineeringSources = {
 }
 // Tyre nominations are tied to an event year. Setup notes describe the
 // engineering trade-offs, rather than a prescribed setting for every car.
+const lateSeason='changes-and-status-quo-when-it-comes-to-compound-choices-for-the-rest-of-the-season0/'
 export const technicalData = {
+ brazil:[2025,[2,3,4],15,71,lateSeason,
+ 'A short, undulating lap with a downhill first corner.','Balance support in the infield against drag on the uphill run to the line.','The climb from Junção punishes rear wheelspin.','Braking downhill into the Senna S can unload a front tyre.','A compliant car settles quickly over the kerbs at Turn 2.','Turn 1 and the approach to Turn 4.'],
+ 'las-vegas':[2025,[3,4,5],17,50,lateSeason,
+ 'Street circuit with long straights and tight changes of direction.','Low drag helps defend on the Strip.','Cool night air makes it harder to keep the front tyres ready for the next stop.','The run to Turn 14 gives the brakes a long cooling interval.','Rear traction matters most leaving Turn 12.','The ends of Koval Lane and the Strip.'],
+ qatar:[2025,[1,2,3],16,57,lateSeason,
+ 'Fast permanent circuit with linked bends.','Sustained cornering rewards downforce and a stable platform.','The triple right at Turns 12–14 loads the left tyres.','The longest straight feeds the braking zone at Turn 1.','Keep the front responsive through the fast direction changes.','The end of the pit straight and the slower Turn 6.'],
+ 'united-arab-emirates':[2025,[3,4,5],16,58,lateSeason,
+ 'A twilight start and a tight sequence around the marina.','Trade straight-line speed against support through the long Turn 9.','Repeated slow exits put heat into the rear tyres.','The two long acceleration zones lead to Turns 6 and 9.','A stable rear helps the driver accelerate out of the hairpin.','The Turn 6 chicane and the banked left at Turn 9.'],
  'united-states':[2025,[1,3,4],20,56,'changes-and-status-quo-when-it-comes-to-compound-choices-for-the-rest-of-the-season0/',
  'Permanent circuit with an uphill first corner and a flowing first sector.','Keep enough wing for Turns 3–6 without giving up speed on the back straight.','The long right at Turns 16–18 loads the left tyres.','The speed trap is 180 m before Turn 12.','A stable front end in the Esses helps the driver place the car for each change of direction.','The climb to Turn 1 and the approach to Turn 12.'],
  mexico:[2025,[2,4,5],17,71,'changes-and-status-quo-when-it-comes-to-compound-choices-for-the-rest-of-the-season0/',

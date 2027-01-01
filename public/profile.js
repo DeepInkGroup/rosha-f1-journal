@@ -41,12 +41,22 @@ async function request(action,data){
  const list=JSON.parse(localStorage.getItem(db)||'[]')
  let user=list.find(u=>u.id===sessionStorage.getItem(session))
  if(action==='logout'){sessionStorage.removeItem(session);return null}
+ async function derive(pass,salt){
+   const enc=new TextEncoder()
+   const key=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits'])
+   const bytes=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:enc.encode(salt)},key,256)
+   return btoa(String.fromCharCode(...new Uint8Array(bytes)))
+ }
+ if(action==='password'){
+   if(!user||await derive(data.previous,user.salt)!==user.hash)throw Error('Current password is incorrect.')
+   const salt=crypto.randomUUID(),hash=await derive(data.pass,salt)
+   if(JSON.stringify(list)!==localStorage.getItem(db))throw Error('Profile changed. Please try again.')
+   Object.assign(user,{salt,hash})
+   localStorage.setItem(db,JSON.stringify(list))
+ }
  if(action==='login'||action==='signup'){
    user=list.find(u=>u.id===data.id)
-   const salt=user?.salt||crypto.randomUUID(),enc=new TextEncoder()
-   const key=await crypto.subtle.importKey('raw',enc.encode(data.pass),'PBKDF2',false,['deriveBits'])
-   const bytes=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:600000,salt:enc.encode(salt)},key,256)
-   const hash=btoa(String.fromCharCode(...new Uint8Array(bytes)))
+   const salt=user?.salt||crypto.randomUUID(),hash=await derive(data.pass,salt)
    if(action==='signup'){
      if(user)throw Error('Username already taken.')
      if(list.some(u=>u.email===data.email))throw Error('Email already in use.')
@@ -93,7 +103,30 @@ if(browse){
  const saved=x=>{
    try{return x.i===0?JSON.parse(localStorage.getItem('rosha-2027-bookmarks')||'[]').length>0:localStorage.getItem('rosha-'+x.key+'-bookmarked')==='true'}catch{return false}
  }
+ const menu=document.createElement('details')
+ menu.className='category-menu'
+ menu.innerHTML='<summary aria-label="Filter by category"><span></span></summary><div></div>'
+ category.after(menu)
+ const summary=menu.querySelector('summary')
+ const options=Array.from(category.options,(option,i)=>{
+   const choice=document.createElement('button')
+   choice.type='button'
+   choice.innerHTML='<span>'+option.textContent+'</span><b></b>'
+   choice.onclick=()=>{category.selectedIndex=i;filter();menu.open=false;summary.focus()}
+   menu.querySelector('div').append(choice)
+   return choice
+ })
+ category.hidden=true
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})
+ menu.onkeydown=e=>{if(e.key==='Escape'){menu.open=false;summary.focus()}}
+ menu.onfocusout=e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false}
  function filter(){
+   summary.querySelector('span').textContent=category.value
+   summary.setAttribute('aria-label','Filter by category, '+category.value)
+   options.forEach((choice,i)=>{
+     choice.setAttribute('aria-pressed',String(category.selectedIndex===i))
+     choice.querySelector('b').textContent=items.filter(x=>x.text.includes(clean(search.value.trim()))&&(!i||(i===4?saved(x):x.category===category.options[i].value))).length
+   })
    let count=0
    for(const x of items){
      const match=!category.selectedIndex||(category.value==='Bookmarked'?saved(x):x.category===category.value)
@@ -120,6 +153,28 @@ function draw(signup=false){
  const form=panel.querySelector('form'),fields=form.elements,status=form.querySelector('p')
  const prefs=()=>({favorite:fields.favorite.value,font:fields.font.value,size:+fields.size.value,spacing:+fields.spacing.value})
  if(me){
+   panel.querySelector('.switch').insertAdjacentHTML('beforebegin',`
+    <details class="password-box"><summary>Change password</summary>
+    <form><label>Current password<input type="password" name="previous" required maxlength="128" autocomplete="current-password"></label>
+    <label>New password<input type="password" name="nextPass" required minlength="9" maxlength="128" autocomplete="new-password"></label>
+    <small>9+ characters · Include a letter or symbol</small>
+    <label>Confirm new password<input type="password" name="confirmPass" required maxlength="128" autocomplete="new-password"></label>
+    <button class="primary">Update password</button><p role="status"></p></form></details>`)
+   const change=panel.querySelector('.password-box form')
+   change.onsubmit=async event=>{
+     event.preventDefault()
+     const {previous,nextPass,confirmPass}=change.elements
+     const pass=nextPass.value, message=change.querySelector('p'),submit=change.querySelector('button')
+     if([...pass].length<9||!/[^\p{N}\s]/u.test(pass))return message.textContent='Use at least 9 characters including a letter or symbol.'
+     if(pass!==confirmPass.value)return message.textContent='New passwords do not match.'
+     if(pass===previous.value)return message.textContent='Choose a different password.'
+     submit.disabled=true
+     try{
+       me=await request('password',{previous:previous.value,pass})
+       change.reset()
+       message.textContent='Password updated.'
+     }catch(err){message.textContent=err.message}finally{submit.disabled=false}
+   }
    fields.display.value=me.name
    fields.email.value=me.email||''
    for(const c of circuits){
