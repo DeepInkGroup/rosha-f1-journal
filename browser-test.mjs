@@ -21,7 +21,23 @@ try {
       await tab.evaluate(()=>document.fonts.ready)
       const wide=await tab.evaluate(()=>[...document.querySelectorAll('header,main,footer,.sheet,body')].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>[el.tagName,el.scrollWidth-el.clientWidth]))
       assert.deepEqual(wide,[],width+' '+path+' overflow')
-      if(path.endsWith('f1-car')&&width===390)await tab.locator('.studio').screenshot({path:'tmp/mobile.png'})
+      if(path.endsWith('f1-car')&&[320,390,1366].includes(width)){
+        await tab.locator('#uncover').click()
+        await tab.locator('#engine-bay').waitFor()
+        assert.equal(await tab.locator('.workshop').evaluate(el=>el.scrollWidth-el.clientWidth),0)
+        const tabs=tab.locator('[data-internal]')
+        assert.equal(await tabs.count(),6)
+        for(let i=0;i<6;i++){
+          await tabs.nth(i).click()
+          assert.equal(await tab.locator('#engine-bay section').nth(i).isVisible(),true)
+          if(width===1366||i===0)await tab.locator('.studio').screenshot({path:'tmp/bay-'+width+'-'+i+'.png'})
+        }
+        await tab.locator('#uncover').click()
+        assert.equal(await tab.locator('#engine-bay').isVisible(),false)
+        await tab.locator('#cooling').click()
+        assert.equal(await tabs.last().getAttribute('aria-pressed'),'true')
+        await tab.locator('[data-angle="default"]').click()
+      }
       if(path.endsWith('f1-car')&&width===1366){
         assert.equal(await tab.locator('#viewport canvas').count(),1)
         await tab.locator('.studio').screenshot({path:'tmp/studio.png'})
@@ -45,6 +61,15 @@ try {
         }
         await tab.locator('#deployment').press('End')
         assert.equal(await tab.locator('#energy').textContent(),'2.80 MJ')
+        assert.equal(await tab.locator('#window-share').textContent(),'70.0% of the 4 MJ window')
+        await tab.emulateMedia({reducedMotion:'no-preference'})
+        await tab.locator('.parts button').nth(7).click()
+        await tab.locator('#viewport[data-bodywork="removed"]').waitFor()
+        await tab.locator('#viewport').click({position:{x:450,y:145}})
+        assert.equal(await tab.locator('#engine-bay section:visible h3').textContent(),'Intake')
+        await tab.locator('#uncover').click()
+        await tab.locator('#viewport[data-bodywork="fitted"]').waitFor()
+        await tab.emulateMedia({reducedMotion:'reduce'})
       }
     }
   }

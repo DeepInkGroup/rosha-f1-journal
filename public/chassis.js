@@ -1,4 +1,5 @@
 import * as T from './three.js'
+import {installPowertrain} from './powertrain.js'
 
 // Metres, nose towards -X. Every surface belongs to an inspection group.
 const V=T.Vector3, pi=Math.PI, tau=2*pi
@@ -147,7 +148,8 @@ export function buildCar(scene){
     rod(1,silver,[-1.033,.578,s*.075],[-1.068,.683,s*.075],.003)
     sweep(1,black,[[-1.245,.424,.202*s],[-1.245,.52,.18*s],[-1.245,.552,.125*s],[-1.245,.553,0]],.0022)
   }
-  loft(4,red,[[-.725,.36,.202,.236],[-.506,.343,.239,.295],[-.245,.346,.225,.327],[.153,.359,.245,.35],[.383,.38,.28,.335],[.56,.334,.244,.269]],.56)
+  loft(4,red,[[-.725,.36,.202,.236],[-.506,.343,.239,.295],[-.245,.346,.225,.327],[.153,.359,.245,.35],[.261,.38,.28,.317],[.295,.38,.272,.315]],.56)
+  loft(4,composite,[[.287,.38,.278,.317],[.305,.38,.28,.317],[.318,.38,.257,.293],[.326,.372,.006,.02]],.56)
   loft(4,ink,[[-.506,.58,.008,.047],[-.425,.574,.026,.172],[-.155,.562,.032,.217],[.131,.587,.035,.217],[.275,.623,.037,.149],[.305,.642,.012,0]],.63)
   loft(4,black,[[.025,.606,.012,.123],[.13,.651,.058,.167],[.23,.687,.084,.172],[.314,.709,.063,.149]],.68)
   panel(4,black,[[-.309,.596],[-.391,.57],[-.478,.59],[-.338,.652]],0,.056)
@@ -156,7 +158,7 @@ export function buildCar(scene){
     sweep(4,black,[[.048,.62,.186*s],[.155,.672,.193*s],[.257,.693,.128*s],[.26,.683,0]],.039)
     sweep(4,red,[[-.443,.836,0],[-.405,.842,.128*s],[-.289,.837,.221*s],[-.016,.826,.271*s],[.16,.756,.288*s],[.252,.617,.286*s]],.027)
     sweep(4,black,[[-.433,.853,0],[-.384,.86,.134*s],[-.264,.858,.216*s],[.034,.829,.27*s],[.209,.722,.281*s]],.01)
-    sweep(4,carbon,[[-.536,.496,.251*s],[-.524,.547,.413*s],[-.469,.621,.505*s]],.011)
+    sweep(4,carbon,[[-.541,.477,.194*s],[-.536,.511,.313*s],[-.524,.547,.413*s],[-.469,.621,.505*s]],.011)
     loft(4,red,[[-.533,.642,0,0,.52*s],[-.518,.642,.033,.081,.52*s],[-.449,.642,.036,.088,.52*s],[-.445,.642,0,0,.52*s]],.55)
     box(4,silver,-.441,.642,.52*s,.008,.055,.147)
   }
@@ -176,13 +178,21 @@ export function buildCar(scene){
     for(let i=0;i<3;i++)rod(11,[white,red,gold][i],[-.29,.6+.04*i,s*.097],[-.254,.6+.04*i,s*.097],.011)
   }
 
+  // Each panel moves as one piece during the cutaway.
+  const panels=[]
+  function removable(start,side){
+    for(const mesh of parts.slice(start)){
+      panels.push({mesh,origin:mesh.position.clone(),travel:side?new V(.08,.47,side*1.45):new V(.4,1.58,0)})
+    }
+  }
   // Shoulder intakes, steep undercuts and a narrowing coke-bottle tail.
   for(const s of sides){
+    const podStart=parts.length
     const stations=rings=>rings.map(([x,y,h,w,z,k])=>[x,y,h,w,z*s,k*s])
     const pod=loft(5,red,stations([
-      [-.423,.475,.014,.101,.551,.004],[-.418,.47,.073,.201,.551,.011],
-      [-.35,.453,.119,.253,.54,.028],[-.148,.39,.194,.284,.507,.064],
-      [.117,.343,.208,.299,.486,.075],[.445,.295,.191,.267,.45,.069],
+      [-.392,.475,.065,.201,.551,.004],[-.418,.47,.087,.226,.551,.011],
+      [-.35,.453,.123,.253,.54,.028],[-.148,.39,.194,.29,.507,.078],
+      [.117,.343,.208,.299,.486,.095],[.445,.295,.191,.267,.45,.085],
       [.829,.233,.145,.198,.393,.05],[1.194,.161,.071,.107,.342,.019],
       [1.341,.123,.032,.039,.317,0],[1.38,.118,0,0,.313,0]
     ]),.65)
@@ -190,7 +200,7 @@ export function buildCar(scene){
       c.fillStyle='#b7030d';c.fillRect(0,0,1024,512)
       c.save()
       if(s<0){c.translate(1024,0);c.scale(-1,1)}
-      c.beginPath();c.moveTo(0,188);c.bezierCurveTo(530,238,650,349,1024,340)
+      c.beginPath();c.moveTo(0,240);c.bezierCurveTo(530,193,650,349,1024,340)
       c.lineTo(1024,512);c.lineTo(0,512);c.closePath()
       c.fillStyle='#111217';c.fill()
       c.lineWidth=13;c.strokeStyle='#ffedce';c.stroke()
@@ -198,18 +208,27 @@ export function buildCar(scene){
       c.font='italic 900 64px Arial';c.fillStyle='#ffedce'
       c.fillText('ROSHA',s>0?168:607,174+(s<0?6:0))
     }),-.5,0,2,.66)
-    loft(5,black,stations([[-.52,.118,.043,.09,.246,0],[-.353,.197,.133,.137,.318,.054],
+    loft(5,black,stations([[-.536,.111,.008,.02,.205,0],[-.49,.117,.037,.086,.238,0],[-.353,.197,.133,.137,.318,.054],
       [-.076,.221,.142,.209,.356,.049],[.264,.201,.133,.235,.358,.057],
       [.71,.171,.097,.196,.342,.041],[1.235,.12,.046,.103,.293,.014],[1.4,.09,.016,.03,.277,0]]),.55)
-    loft(5,ink,stations([[-.436,.468,.001,.055,.544,.005],[-.433,.468,.073,.207,.548,.01],[-.417,.466,.086,.222,.543,.018],[-.37,.462,.093,.233,.537,.018]]),.73)
-    rod(5,carbon,[-.44,.392,.55*s],[-.44,.545,.55*s],.006)
-    sweep(5,red,[[-.447,.548,.311*s],[-.446,.551,.522*s],[-.419,.533,.75*s],[-.294,.477,.82*s]],.014)
-    sweep(5,carbon,[[-.39,.386,.29*s],[-.436,.375,.517*s],[-.383,.393,.743*s],[-.27,.447,.796*s]],.012)
-    for(let i=0;i<8;i++){
-      const x=.072+.055*i,y=.564-.011*i
-      sweep(5,ink,[[x,y,.497*s],[x+.038,y-.004,.61*s],[x+.067,y-.022-i*.002,.688*s]],.008)
+    loft(5,carbon,stations([[-.424,.465,.081,.217,.551,.009],[-.377,.456,.067,.201,.538,.015],[-.254,.431,.073,.165,.519,.019]]),.66)
+    loft(5,ink,stations([[-.322,.443,0,0,.53,0],[-.318,.442,.075,.198,.529,.01]]),.65)
+    for(let i=-6;i<=6;i++){
+      const z=.534+.025*i,r=.068-.0008*i*i
+      rod(5,black,[-.337,.445-r,z*s],[-.337,.445+r,z*s],.004)
     }
+    rod(5,carbon,[-.426,.389,.535*s],[-.438,.55,.568*s],.006)
+    sweep(5,red,[[-.431,.536,.334*s],[-.438,.555,.537*s],[-.421,.532,.735*s],[-.35,.49,.79*s],[-.226,.466,.791*s]],.011)
+    sweep(5,carbon,[[-.396,.386,.301*s],[-.472,.387,.494*s],[-.425,.39,.704*s],[-.299,.447,.796*s]],.013)
+    sweep(5,black,[[-.397,.374,.363*s],[-.451,.369,.539*s],[-.404,.379,.726*s]],.008)
+    for(let i=0;i<9;i++){
+      const x=.004+.061*i,y=.578-.0115*i
+      sweep(5,ink,[[x,y-.012,.494*s],[x+.035,y-.009,.593*s],[x+.071,y-.024-i*.002,.686*s]],.011)
+      sweep(5,red,[[x+.014,y-.007,.501*s],[x+.047,y-.004,.594*s],[x+.082,y-.021-i*.002,.68*s]],.006)
+    }
+    removable(podStart,s)
   }
+  const coverStart=parts.length
   const engine=loft(7,red,[[.15,.442,.214,.296],[.296,.473,.284,.342],[.445,.49,.332,.369],[.73,.468,.331,.338],[1.104,.418,.259,.267],[1.49,.355,.195,.202],[1.779,.316,.145,.16],[1.88,.313,.105,.127],[1.888,.313,0,0]],.77)
   livery(engine,texture(1024,512,c=>{
     c.fillStyle='#b7030d';c.fillRect(0,0,1024,512)
@@ -224,6 +243,7 @@ export function buildCar(scene){
   rod(8,black,[.363,.995,0],[.38,1.119,0],.027)
   loft(8,black,[[.31,1.117,0,0],[.33,1.117,.021,.167],[.421,1.117,.018,.167],[.447,1.117,0,0]],.48)
   panel(7,red,[[.473,.927],[.497,1.012],[1.703,.683],[1.687,.474],[1.11,.563]],0,.009)
+  removable(coverStart,0)
   for(const s of sides){
     rod(13,silver,[1.69,.351,s*.136],[1.69,.35,s*.764],.026)
     rod(13,black,[1.69,.351,s*.134],[1.69,.351,s*.27],.049)
@@ -336,6 +356,9 @@ export function buildCar(scene){
     const lamp=new T.DirectionalLight(color,p)
     lamp.position.set(x,y,z);scene.add(lamp)
   }
+  installPowertrain({add,box,rod,sweep,loft,mat,black,carbon,silver,gold,rubber,texture})
+  const internals=parts.filter(m=>m.userData.id>=14)
+  for(const m of internals)m.visible=false
   const highlights=new Map()
   for(const part of parts){
     const m=part.material
@@ -344,15 +367,21 @@ export function buildCar(scene){
       const bright=m.clone()
       if(bright.emissive){
         bright.emissive.set(0xff7c12)
-        bright.emissiveIntensity=m===ink?.008:m===black||m===carbon?.07:.19
+      bright.emissiveIntensity=m===ink?.008:m===black||m===carbon?.045:.115
       }
       highlights.set(m,bright)
     }
   }
-  return {parts,shadows,select(id){
+  return {parts,shadows,open(amount){
+    for(const {mesh,origin,travel} of panels){
+      mesh.position.copy(origin).addScaledVector(travel,amount)
+      mesh.visible=amount<1
+    }
+    for(const m of internals)m.visible=amount>0
+  },select(id){
     for(const part of parts){
       const {id:group,base}=part.userData
-      part.visible=!(id===12&&group===2)
+      if(group===2)part.visible=id!==12
       part.material=group===id?highlights.get(base):base
     }
   },straight(on){

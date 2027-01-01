@@ -656,4 +656,24 @@ main,.sheet,.library,.card-info>div,.corner-panel,.inspection>*{min-width:0}
  #flaps{font-size:10px;right:8px}
  .angles button{min-width:40px;padding:0 7px;font-size:11px}
 }
+.cut-tools,#engine-bay nav{display:flex;flex-wrap:wrap;gap:1px;background:var(--line)}
+.cut-tools button,#engine-bay button{flex:1;background:#202226;padding:9px 14px;font:500 15px Rosha,sans-serif}
+.cut-tools button:before{content:'+';color:#ff735f;font:20px/1 var(--mono)}
+.cut-tools button[aria-expanded=true]:before{content:'−'}
+.cut-tools button:hover,#engine-bay button:hover{background:#313339}
+#engine-bay button[aria-pressed=true]{background:#ff4938;color:#121316;font-weight:700}
+#engine-bay section{padding:18px 24px;border-bottom:1px solid var(--line);background:#191b1e}
+#engine-bay h3{display:inline-block;margin-right:14px}
+#engine-bay strong{font:14px/1.5 var(--mono);color:#ff9486}
+#engine-bay p{margin-top:7px;font-size:.92em;line-height:1.55}
+#window-fill{width:100%;height:13px;display:block;margin-bottom:8px}
+#window-fill::-webkit-meter-optimum-value{background:var(--red)}
+#window-fill::-moz-meter-bar{background:var(--red)}
+#window-share{font:13px var(--mono);display:block;margin-bottom:15px}
+@media(max-width:680px){
+ #engine-bay nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cut-tools button,#engine-bay button{font-size:13px;gap:5px;padding:7px 4px}
+ #engine-bay section{padding:14px}
+ #engine-bay strong{display:block}
+}
 
